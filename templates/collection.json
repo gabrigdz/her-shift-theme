@@ -6,7 +6,7 @@
       "blocks": {
         "s": {"type": "p", "settings": {"handle": "the-12-hour-stack", "stripe": "stack", "tag": "Best value", "when": "Before and after your shift.", "text": "Clock-In + Clock-Out. The whole shift, covered.", "f_title": "The 12-Hour Stack", "f_price": "$84.00", "f_compare": "$98.00"}},
         "i": {"type": "p", "settings": {"handle": "clock-in", "stripe": "in", "when": "Before your shift.", "text": "Made to start your shift with steady energy.*", "f_title": "Clock-In", "f_price": "$44.00", "f_compare": "$49.00"}},
-        "o": {"type": "p", "settings": {"handle": "clock-out", "stripe": "out", "when": "After your shift.", "text": "Made for the moment the snack craving shows up.*", "f_title": "Clock-Out", "f_price": "$44.00", "f_compare": "$49.00"}}
+        "o": {"type": "p", "settings": {"handle": "clock-out", "stripe": "out", "when": "After your shift.", "text": "Take it after your meal at home. Blocks the snack attack.*", "f_title": "Clock-Out", "f_price": "$44.00", "f_compare": "$49.00"}}
       },
       "block_order": ["s", "i", "o"],
       "settings": {}

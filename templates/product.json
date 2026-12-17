@@ -192,7 +192,7 @@
           "type": "acc",
           "settings": {
             "q": "When / How To Use?",
-            "a": "<p>Clock-In before your shift. Clock-Out after your shift or when the craving hits. Follow the directions on each label.</p>"
+            "a": "<p>Clock-In before your shift. Clock-Out right after the meal you eat when you get home. Follow the directions on each label.</p>"
           }
         },
         "a5": {
@@ -502,7 +502,7 @@
           "settings": {
             "ph": "Photo: after shift",
             "title": "Pairs with Clock-Out",
-            "text": "Clock-In for your shift, Clock-Out for the evening. Made to work together."
+            "text": "Clock-In for your shift, Clock-Out after your meal at home. Made to work together."
           }
         }
       },
@@ -662,7 +662,7 @@
           "type": "q",
           "settings": {
             "q": "Can I take it with Clock-Out?",
-            "a": "<p>Yes. Clock-In is for your shift, Clock-Out for the evening. Together they're The 12-Hour Stack.</p>"
+            "a": "<p>Yes. Clock-In is for your shift, Clock-Out after your meal at home. Together they're The 12-Hour Stack.</p>"
           }
         },
         "q5": {
