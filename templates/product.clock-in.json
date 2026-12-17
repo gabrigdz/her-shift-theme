@@ -65,28 +65,28 @@
           "type": "benefit",
           "settings": {
             "icon": "scale",
-            "text": "Reduces Body Fat"
+            "text": "Reduces Body Fat*"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
             "icon": "flame",
-            "text": "Boosts Metabolism"
+            "text": "Boosts Metabolism*"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
             "icon": "cookie",
-            "text": "Kills Cravings and Appetite"
+            "text": "Kills Cravings and Appetite*"
           }
         },
         "b4": {
           "type": "benefit",
           "settings": {
             "icon": "bolt",
-            "text": "Increase Energy and Focus"
+            "text": "Increase Energy and Focus*"
           }
         },
         "p1": {

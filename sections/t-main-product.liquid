@@ -141,7 +141,7 @@
       </div>
       <button type="submit" class="t-atc hs-atc" data-hs-atc {% unless cur.available %}disabled{% endunless %}><span data-hs-atc-t>Add to cart</span></button>
       <div class="t-installments">{{ form | payment_terms }}</div>
-      <p class="t-eta2">{% render 'hs-icon', name: 'truck' %}<span>Estimated delivery <strong data-hs-eta="{{ s.eta }}">3–7 business days</strong></span></p>
+      {%- if s.eta != blank -%}<p class="t-eta2">{% render 'hs-icon', name: 'truck' %}<span>Estimated delivery <strong data-hs-eta="{{ s.eta }}">{{ s.eta }} business days</strong></span></p>{%- endif -%}
     {%- endform -%}
 
     <aside class="t-guar2">
@@ -210,31 +210,31 @@
 {"type":"text","id":"title","label":"Title","default":"Fat Burner for Hardworking Women"},
 {"type":"text","id":"plan_option","label":"Variant option for plans","default":"Supply"},
 {"type":"text","id":"plan_heading","label":"Plan heading","default":"Choose your plan"},
-{"type":"text","id":"gifts_line","label":"Gifts line in plan","default":"3 Free Gifts ($125 Value)"},
-{"type":"text","id":"sum_gifts","label":"Gifts line in summary","default":"3 free gifts, $125 total value"},
+{"type":"text","id":"gifts_line","label":"Gifts line in plan","default":"3 Free Gifts"},
+{"type":"text","id":"sum_gifts","label":"Gifts line in summary","default":"3 free gifts included"},
 {"type":"textarea","id":"sub_tip","label":"Subscription note (tooltip)","default":"To pause, skip or cancel, log in to your account or email us. It takes less than a minute."},
-{"type":"text","id":"promise_name","label":"Guarantee name","default":"60-Day Shift Promise"},
-{"type":"text","id":"promise_short","label":"Guarantee short text","default":"Lose at least 5 lbs in 60 days or your money back."},
-{"type":"textarea","id":"promise_text","label":"Guarantee text","default":"Take Clock-In and Clock-Out daily for 60 days. If you haven't lost at least 5 lbs, we'll refund your order. No hassle."},
+{"type":"text","id":"promise_name","label":"Guarantee name","default":"90-Day Shift Promise"},
+{"type":"text","id":"promise_short","label":"Guarantee short text","default":"Not down 20 lbs in 90 days? Full refund. Terms apply."},
+{"type":"textarea","id":"promise_text","label":"Guarantee text","default":"Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order in full, opened packs included. Scale photo on day 1 and day 90 required."},
 {"type":"text","id":"promise_products","label":"Products in the guarantee","default":"Clock-In and Clock-Out"},
 {"type":"product","id":"addon","label":"Add-on product"},
 {"type":"select","id":"addon_pack","label":"Add-on placeholder","options":[{"value":"out","label":"Clock-Out"},{"value":"in","label":"Clock-In"},{"value":"stack","label":"Stack"}],"default":"out"},
 {"type":"text","id":"addon_heading","label":"Add-on heading","default":"Choose your add-on"},
-{"type":"text","id":"addon_band","label":"Add-on Band","default":"Maximize results: save more"},
+{"type":"text","id":"addon_band","label":"Add-on Band","default":"Add Clock-Out: save more"},
 {"type":"text","id":"addon_points","label":"Add-on points (separate with |)","default":"Made for after your shift | Helps with evening cravings | One-time add-on · 30 day supply"},
 {"type":"header","content":"Urgency"},
 {"type":"checkbox","id":"urg_show","label":"Urgency-Box","default":true},
-{"type":"text","id":"urg_title","label":"Title","default":"Selling out fast"},
-{"type":"text","id":"urg_text","label":"Text","default":"Due to high demand, the free gifts are limited."},
+{"type":"text","id":"urg_title","label":"Title","default":"Holiday Sale"},
+{"type":"text","id":"urg_text","label":"Text","default":"Free gifts while supplies last."},
 {"type":"range","id":"urg_pct","label":"Sold % (0 = off, real values only)","min":0,"max":100,"step":1,"default":0},
 {"type":"text","id":"purchased","label":"Purchases line (real numbers only)"},
-{"type":"text","id":"eta","label":"Delivery time (business days)","default":"3-7"},
+{"type":"text","id":"eta","label":"Delivery time (business days)","default":""},
 {"type":"text","id":"wins_title","label":"Result videos title","default":"Transformation Winners"}],
 "blocks":[
 {"type":"slide","name":"Gallery slide","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"select","id":"kind","label":"Graphic","options":[{"value":"offer","label":"Offer"},{"value":"benefits","label":"Benefits"},{"value":"promise","label":"Guarantee"},{"value":"steps","label":"How to use"},{"value":"label","label":"Label"},{"value":"photo","label":"Photo placeholder"}],"default":"offer"},{"type":"select","id":"pack","label":"Packshot","options":[{"value":"in3","label":"3x Clock-In"},{"value":"out3","label":"3x Clock-Out"},{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"},{"value":"stack","label":"Stack"}],"default":"in3"},{"type":"text","id":"label","label":"Description","default":"Clock-In"}]},
 {"type":"benefit","name":"Benefit","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"scale","label":"Scale"},{"value":"flame","label":"Flame"},{"value":"heart","label":"Heart"},{"value":"bolt","label":"Bolt"},{"value":"cookie","label":"Cookie"},{"value":"moon","label":"Moon"}],"default":"flame"},{"type":"text","id":"text","label":"Text","default":"Boosts Metabolism"}]},
 {"type":"plan","name":"Plan","settings":[{"type":"text","id":"value","label":"Variant value","default":"3-Month Supply"},{"type":"number","id":"days","label":"Days","default":90},{"type":"select","id":"mode","label":"Purchase type","options":[{"value":"auto","label":"Subscription when available"},{"value":"sub","label":"Subscription only"},{"value":"one","label":"One-time purchase"}],"default":"auto"},{"type":"checkbox","id":"hide_no_sub","label":"Hide without subscription app","default":false},{"type":"checkbox","id":"or_before","label":"OR divider before","default":false},{"type":"text","id":"badge","label":"Badge"},{"type":"select","id":"badge_style","label":"Badge style","options":[{"value":"raspberry","label":"Raspberry"},{"value":"lime","label":"Lime"}],"default":"raspberry"},{"type":"text","id":"title","label":"Title","default":"90-Day Supply"},{"type":"text","id":"sub_t","label":"Subline","default":"3 Packs / 90 Servings"},{"type":"text","id":"summary","label":"Summary","default":"90-Day Supply | 2 Packs + 1 Pack Free"},{"type":"text","id":"renew","label":"Subscription interval","default":"every 3 months"},{"type":"checkbox","id":"free_ship","label":"Free Shipping","default":false},{"type":"checkbox","id":"gifts","label":"Gifts","default":false},{"type":"checkbox","id":"selected","label":"Preselected","default":false}]},
-{"type":"gift","name":"Gift","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"select","id":"icon","label":"Icon","options":[{"value":"gift","label":"Gift"},{"value":"book","label":"Guide"},{"value":"heart","label":"Heart"},{"value":"truck","label":"Shipping"},{"value":"star","label":"Star"}],"default":"gift"},{"type":"text","id":"title","label":"Title","default":"Mystery Gift"},{"type":"text","id":"value","label":"Value","default":"$25"}]},
+{"type":"gift","name":"Gift","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"select","id":"icon","label":"Icon","options":[{"value":"gift","label":"Gift"},{"value":"book","label":"Guide"},{"value":"heart","label":"Heart"},{"value":"truck","label":"Shipping"},{"value":"star","label":"Star"}],"default":"gift"},{"type":"text","id":"title","label":"Title","default":"Mystery Gift"},{"type":"text","id":"value","label":"Value","default":""}]},
 {"type":"win","name":"Result video","settings":[{"type":"video","id":"video","label":"Video"},{"type":"text","id":"name","label":"Name"},{"type":"text","id":"result","label":"Result"}]},
 {"type":"acc","name":"Accordion","settings":[{"type":"text","id":"q","label":"Title","default":"What's In This?"},{"type":"richtext","id":"a","label":"Text","default":"<p>Text</p>"}]}
 ]}
