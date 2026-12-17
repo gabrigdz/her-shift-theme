@@ -47,7 +47,6 @@
   /* promise counter */
   $$('[data-v-count]').forEach(function(el){var n=parseInt(el.getAttribute('data-v-count'),10)||0,o={v:0};el.textContent='0';
     ST.create({trigger:el,start:'top 85%',once:true,onEnter:function(){G.to(o,{v:n,duration:1.6,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)}})}})});
-  /* headlines: one calm fade, no per-word split (readability) */
-  $$('main h2').forEach(function(h){G.from(h,{y:16,opacity:0,duration:.6,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 92%',once:true}})});
+  /* headlines stay static so they are always readable */
   window.addEventListener('load',function(){ST.refresh()});
 })();
