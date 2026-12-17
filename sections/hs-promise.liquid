@@ -11,7 +11,7 @@
       {%- endif -%}
       <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
         {%- if s.cta != blank -%}<a class="hs-btn hs-btn--gold" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a>{%- endif -%}
-        <a class="hs-link" href="{{ settings.hs_promise_url | default: '#' }}">{{ s.link }}</a>
+        <a class="hs-link" href="{{ settings.hs_promise_url | default: '/pages/shift-promise' }}">{{ s.link }}</a>
       </div>
       <p class="hs-small" style="margin-top:16px">Results vary. See full terms.</p>
     </div>
