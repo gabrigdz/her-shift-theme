@@ -1,87 +1,79 @@
+{%- comment -%}
+  v10 buy box. Order: name, what it is, why (3 lines), sale deadline, plans (per month first),
+  add to cart, promise, payment terms, 3 short answers. JS hooks from her-shift.js are kept:
+  [data-hs-pdp] [data-hs-json] .hs-plan[data-value|days|label|sub|gifts] [name=id] .hs-atc [data-hs-atc] [data-hs-atc-t] .hs-sticky
+{%- endcomment -%}
 {%- assign s = section.settings -%}
 {%- assign p = product -%}
 {%- assign cur = p.selected_or_first_available_variant -%}
 {%- assign plan_idx = -1 -%}{%- assign want = s.plan_option | downcase -%}
 {%- for o in p.options_with_values -%}{%- assign on = o.name | downcase -%}{%- if on == want -%}{%- assign plan_idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
 {%- assign has_sp = false -%}{%- if p.selling_plan_groups.size > 0 -%}{%- assign has_sp = true -%}{%- endif -%}
-{%- assign best_day = 0 -%}
+{%- comment -%} pre-pass: price per plan length, "days:price," — used for the "only $x more" nudge {%- endcomment -%}
+{%- assign tiers = '' -%}
 {%- for block in section.blocks -%}{%- if block.type == 'plan' -%}
-  {%- if has_sp == false and block.settings.mode == 'sub' -%}{%- continue -%}{%- endif -%}
+  {%- if has_sp == false -%}{%- if block.settings.mode == 'sub' or block.settings.hide_no_sub -%}{%- continue -%}{%- endif -%}{%- endif -%}
   {%- for v in p.variants -%}
     {%- assign match = false -%}{%- if plan_idx > -1 -%}{%- if v.options[plan_idx] == block.settings.value -%}{%- assign match = true -%}{%- endif -%}{%- else -%}{%- assign match = true -%}{%- endif -%}
-    {%- if match -%}{%- assign pr = v.price -%}{%- if block.settings.mode != 'one' and has_sp and v.selling_plan_allocations.size > 0 -%}{%- assign pr = v.selling_plan_allocations[0].price -%}{%- endif -%}{%- assign d = block.settings.days | divided_by: 30 | at_least: 1 -%}{%- assign pd = pr | divided_by: d -%}{%- if best_day == 0 or pd < best_day -%}{%- assign best_day = pd -%}{%- endif -%}{%- break -%}{%- endif -%}
+    {%- if match -%}{%- assign pr = v.price -%}{%- if block.settings.mode != 'one' and has_sp and v.selling_plan_allocations.size > 0 -%}{%- assign pr = v.selling_plan_allocations[0].price -%}{%- endif -%}{%- assign tiers = tiers | append: block.settings.days | append: ':' | append: pr | append: ',' -%}{%- break -%}{%- endif -%}
   {%- endfor -%}
 {%- endif -%}{%- endfor -%}
+{%- assign tier_list = tiers | split: ',' -%}
 {%- capture tipicon -%}<svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.2" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2v3.6M7 4.2v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>{%- endcapture -%}
-{%- capture promise_html -%}<p>{{ s.promise_text }}</p><p><strong>To qualify:</strong></p><ol><li>Take a dated photo of your scale on day 1.</li><li>Take {{ s.promise_products }} every day, as directed, for 90 days.</li><li>Take another dated photo of your scale on day 90.</li></ol><p>Not down at least 20 lbs? Send both photos and we refund your order in full, opened packs included. Results vary. <a href="/pages/shift-promise">Full terms</a></p>{%- endcapture -%}
-<section class="t-pdp" id="top" data-hs-pdp>
+{%- capture check -%}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture promise_html -%}<p>{{ s.promise_text }}</p><p><strong>To qualify</strong></p><ol><li>Take a dated photo of your scale on day 1.</li><li>Take {{ s.promise_products }} every day, as directed, for 90 days.</li><li>Take another dated photo of your scale on day 90.</li></ol><p>Not down at least 20 lbs? Send both photos and we refund your order in full, opened packs included. Results vary. <a href="{{ settings.hs_promise_url | default: '/pages/shift-promise' }}">Full terms</a></p>{%- endcapture -%}
+<section class="t-pdp pd" id="top" data-hs-pdp>
 <script type="application/json" data-hs-json>{"url":{{ p.url | json }},"planOption":{{ plan_idx }},"selected":{{ cur.id }},"variants":[{%- for v in p.variants -%}{"id":{{ v.id }},"title":{{ v.title | json }},"options":{{ v.options | json }},"price":{{ v.price }},"compare_at_price":{{ v.compare_at_price | default: 0 }},"available":{{ v.available }}{%- if v.selling_plan_allocations.size > 0 -%},"sp":{"id":{{ v.selling_plan_allocations[0].selling_plan.id }},"price":{{ v.selling_plan_allocations[0].price }}}{%- endif -%}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}</script>
 <div class="t-pw t-pdp__grid">
-  {%- comment -%} GALLERY: shows uploaded slide images; without any, one calm image slot {%- endcomment -%}
-  {%- assign img_n = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'slide' and block.settings.image != blank -%}{%- assign img_n = img_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-  {%- if img_n == 0 -%}{%- for m in p.media -%}{%- if m.media_type == 'image' -%}{%- assign img_n = img_n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- assign use_media = true -%}{%- endif -%}
-  <div class="t-gal hs-gal" data-hs-gal>
+  {%- comment -%} GALLERY: product images first, then the lifestyle photos from the slide blocks {%- endcomment -%}
+  {%- assign img_n = 0 -%}
+  {%- for m in p.media -%}{%- if m.media_type == 'image' -%}{%- assign img_n = img_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- for block in section.blocks -%}{%- if block.type == 'slide' and block.settings.image != blank -%}{%- assign img_n = img_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  <div class="t-gal hs-gal pd-gal" data-hs-gal>
     <div class="t-gal__main">
-      {%- if img_n > 1 -%}<button class="t-gal__arrow t-gal__arrow--p" data-t-gal="p" aria-label="Previous">{% render 'hs-icon', name: 'arrow-l' %}</button>{%- endif -%}
+      {%- if img_n > 1 -%}<button type="button" class="t-gal__arrow t-gal__arrow--p" data-t-gal="p" aria-label="Previous image">{% render 'hs-icon', name: 'arrow-l' %}</button>{%- endif -%}
       <div class="t-gal__track hs-gal__track">
         {%- if img_n == 0 -%}
           <div class="t-gal__slide"><span class="t-slot" role="img" aria-label="{{ s.short_name | escape }}"></span></div>
-        {%- elsif use_media -%}
-          {%- for m in p.media -%}{%- if m.media_type == 'image' -%}<div class="t-gal__slide">{{ m | image_url: width: 1400 | image_tag: alt: m.alt, sizes: '(min-width: 750px) 50vw, 100vw', widths: '500,800,1100,1400' }}</div>{%- endif -%}{%- endfor -%}
-        {%- else -%}
-          {%- for block in section.blocks -%}{%- if block.type == 'slide' and block.settings.image != blank -%}
-            <div class="t-gal__slide" {{ block.shopify_attributes }}>{{ block.settings.image | image_url: width: 1400 | image_tag: alt: block.settings.label, sizes: '(min-width: 750px) 50vw, 100vw', widths: '500,800,1100,1400' }}</div>
-          {%- endif -%}{%- endfor -%}
         {%- endif -%}
+        {%- for m in p.media -%}{%- if m.media_type == 'image' -%}{%- assign alt = m.alt | default: p.title -%}<div class="t-gal__slide">{{ m | image_url: width: 1400 | image_tag: alt: alt, sizes: '(min-width: 750px) 50vw, 100vw', widths: '500,800,1100,1400', fetchpriority: 'high' }}</div>{%- endif -%}{%- endfor -%}
+        {%- for block in section.blocks -%}{%- if block.type == 'slide' and block.settings.image != blank -%}
+          {%- assign alt = block.settings.image.alt | default: block.settings.label -%}
+          <div class="t-gal__slide" {{ block.shopify_attributes }}>{{ block.settings.image | image_url: width: 1400 | image_tag: alt: alt, loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '500,800,1100,1400' }}</div>
+        {%- endif -%}{%- endfor -%}
       </div>
-      {%- if img_n > 1 -%}<button class="t-gal__arrow t-gal__arrow--n" data-t-gal="n" aria-label="Next">{% render 'hs-icon', name: 'arrow' %}</button><span class="t-gal__count"><span data-t-count>1</span> / {{ img_n }}</span>{%- endif -%}
+      {%- if img_n > 1 -%}<button type="button" class="t-gal__arrow t-gal__arrow--n" data-t-gal="n" aria-label="Next image">{% render 'hs-icon', name: 'arrow' %}</button><span class="t-gal__count"><span data-t-count>1</span> / {{ img_n }}</span>{%- endif -%}
     </div>
     {%- if img_n > 1 -%}
     <div class="t-thumbs">
       {%- assign k = 0 -%}
-      {%- if use_media -%}
-        {%- for m in p.media -%}{%- if m.media_type == 'image' -%}<button class="hs-thumb {% if k == 0 %}is-on{% endif %}" aria-label="Image {{ k | plus: 1 }} of {{ img_n }}">{{ m | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}</button>{%- assign k = k | plus: 1 -%}{%- endif -%}{%- endfor -%}
-      {%- else -%}
-        {%- for block in section.blocks -%}{%- if block.type == 'slide' and block.settings.image != blank -%}<button class="hs-thumb {% if k == 0 %}is-on{% endif %}" aria-label="Image {{ k | plus: 1 }} of {{ img_n }}">{{ block.settings.image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}</button>{%- assign k = k | plus: 1 -%}{%- endif -%}{%- endfor -%}
-      {%- endif -%}
+      {%- for m in p.media -%}{%- if m.media_type == 'image' -%}<button type="button" class="hs-thumb {% if k == 0 %}is-on{% endif %}" aria-label="Image {{ k | plus: 1 }} of {{ img_n }}">{{ m | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}</button>{%- assign k = k | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      {%- for block in section.blocks -%}{%- if block.type == 'slide' and block.settings.image != blank -%}<button type="button" class="hs-thumb {% if k == 0 %}is-on{% endif %}" aria-label="Image {{ k | plus: 1 }} of {{ img_n }}">{{ block.settings.image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}</button>{%- assign k = k | plus: 1 -%}{%- endif -%}{%- endfor -%}
     </div>
     {%- endif -%}
   </div>
 
   {%- comment -%} BUY BOX {%- endcomment -%}
-  <div class="t-buy">
-    {%- if s.rating != blank -%}
-    <div class="t-rev"><a class="t-stars" href="#reviews" aria-label="Read customer reviews">{%- for i in (1..5) -%}<svg viewBox="0 0 20 19"><path d="M10 .8l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L10 15l-5.7 3.1 1.2-6.3L.9 7.4l6.3-.8z" fill="currentColor"/></svg>{%- endfor -%}</a><a href="#reviews">{{ s.rating }}</a></div>
-    {%- endif -%}
-    <div>
-      <h1 class="t-title">{{ s.title | default: p.title }}</h1>
-      <div class="t-pills" style="margin-top:16px">
-        {%- if best_day > 0 -%}<span class="t-daily">From {{ best_day | money }}/mo</span>{%- endif -%}
-        {%- if settings.hs_sale_label != blank -%}<span class="t-sale">{{ settings.hs_sale_label }}</span>{%- endif -%}
-      </div>
+  <div class="t-buy pd-buy">
+    <div class="pd-head">
+      <h1 class="pd-title">{{ s.title | default: p.title }}</h1>
+      {%- if s.sub != blank -%}<p class="pd-sub">{{ s.sub }}</p>{%- endif -%}
     </div>
-    <div class="t-bens">
-      {%- for block in section.blocks -%}{%- if block.type == 'benefit' -%}<div class="t-ben" {{ block.shopify_attributes }}><span class="t-ben__i">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}</span><span>{{ block.settings.text }}</span></div>{%- endif -%}{%- endfor -%}
-    </div>
+    <ul class="pd-bens">
+      {%- for block in section.blocks -%}{%- if block.type == 'benefit' -%}<li {{ block.shopify_attributes }}><span class="pd-bens__i">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}</span><span>{{ block.settings.text }}</span></li>{%- endif -%}{%- endfor -%}
+    </ul>
 
-    {%- if s.urg_show -%}
-    {%- assign offer_short = settings.hs_sale_offer | split: '+' | first | strip -%}
-    <div class="t-urg2" data-hs-cd-hide>
-      <div>
-        <p class="t-urg2__t">{{ s.urg_title }}</p>
-        <p class="t-urg2__s">{{ s.urg_text }}</p>
-        {%- if s.urg_pct > 0 -%}<div class="t-urg__bar" role="progressbar" aria-valuenow="{{ s.urg_pct }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ s.urg_pct }}%"></i></div><p class="t-urg2__s">{{ s.urg_pct }}% sold</p>{%- endif -%}
-      </div>
-      <div class="t-urg2__cd"><span>Ends in</span><span class="hs-cd" data-hs-cd="{{ settings.hs_sale_end }}"><b>0d</b><b>00h</b><b>00m</b><b>00s</b></span></div>
-    </div>
-    {%- endif -%}
-
-    {%- form 'product', p, class: 't-form', data-hs-form: '', novalidate: 'novalidate' -%}
+    {%- form 'product', p, class: 't-form pd-form', data-hs-form: '', novalidate: 'novalidate' -%}
       <input type="hidden" name="id" value="{{ cur.id }}">
       <input type="hidden" name="selling_plan" value="">
       {%- if has_sp -%}<input type="checkbox" data-hs-subtog hidden>{%- endif -%}
-      <h2 class="t-h">{{ s.plan_heading }}</h2>
-      <div class="t-plans" role="radiogroup" aria-label="{{ s.plan_heading }}">
+      <div class="pd-plans-head">
+        <h2 class="pd-label" id="PdPlans-{{ section.id }}">{{ s.plan_heading }}</h2>
+        {%- if s.urg_show and settings.hs_sale_end != blank -%}
+        <p class="pd-sale" data-hs-cd-hide><span>{{ s.urg_title }}</span> <span class="hs-cd pd-cd" data-hs-cd="{{ settings.hs_sale_end }}" aria-label="Time left"><b>0d</b> <b>00h</b> <b>00m</b><b>00s</b></span></p>
+        {%- endif -%}
+      </div>
+      <div class="pd-plans" role="radiogroup" aria-labelledby="PdPlans-{{ section.id }}">
         {%- for block in section.blocks -%}{%- if block.type == 'plan' -%}
           {%- assign b = block.settings -%}
           {%- if has_sp == false -%}{%- if b.mode == 'sub' or b.hide_no_sub -%}{%- continue -%}{%- endif -%}{%- endif -%}
@@ -90,26 +82,34 @@
           {%- if pv -%}
           {%- assign d = b.days | at_least: 1 -%}{%- assign mo = b.days | divided_by: 30 | at_least: 1 -%}{%- assign pr = pv.price -%}{%- assign cmp = pv.compare_at_price | default: 0 -%}
           {%- assign is_sub = false -%}{%- if b.mode != 'one' and has_sp and pv.selling_plan_allocations.size > 0 -%}{%- assign is_sub = true -%}{%- assign pr = pv.selling_plan_allocations[0].price -%}{%- if cmp < pv.price -%}{%- assign cmp = pv.price -%}{%- endif -%}{%- endif -%}
-          {%- if b.or_before -%}<div class="t-or" aria-hidden="true"><span>OR</span></div>{%- endif -%}
-          <article class="t-plan hs-plan {% if b.selected %}is-on{% endif %}" data-value="{{ b.value | escape }}" data-days="{{ d }}" data-label="{{ b.summary | default: b.title | escape }}" data-sub="{% if is_sub %}1{% else %}0{% endif %}" data-gifts="{% if b.gifts %}1{% else %}0{% endif %}" {{ block.shopify_attributes }}>
-            {%- if b.badge != blank -%}<div class="t-plan__badge {% if b.badge_style == 'lime' %}t-plan__badge--lime{% endif %}">{{ b.badge }}</div>{%- endif -%}
-            <label class="t-plan__choice">
-              <input type="radio" name="t-plan" {% if b.selected %}checked{% endif %}><span class="t-radio" aria-hidden="true"></span>
-              <span class="t-plan__copy"><strong>{{ b.title }}</strong>{%- if b.sub_t != blank -%}<span>{{ b.sub_t }}</span>{%- endif -%}{%- if b.note != blank -%}<span class="t-plan__note">{{ b.note }}</span>{%- endif -%}{%- if cmp > pr -%}{%- assign sv = cmp | minus: pr -%}<span class="t-saving">Save {{ sv | money_without_trailing_zeros }}</span>{%- endif -%}</span>
-              <span class="t-plan__pricing"><span class="t-plan__pm"><strong>{{ pr | divided_by: mo | money }}</strong><small>/mo</small></span><span class="t-plan__tot">{%- if cmp > pr -%}<s>{{ cmp | money_without_trailing_zeros }}</s> {% endif -%}{{ pr | money_without_trailing_zeros }} total</span></span>
+          {%- assign per_mo = pr | divided_by: mo -%}
+          {%- assign note = b.note -%}
+          {%- if note == blank and b.badge != blank and mo > 1 -%}
+            {%- assign prev_days = b.days | minus: 30 | append: '' -%}
+            {%- for t in tier_list -%}{%- assign tp = t | split: ':' -%}{%- if tp[0] == prev_days -%}{%- assign more = pr | minus: tp[1] -%}{%- assign prev_mo = mo | minus: 1 -%}{%- if more > 0 -%}{%- capture note -%}Only {{ more | money_without_trailing_zeros }} more than {{ prev_mo }} {% if prev_mo == 1 %}month{% else %}months{% endif %}{%- endcapture -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+          {%- endif -%}
+          <article class="hs-plan pd-plan {% if b.selected %}is-on{% endif %}{% if b.badge != blank %} pd-plan--badge{% endif %}" data-value="{{ b.value | escape }}" data-days="{{ d }}" data-label="{{ b.summary | default: b.title | escape }}" data-sub="{% if is_sub %}1{% else %}0{% endif %}" data-gifts="{% if b.gifts %}1{% else %}0{% endif %}" {{ block.shopify_attributes }}>
+            {%- if b.badge != blank -%}<span class="pd-plan__badge">{{ b.badge }}</span>{%- endif -%}
+            <label class="pd-plan__row">
+              <input type="radio" name="t-plan-{{ section.id }}" value="{{ b.value | escape }}" {% if b.selected %}checked{% endif %}><span class="pd-radio" aria-hidden="true"></span>
+              <span class="pd-plan__name"><strong>{{ b.title }}</strong>{%- if b.sub_t != blank -%}<span>{{ b.sub_t }}</span>{%- endif -%}</span>
+              <span class="pd-plan__price"><span class="pd-plan__pm"><strong>{{ per_mo | money_without_trailing_zeros }}</strong>/mo</span><span class="pd-plan__tot">{%- if cmp > pr -%}<s>{{ cmp | money_without_trailing_zeros }}</s> {% endif -%}{{ pr | money_without_trailing_zeros }}{% if mo > 1 %} total{% endif %}</span></span>
             </label>
-            <div class="t-plan__details">
-              <ul class="t-feats">
-                {%- if b.free_ship -%}<li>Free Shipping</li>{%- endif -%}
-                {%- if is_sub -%}<li>Autoships at {{ pr | money }} {{ b.renew }}</li><li>Pause, skip or cancel anytime<span class="t-tip"><button type="button" class="t-tip__btn" data-t-tip aria-label="Subscription info">{{ tipicon }}</button><span class="t-tip__panel" hidden><span>{{ s.sub_tip }}</span></span></span></li>{%- endif -%}
-                <li>{{ s.promise_line | default: s.promise_name }}<span class="t-tip"><button type="button" class="t-tip__btn" data-t-tip aria-label="{{ s.promise_name }}">{{ tipicon }}</button><span class="t-tip__panel" hidden>{{ promise_html }}</span></span></li>
-                {%- if b.gifts -%}<li>{{ s.gifts_line }}</li>{%- endif -%}
+            <div class="pd-plan__more">
+              <ul class="pd-feats">
+                {%- if cmp > pr -%}{%- assign sv = cmp | minus: pr -%}<li class="pd-feats__save">{{ check }}You save {{ sv | money_without_trailing_zeros }}</li>{%- endif -%}
+                {%- if note != blank -%}<li>{{ check }}{{ note }}</li>{%- endif -%}
+                {%- if b.free_ship -%}<li>{{ check }}Free shipping</li>{%- endif -%}
+                {%- if is_sub -%}<li>{{ check }}Autoships at {{ pr | money_without_trailing_zeros }} {{ b.renew }}</li><li>{{ check }}Pause, skip or cancel anytime<span class="t-tip"><button type="button" class="t-tip__btn" data-t-tip aria-label="Subscription info">{{ tipicon }}</button><span class="t-tip__panel" hidden><span>{{ s.sub_tip }}</span></span></span></li>{%- endif -%}
               </ul>
               {%- if b.gifts -%}
-              <div class="t-gifts">
+              <div class="pd-gifts">
+                <p class="pd-gifts__h">{{ s.gifts_line }}</p>
+                <ul class="pd-gifts__l">
                 {%- for gb in section.blocks -%}{%- if gb.type == 'gift' -%}
-                  <div class="t-gift" {{ gb.shopify_attributes }}><div class="t-gift__img">{%- if gb.settings.image != blank -%}{{ gb.settings.image | image_url: width: 200 | image_tag: alt: gb.settings.title, loading: 'lazy' }}{%- else -%}{%- assign gi = gb.settings.icon -%}{% render 'hs-icon', name: gi %}{%- endif -%}</div><span>{{ gb.settings.title }}</span><div class="t-gift__val">{%- if gb.settings.value != blank -%}<s>{{ gb.settings.value }}</s>{%- endif -%}Free</div></div>
+                  <li {{ gb.shopify_attributes }}><span class="pd-gifts__i">{%- if gb.settings.image != blank -%}{{ gb.settings.image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- else -%}{%- assign gi = gb.settings.icon -%}{% render 'hs-icon', name: gi %}{%- endif -%}</span><span>{{ gb.settings.title }}</span></li>
                 {%- endif -%}{%- endfor -%}
+                </ul>
               </div>
               {%- endif -%}
             </div>
@@ -120,125 +120,77 @@
 
       {%- for o in p.options_with_values -%}
         {%- if forloop.index0 != plan_idx and o.values.size > 1 -%}{%- assign oi = forloop.index0 -%}
-        <div class="t-flavors"><h2 class="t-h">Choose your {{ o.name | downcase }}</h2><div class="t-flavors__opts">
+        <div class="t-flavors"><h2 class="pd-label">Choose your {{ o.name | downcase }}</h2><div class="t-flavors__opts">
           {%- for val in o.values -%}<label class="t-flavor"><input type="radio" name="t-opt-{{ oi }}" value="{{ val | escape }}" data-hs-opt="{{ oi }}" {% if o.selected_value == val %}checked{% endif %}><span>{{ val }}</span></label>{%- endfor -%}
         </div></div>
         {%- endif -%}
       {%- endfor -%}
 
-      {%- assign ad = s.addon -%}
-      {%- if ad != blank and ad.id != p.id -%}{%- assign av = ad.selected_or_first_available_variant -%}
-      <div class="t-addon hs-addon2">
-        <h2 class="t-h">{{ s.addon_heading }}</h2>
-        <p class="t-addon__band">{{ s.addon_band }}</p>
-        <label class="t-addon__body">
-          <input type="checkbox" hidden data-hs-addon-v="{{ av.id }}" data-price="{{ av.price }}" data-title="{{ ad.title | escape }}">
-          <span class="t-addon__img">{%- if ad.featured_image -%}{{ ad.featured_image | image_url: width: 200 | image_tag: alt: ad.title, loading: 'lazy' }}{%- else -%}{%- render 't-pack', kind: s.addon_pack -%}{%- endif -%}</span>
-          <span><span class="t-addon__t">{{ ad.title }}</span><br>{%- if av.compare_at_price > av.price -%}{%- assign aoff = av.compare_at_price | minus: av.price | times: 100 | divided_by: av.compare_at_price -%}<span class="t-addon__save">SAVE {{ aoff }}%</span>{%- endif -%}
-            <ul class="t-addon__list">{%- assign al = s.addon_points | split: '|' -%}{%- for x in al -%}<li>{{ x | strip }}</li>{%- endfor -%}</ul></span>
-          <span class="t-addon__act"><span class="t-prices">{%- if av.compare_at_price > av.price -%}<s>{{ av.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}<strong>{{ av.price | money_without_trailing_zeros }}</strong></span><span class="t-addon__btn">Add to order</span></span>
-        </label>
-      </div>
-      {%- endif -%}
-
-      <div class="t-sum">
-        <h2 class="t-sum__head">Order summary</h2>
-        <div class="t-sum__row t-sum__row--main">
-          <span><strong>{{ s.short_name | default: p.title }}</strong><span class="t-sum__plan" data-hs-sum-l>{{ cur.title }}</span></span>
-          <span class="t-prices" data-hs-sum-p>{% if cur.compare_at_price > cur.price %}<s>{{ cur.compare_at_price | money }}</s>{% endif %}<strong>{{ cur.price | money }}</strong></span>
+      <button type="submit" class="t-atc hs-atc pd-atc" data-hs-atc {% unless cur.available %}disabled{% endunless %}><span data-hs-atc-t>Add to cart</span></button>
+      <aside class="pd-promise" aria-labelledby="PdPromise-{{ section.id }}">
+        <span class="pd-promise__i">{% render 'hs-icon', name: 'shield' %}</span>
+        <div>
+          <h2 class="pd-promise__h" id="PdPromise-{{ section.id }}">{{ s.promise_name }}</h2>
+          <p>{{ s.promise_short }} <button type="button" class="pd-link" data-t-dialog="TPromise-{{ section.id }}">How it works</button></p>
+          {%- assign st = s.stack -%}
+          {%- if st != blank and st.id != p.id -%}
+            {%- assign st_mo = 0 -%}
+            {%- for v in st.variants -%}{%- assign vm = v.title | split: '-' | first | plus: 0 | at_least: 1 -%}{%- assign vpm = v.price | divided_by: vm -%}{%- if st_mo == 0 or vpm < st_mo -%}{%- assign st_mo = vpm -%}{%- endif -%}{%- endfor -%}
+            <p class="pd-promise__up">{{ s.stack_text }} <a class="pd-link" href="{{ st.url }}">{{ s.stack_cta }}{% if st_mo > 0 %}, from {{ st_mo | money_without_trailing_zeros }}/mo{% endif %}</a></p>
+          {%- endif -%}
         </div>
-        <div class="t-sum__row" data-hs-sum-gifts><span class="t-sum__gift">{% render 'hs-icon', name: 'gift' %}{{ s.sum_gifts }}</span><span>Free</span></div>
-        <p class="t-sum__row" data-hs-sum-addon hidden></p>
-        <p class="t-sum__save" data-hs-sum-save hidden></p>
-      </div>
-      <button type="submit" class="t-atc hs-atc" data-hs-atc {% unless cur.available %}disabled{% endunless %}><span data-hs-atc-t>Add to cart</span></button>
-      <div class="t-installments">{{ form | payment_terms }}</div>
-      {%- if s.eta != blank -%}<p class="t-eta2">{% render 'hs-icon', name: 'truck' %}<span>Estimated delivery <strong data-hs-eta="{{ s.eta }}">{{ s.eta }} business days</strong></span></p>{%- endif -%}
+        <dialog class="t-dialog" id="TPromise-{{ section.id }}" aria-labelledby="TPromiseH-{{ section.id }}"><button type="button" class="t-dialog__x" data-t-dclose aria-label="Close">{% render 'hs-icon', name: 'close' %}</button><h2 id="TPromiseH-{{ section.id }}">{{ s.promise_name }}</h2>{{ promise_html }}</dialog>
+      </aside>
+      <div class="t-installments pd-terms">{{ form | payment_terms }}</div>
     {%- endform -%}
 
-    <aside class="t-guar2">
-      <span class="t-guar2__i">{% render 'hs-icon', name: 'shield' %}</span>
-      <div>
-        <h2>{{ s.promise_name }}</h2>
-        <p>{{ s.promise_short }} <button type="button" class="t-guar__btn" data-t-dialog="TPromise-{{ section.id }}">See how it works</button></p>
-      </div>
-      <dialog class="t-dialog" id="TPromise-{{ section.id }}"><button class="t-dialog__x" data-t-dclose aria-label="Close">{% render 'hs-icon', name: 'close' %}</button><h2>{{ s.promise_name }}</h2>{{ promise_html }}</dialog>
-    </aside>
 
 
-    {%- if s.purchased != blank -%}<p class="t-buyers"><span class="t-eta__dot"></span>{{ s.purchased }}</p>{%- endif -%}
-
-    {%- assign wins = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'win' -%}{%- if block.settings.video != blank or request.design_mode -%}{%- assign wins = wins | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+    {%- assign wins = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'win' and block.settings.video != blank -%}{%- assign wins = wins | plus: 1 -%}{%- endif -%}{%- endfor -%}
     {%- if wins > 0 -%}
     <div class="t-gw">
       <div class="t-gw__head"><h2 class="t-gw__heading">{{ s.wins_title }}</h2></div>
       <div class="t-gw__view">
         <div class="t-gw__track" id="TGw-{{ section.id }}">
-          {%- for block in section.blocks -%}{%- if block.type == 'win' -%}{%- if block.settings.video == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+          {%- for block in section.blocks -%}{%- if block.type == 'win' and block.settings.video != blank -%}
           <div {{ block.shopify_attributes }}>
-            <div class="t-gw__media" data-t-play>
-              {%- if block.settings.video != blank -%}{{ block.settings.video | video_tag: playsinline: true, muted: true, loop: true, preload: 'none', image_size: '400x' }}{%- else -%}<span class="t-slot"></span>{%- endif -%}
-              <span class="t-gw__play"></span>
-            </div>
-            <p class="t-gw__cap"><strong>{{ block.settings.name | default: 'Name' }}</strong> | {{ block.settings.result | default: 'her result' }}</p>
+            <div class="t-gw__media" data-t-play>{{ block.settings.video | video_tag: playsinline: true, muted: true, loop: true, preload: 'none', image_size: '400x' }}<span class="t-gw__play"></span></div>
+            <p class="t-gw__cap"><strong>{{ block.settings.name }}</strong> | {{ block.settings.result }}</p>
           </div>
           {%- endif -%}{%- endfor -%}
         </div>
-        <button class="t-gw__next" data-t-next="TGw-{{ section.id }}" aria-label="Next">{% render 'hs-icon', name: 'chev' %}</button>
+        <button type="button" class="t-gw__next" data-t-next="TGw-{{ section.id }}" aria-label="Next">{% render 'hs-icon', name: 'chev' %}</button>
       </div>
       <div class="t-gw__prog"><span data-t-prog="TGw-{{ section.id }}"></span></div>
     </div>
     {%- endif -%}
 
-    <div class="t-acc">
+    <div class="t-acc pd-acc">
       {%- for block in section.blocks -%}{%- if block.type == 'acc' -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.q }}</summary><div class="t-acc__b">{{ block.settings.a }}</div></details>{%- endif -%}{%- endfor -%}
     </div>
-    <p class="t-fda">* {{ settings.hs_fda }}</p>
   </div>
 </div>
 </section>
 
-<div class="hs-sticky">
+<div class="hs-sticky pd-sticky">
   <div class="hs-sticky__in">
     <div class="hs-sticky__info"><b>{{ s.short_name }}</b><span data-hs-sticky-p></span></div>
-    <button class="t-atc" data-hs-sticky-btn data-hs-atc><span data-hs-atc-t>Add to cart</span></button>
+    <button type="button" class="t-atc" data-hs-sticky-btn data-hs-atc><span data-hs-atc-t>Add to cart</span></button>
   </div>
 </div>
+<script>
+(function(){
+  var root=document.querySelector('[data-hs-pdp]');if(!root)return;
+  /* keyboard: arrow keys move the radio; hand the change to the card's click handler */
+  root.querySelectorAll('.pd-plan input[type=radio]').forEach(function(r){r.addEventListener('change',function(){var n=r.closest('.hs-plan').querySelector('.pd-plan__name');n&&n.click()})});
+  /* one money format: $88, not $88.00 */
+  function trim(el){var t=el.innerHTML,n=t.replace(/(\d)\.00(?!\d)/g,'$1');if(n!==t)el.innerHTML=n}
+  document.querySelectorAll('[data-hs-atc-t],[data-hs-sticky-p]').forEach(function(el){trim(el);new MutationObserver(function(){trim(el)}).observe(el,{childList:true,characterData:true,subtree:true})});
+  /* phones: keep the buy bar in reach whenever the main button is off screen */
+  var bar=document.querySelector('.pd-sticky'),atc=root.querySelector('.pd-atc');
+  if(bar&&atc&&'IntersectionObserver' in window){var mq=window.matchMedia('(max-width:749px)');new IntersectionObserver(function(e){bar.classList.toggle('pd-show',mq.matches&&!e[0].isIntersecting)}).observe(atc)}
+})();
+</script>
 {% schema %}
-{"name":"T Product (buy box)","settings":[
-{"type":"text","id":"short_name","label":"Short name","default":"Clock-In"},
-{"type":"text","id":"rating","label":"Rating line (real numbers only)"},
-{"type":"text","id":"title","label":"Title","default":"Fat Burner for Hardworking Women"},
-{"type":"text","id":"plan_option","label":"Variant option for plans","default":"Supply"},
-{"type":"text","id":"plan_heading","label":"Plan heading","default":"Choose your plan"},
-{"type":"text","id":"gifts_line","label":"Gifts line in plan","default":"2 Free Gifts"},
-{"type":"text","id":"sum_gifts","label":"Gifts line in summary","default":"2 free gifts included"},
-{"type":"textarea","id":"sub_tip","label":"Subscription note (tooltip)","default":"To pause, skip or cancel, log in to your account or email us. It takes less than a minute."},
-{"type":"text","id":"promise_name","label":"Guarantee name","default":"90-Day Shift Promise"},
-{"type":"text","id":"promise_line","label":"Guarantee line in plan cards"},
-{"type":"text","id":"promise_short","label":"Guarantee short text","default":"Not down 20 lbs in 90 days? Full refund. Terms apply."},
-{"type":"textarea","id":"promise_text","label":"Guarantee text","default":"Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order in full, opened packs included. Scale photo on day 1 and day 90 required."},
-{"type":"text","id":"promise_products","label":"Products in the guarantee","default":"Clock-In and Clock-Out"},
-{"type":"product","id":"addon","label":"Add-on product"},
-{"type":"select","id":"addon_pack","label":"Add-on placeholder","options":[{"value":"out","label":"Clock-Out"},{"value":"in","label":"Clock-In"},{"value":"stack","label":"Stack"}],"default":"out"},
-{"type":"text","id":"addon_heading","label":"Add-on heading","default":"Choose your add-on"},
-{"type":"text","id":"addon_band","label":"Add-on Band","default":"Add Clock-Out: save more"},
-{"type":"text","id":"addon_points","label":"Add-on points (separate with |)","default":"Made for after your shift | Helps with evening cravings | One-time add-on · 30 day supply"},
-{"type":"header","content":"Urgency"},
-{"type":"checkbox","id":"urg_show","label":"Urgency-Box","default":true},
-{"type":"text","id":"urg_title","label":"Title","default":"Holiday Sale"},
-{"type":"text","id":"urg_text","label":"Text","default":"Ends Dec 31 at 11:59 PM ET. Free gifts with every 3-month plan."},
-{"type":"range","id":"urg_pct","label":"Sold % (0 = off, real values only)","min":0,"max":100,"step":1,"default":0},
-{"type":"text","id":"purchased","label":"Purchases line (real numbers only)"},
-{"type":"text","id":"eta","label":"Delivery time (business days)"},
-{"type":"text","id":"wins_title","label":"Result videos title","default":"Transformation Winners"}],
-"blocks":[
-{"type":"slide","name":"Gallery slide","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"select","id":"kind","label":"Graphic","options":[{"value":"offer","label":"Offer"},{"value":"benefits","label":"Benefits"},{"value":"promise","label":"Guarantee"},{"value":"steps","label":"How to use"},{"value":"label","label":"Label"},{"value":"photo","label":"Photo placeholder"}],"default":"offer"},{"type":"select","id":"pack","label":"Packshot","options":[{"value":"in3","label":"3x Clock-In"},{"value":"out3","label":"3x Clock-Out"},{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"},{"value":"stack","label":"Stack"}],"default":"in3"},{"type":"text","id":"label","label":"Description","default":"Clock-In"}]},
-{"type":"benefit","name":"Benefit","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"scale","label":"Scale"},{"value":"flame","label":"Flame"},{"value":"heart","label":"Heart"},{"value":"bolt","label":"Bolt"},{"value":"cookie","label":"Cookie"},{"value":"moon","label":"Moon"}],"default":"flame"},{"type":"text","id":"text","label":"Text","default":"Boosts Metabolism"}]},
-{"type":"plan","name":"Plan","settings":[{"type":"text","id":"value","label":"Variant value","default":"3-Month Supply"},{"type":"text","id":"note","label":"Small note under the title"},{"type":"number","id":"days","label":"Days","default":90},{"type":"select","id":"mode","label":"Purchase type","options":[{"value":"auto","label":"Subscription when available"},{"value":"sub","label":"Subscription only"},{"value":"one","label":"One-time purchase"}],"default":"auto"},{"type":"checkbox","id":"hide_no_sub","label":"Hide without subscription app","default":false},{"type":"checkbox","id":"or_before","label":"OR divider before","default":false},{"type":"text","id":"badge","label":"Badge"},{"type":"select","id":"badge_style","label":"Badge style","options":[{"value":"raspberry","label":"Raspberry"},{"value":"lime","label":"Lime"}],"default":"raspberry"},{"type":"text","id":"title","label":"Title","default":"90-Day Supply"},{"type":"text","id":"sub_t","label":"Subline","default":"3 Packs / 90 Servings"},{"type":"text","id":"summary","label":"Summary","default":"90-Day Supply | 2 Packs + 1 Pack Free"},{"type":"text","id":"renew","label":"Subscription interval","default":"every 3 months"},{"type":"checkbox","id":"free_ship","label":"Free Shipping","default":false},{"type":"checkbox","id":"gifts","label":"Gifts","default":false},{"type":"checkbox","id":"selected","label":"Preselected","default":false}]},
-{"type":"gift","name":"Gift","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"select","id":"icon","label":"Icon","options":[{"value":"gift","label":"Gift"},{"value":"book","label":"Guide"},{"value":"heart","label":"Heart"},{"value":"truck","label":"Shipping"},{"value":"star","label":"Star"}],"default":"gift"},{"type":"text","id":"title","label":"Title","default":"Mystery Gift"},{"type":"text","id":"value","label":"Value"}]},
-{"type":"win","name":"Result video","settings":[{"type":"video","id":"video","label":"Video"},{"type":"text","id":"name","label":"Name"},{"type":"text","id":"result","label":"Result"}]},
-{"type":"acc","name":"Accordion","settings":[{"type":"text","id":"q","label":"Title","default":"What's In This?"},{"type":"richtext","id":"a","label":"Text","default":"<p>Text</p>"}]}
-]}
+{"name": "T Product (buy box)", "settings": [{"type": "text", "id": "short_name", "label": "Short name", "default": "Clock-In"}, {"type": "text", "id": "rating", "label": "Rating line (real numbers only)"}, {"type": "text", "id": "title", "label": "Title", "default": "Clock-In"}, {"type": "text", "id": "sub", "label": "Line under the title", "default": "The on-shift fat burner"}, {"type": "text", "id": "plan_option", "label": "Variant option for plans", "default": "Supply"}, {"type": "text", "id": "plan_heading", "label": "Plan heading", "default": "Choose your plan"}, {"type": "text", "id": "gifts_line", "label": "Gifts line in plan", "default": "2 Free Gifts"}, {"type": "text", "id": "sum_gifts", "label": "Gifts line in summary", "default": "2 free gifts included"}, {"type": "textarea", "id": "sub_tip", "label": "Subscription note (tooltip)", "default": "To pause, skip or cancel, log in to your account or email us. It takes less than a minute."}, {"type": "text", "id": "promise_name", "label": "Guarantee name", "default": "90-Day Shift Promise"}, {"type": "text", "id": "promise_line", "label": "Guarantee line in plan cards"}, {"type": "text", "id": "promise_short", "label": "Guarantee short text", "default": "Not down 20 lbs in 90 days? Full refund. Terms apply."}, {"type": "textarea", "id": "promise_text", "label": "Guarantee text", "default": "Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order in full, opened packs included. Scale photo on day 1 and day 90 required."}, {"type": "text", "id": "promise_products", "label": "Products in the guarantee", "default": "Clock-In and Clock-Out"}, {"type": "product", "id": "stack", "label": "Stack product (shown on single products)"}, {"type": "text", "id": "stack_text", "label": "Stack note", "default": "The Promise covers Clock-In and Clock-Out taken together."}, {"type": "text", "id": "stack_cta", "label": "Stack link", "default": "Get both in The 12-Hour Stack"}, {"type": "product", "id": "addon", "label": "Add-on product"}, {"type": "select", "id": "addon_pack", "label": "Add-on placeholder", "options": [{"value": "out", "label": "Clock-Out"}, {"value": "in", "label": "Clock-In"}, {"value": "stack", "label": "Stack"}], "default": "out"}, {"type": "text", "id": "addon_heading", "label": "Add-on heading", "default": "Choose your add-on"}, {"type": "text", "id": "addon_band", "label": "Add-on Band", "default": "Add Clock-Out: save more"}, {"type": "text", "id": "addon_points", "label": "Add-on points (separate with |)", "default": "Made for after your shift | Helps with evening cravings | One-time add-on · 30 day supply"}, {"type": "header", "content": "Urgency"}, {"type": "checkbox", "id": "urg_show", "label": "Urgency-Box", "default": true}, {"type": "text", "id": "urg_title", "label": "Title", "default": "Holiday Sale ends Dec 31"}, {"type": "text", "id": "urg_text", "label": "Text", "default": "Ends Dec 31 at 11:59 PM ET. Free gifts with every 3-month plan."}, {"type": "range", "id": "urg_pct", "label": "Sold % (0 = off, real values only)", "min": 0, "max": 100, "step": 1, "default": 0}, {"type": "text", "id": "purchased", "label": "Purchases line (real numbers only)"}, {"type": "text", "id": "eta", "label": "Delivery time (business days)"}, {"type": "text", "id": "wins_title", "label": "Result videos title", "default": "Transformation Winners"}], "blocks": [{"type": "slide", "name": "Gallery slide", "settings": [{"type": "image_picker", "id": "image", "label": "Image"}, {"type": "select", "id": "kind", "label": "Graphic", "options": [{"value": "offer", "label": "Offer"}, {"value": "benefits", "label": "Benefits"}, {"value": "promise", "label": "Guarantee"}, {"value": "steps", "label": "How to use"}, {"value": "label", "label": "Label"}, {"value": "photo", "label": "Photo placeholder"}], "default": "offer"}, {"type": "select", "id": "pack", "label": "Packshot", "options": [{"value": "in3", "label": "3x Clock-In"}, {"value": "out3", "label": "3x Clock-Out"}, {"value": "in", "label": "Clock-In"}, {"value": "out", "label": "Clock-Out"}, {"value": "stack", "label": "Stack"}], "default": "in3"}, {"type": "text", "id": "label", "label": "Description", "default": "Clock-In"}]}, {"type": "benefit", "name": "Benefit", "settings": [{"type": "select", "id": "icon", "label": "Icon", "options": [{"value": "scale", "label": "Scale"}, {"value": "flame", "label": "Flame"}, {"value": "heart", "label": "Heart"}, {"value": "bolt", "label": "Bolt"}, {"value": "cookie", "label": "Cookie"}, {"value": "moon", "label": "Moon"}, {"value": "shield", "label": "Shield"}, {"value": "clock", "label": "Clock"}, {"value": "gift", "label": "Gift"}], "default": "flame"}, {"type": "text", "id": "text", "label": "Text", "default": "Boosts Metabolism"}]}, {"type": "plan", "name": "Plan", "settings": [{"type": "text", "id": "value", "label": "Variant value", "default": "3-Month Supply"}, {"type": "text", "id": "note", "label": "Small note under the title"}, {"type": "number", "id": "days", "label": "Days", "default": 90}, {"type": "select", "id": "mode", "label": "Purchase type", "options": [{"value": "auto", "label": "Subscription when available"}, {"value": "sub", "label": "Subscription only"}, {"value": "one", "label": "One-time purchase"}], "default": "auto"}, {"type": "checkbox", "id": "hide_no_sub", "label": "Hide without subscription app", "default": false}, {"type": "checkbox", "id": "or_before", "label": "OR divider before", "default": false}, {"type": "text", "id": "badge", "label": "Badge"}, {"type": "select", "id": "badge_style", "label": "Badge style", "options": [{"value": "raspberry", "label": "Raspberry"}, {"value": "lime", "label": "Lime"}], "default": "raspberry"}, {"type": "text", "id": "title", "label": "Title", "default": "3 months"}, {"type": "text", "id": "sub_t", "label": "Subline", "default": "3 packs · 90 servings"}, {"type": "text", "id": "summary", "label": "Summary", "default": "3 months"}, {"type": "text", "id": "renew", "label": "Subscription interval", "default": "every 3 months"}, {"type": "checkbox", "id": "free_ship", "label": "Free Shipping", "default": false}, {"type": "checkbox", "id": "gifts", "label": "Gifts", "default": false}, {"type": "checkbox", "id": "selected", "label": "Preselected", "default": false}]}, {"type": "gift", "name": "Gift", "settings": [{"type": "image_picker", "id": "image", "label": "Image"}, {"type": "select", "id": "icon", "label": "Icon", "options": [{"value": "gift", "label": "Gift"}, {"value": "book", "label": "Guide"}, {"value": "heart", "label": "Heart"}, {"value": "truck", "label": "Shipping"}, {"value": "star", "label": "Star"}], "default": "gift"}, {"type": "text", "id": "title", "label": "Title", "default": "Mystery Gift"}, {"type": "text", "id": "value", "label": "Value"}]}, {"type": "win", "name": "Result video", "settings": [{"type": "video", "id": "video", "label": "Video"}, {"type": "text", "id": "name", "label": "Name"}, {"type": "text", "id": "result", "label": "Result"}]}, {"type": "acc", "name": "Accordion", "settings": [{"type": "text", "id": "q", "label": "Title", "default": "What's in it?"}, {"type": "richtext", "id": "a", "label": "Text", "default": "<p>Text</p>"}]}]}
 {% endschema %}
-

@@ -16,49 +16,19 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "kind": "offer",
-            "pack": "in3",
-            "label": "Clock-In 3-month supply"
+            "image": "shopify://shop_images/hs-goal-burn.png",
+            "kind": "photo",
+            "pack": "in",
+            "label": "A nurse in scrubs walking quickly down a bright hospital corridor"
           }
         },
         "s2": {
           "type": "slide",
           "settings": {
-            "kind": "benefits",
-            "pack": "in",
-            "label": "Clock-In benefits"
-          }
-        },
-        "s3": {
-          "type": "slide",
-          "settings": {
-            "kind": "promise",
-            "pack": "in",
-            "label": "90-Day Shift Promise"
-          }
-        },
-        "s4": {
-          "type": "slide",
-          "settings": {
-            "kind": "steps",
-            "pack": "in",
-            "label": "How to use Clock-In"
-          }
-        },
-        "s5": {
-          "type": "slide",
-          "settings": {
-            "kind": "label",
-            "pack": "in",
-            "label": "Clock-In Supplement Facts"
-          }
-        },
-        "s6": {
-          "type": "slide",
-          "settings": {
+            "image": "shopify://shop_images/hs-laces.png",
             "kind": "photo",
             "pack": "in",
-            "label": "Clock-In on shift"
+            "label": "Hands tying white work sneakers before a shift"
           }
         },
         "b1": {
@@ -72,14 +42,14 @@
           "type": "benefit",
           "settings": {
             "icon": "bolt",
-            "text": "Steady energy, no 3 PM crash*"
+            "text": "Steady energy to the end of your shift, no crash*"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "icon": "heart",
-            "text": "100 mg caffeine, about one coffee"
+            "icon": "cookie",
+            "text": "Fewer cravings on your break*"
           }
         },
         "p1": {
@@ -90,14 +60,29 @@
             "mode": "auto",
             "badge": "Best value",
             "badge_style": "lime",
-            "title": "3 Months",
+            "title": "3 months",
             "sub_t": "3 packs · 90 servings",
-            "summary": "3 Months",
+            "summary": "3 months",
             "renew": "every 3 months",
             "free_ship": true,
             "gifts": true,
-            "selected": true,
-            "note": "Lowest price per month"
+            "selected": true
+          }
+        },
+        "p2m": {
+          "type": "plan",
+          "settings": {
+            "value": "2-Month Supply",
+            "days": 60,
+            "mode": "auto",
+            "badge_style": "raspberry",
+            "title": "2 months",
+            "sub_t": "2 packs · 60 servings",
+            "summary": "2 months",
+            "renew": "every 2 months",
+            "free_ship": true,
+            "gifts": false,
+            "selected": false
           }
         },
         "p2": {
@@ -107,9 +92,9 @@
             "days": 30,
             "mode": "auto",
             "hide_no_sub": true,
-            "title": "1 Month",
-            "sub_t": "1 Pack / 30 Servings",
-            "summary": "1 Month",
+            "title": "1 month",
+            "sub_t": "1 pack · 30 servings",
+            "summary": "1 month",
             "renew": "every month"
           }
         },
@@ -120,16 +105,17 @@
             "days": 30,
             "mode": "one",
             "or_before": false,
-            "title": "1 Month",
+            "title": "1 month",
             "sub_t": "1 pack · 30 servings",
-            "summary": "1 Month"
+            "summary": "1 month",
+            "free_ship": false
           }
         },
         "g1": {
           "type": "gift",
           "settings": {
             "icon": "gift",
-            "title": "Mystery Gift",
+            "title": "Mystery gift",
             "value": ""
           }
         },
@@ -137,82 +123,35 @@
           "type": "gift",
           "settings": {
             "icon": "book",
-            "title": "Shift Meal Guide",
+            "title": "Shift meal guide",
             "value": ""
           }
-        },
-        "w1": {
-          "type": "win",
-          "settings": {}
-        },
-        "w2": {
-          "type": "win",
-          "settings": {}
-        },
-        "w3": {
-          "type": "win",
-          "settings": {}
         },
         "a1": {
           "type": "acc",
           "settings": {
-            "q": "What's in it?",
-            "a": "<p>8 active ingredients per serving: Green Tea Extract 500mg, L-Ornithine 500mg, Caffeine 100mg, L-Theanine 100mg, Dandelion Root 50mg, Grains of Paradise 40mg, Synephrine 30mg and Piperine 5mg. Full label coming from the supplier.</p>"
+            "q": "How to take it",
+            "a": "<p>Mix one stick into 12–16 oz of cold water and drink it before your shift. On nights, take it at the start of your shift, not close to sleep.</p>"
           }
         },
         "a2": {
           "type": "acc",
           "settings": {
-            "q": "How does it work?",
-            "a": "<p>Clock-In pairs ingredients that support your metabolism with a steady caffeine and L-Theanine blend, so you get energy for a long shift without the crash and fewer cravings on your break.</p>"
+            "q": "What's in it?",
+            "a": "<p>8 active ingredients per serving, including 100 mg caffeine (about one cup of coffee) and 100 mg L-Theanine. <a href=\"#ingredients\">See every dose</a></p>"
           }
         },
         "a3": {
           "type": "acc",
           "settings": {
-            "q": "90-Day Shift Promise: full terms",
-            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. Photograph your scale on day 1 and day 90. Not down at least 20 lbs? Send both photos and we refund your order in full, opened packs included. Results vary. <a href=\"/pages/shift-promise\">Full terms</a></p>"
-          }
-        },
-        "a4": {
-          "type": "acc",
-          "settings": {
-            "q": "How to take it",
-            "a": "<p>Mix one stick into 12–16 oz of cold water and drink it before your shift. Not close to the sleep you get after your shift.</p>"
-          }
-        },
-        "a5": {
-          "type": "acc",
-          "settings": {
             "q": "Shipping",
-            "a": "<p>Free shipping on orders from $75. Subscribe &amp; save is coming soon.</p>"
-          }
-        },
-        "p2m": {
-          "type": "plan",
-          "settings": {
-            "value": "2-Month Supply",
-            "days": 60,
-            "mode": "auto",
-            "badge": "",
-            "badge_style": "raspberry",
-            "title": "2 Months",
-            "sub_t": "2 packs · 60 servings",
-            "summary": "2 Months",
-            "renew": "every 2 months",
-            "free_ship": true,
-            "gifts": false,
-            "selected": false
+            "a": "<p>Free shipping on every order from $75. Your total shows before you pay.</p>"
           }
         }
       },
       "block_order": [
         "s1",
         "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
         "b1",
         "b2",
         "b3",
@@ -222,26 +161,26 @@
         "p3",
         "g1",
         "g2",
-        "w1",
-        "w2",
-        "w3",
         "a1",
         "a2",
-        "a3",
-        "a4",
-        "a5"
+        "a3"
       ],
       "settings": {
         "short_name": "Clock-In",
-        "title": "Clock-In: the on-shift fat burner",
-        "plan_heading": "Choose your shift plan",
-        "urg_text": "Lowest price per month on 3 months, plus 2 free gifts.",
+        "title": "Clock-In",
+        "sub": "The on-shift fat burner you take before you clock in",
+        "plan_heading": "Choose your plan",
         "urg_title": "Holiday Sale ends Dec 31",
-        "gifts_line": "2 Free Gifts",
+        "urg_text": "Lowest price per month on 3 months, plus 2 free gifts.",
+        "gifts_line": "2 free gifts with 3 months",
         "sum_gifts": "2 free gifts included",
-        "promise_line": "90-Day Shift Promise (taken with Clock-Out)",
+        "promise_name": "90-Day Shift Promise",
         "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund, opened packs included.",
-        "promise_text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Scale photo on day 1 and day 90 required."
+        "promise_text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included.",
+        "promise_products": "Clock-In and Clock-Out",
+        "stack": "the-12-hour-stack",
+        "stack_text": "The Promise covers Clock-In and Clock-Out taken together.",
+        "stack_cta": "Get both in The 12-Hour Stack"
       }
     },
     "reviews": {
@@ -282,46 +221,93 @@
       ],
       "settings": {}
     },
-    "timeline": {
-      "type": "t-timeline",
+    "band": {
+      "type": "v-band",
+      "settings": {
+        "image": "shopify://shop_images/hs-goal-energy.png",
+        "alt": "A server laughing behind a diner counter with a coffee in the morning",
+        "title": "Before the shift, not after",
+        "text": "Take Clock-In before you head out and let the shift do the work.*",
+        "align": "left"
+      }
+    },
+    "feature": {
+      "type": "v-feature",
       "blocks": {
-        "t1": {
-          "type": "ph",
+        "i1": {
+          "type": "i",
           "settings": {
-            "icon": "bolt",
-            "label": "Week 1",
-            "t1": "Steadier energy through the shift",
-            "x1": "No 3 pm crash",
-            "t2": "Fewer trips to the vending machine"
+            "text": "Helps burn fat while you work*"
           }
         },
-        "t2": {
-          "type": "ph",
+        "i2": {
+          "type": "i",
           "settings": {
-            "icon": "flame",
-            "label": "Weeks 2–4",
-            "t1": "Cravings on breaks get quieter",
-            "t2": "Scrubs and work pants start to fit easier"
+            "text": "Steady energy without the crash*"
           }
         },
-        "t3": {
-          "type": "ph",
+        "i3": {
+          "type": "i",
           "settings": {
-            "icon": "star",
-            "label": "Weeks 5–8",
-            "t1": "Visible changes in the mirror",
-            "t2": "Feeling like yourself again after work"
+            "text": "100 mg caffeine, about one cup of coffee"
           }
         }
       },
       "block_order": [
-        "t1",
-        "t2",
-        "t3"
+        "i1",
+        "i2",
+        "i3"
       ],
       "settings": {
-        "title": "What to aim for,",
-        "title_hl": "week by week"
+        "image": "shopify://shop_images/hs-nurse-hallway.png",
+        "flip": false,
+        "bg": "white",
+        "kicker": "Made for the 12",
+        "title": "Built for hour ten, not hour one",
+        "text": "Clock-In goes in before your shift starts. It helps your body burn fat while you work and keeps your energy steady, so the last hours feel like the first.*",
+        "cta": "Choose your plan",
+        "cta_url": "#top"
+      }
+    },
+    "shift": {
+      "type": "h-shift",
+      "blocks": {
+        "d": {
+          "type": "s",
+          "settings": {
+            "label": "Days",
+            "in": "Before you clock in, with breakfast or on the drive.",
+            "out": "Right after the meal you eat when you get home."
+          }
+        },
+        "n": {
+          "type": "s",
+          "settings": {
+            "label": "Nights",
+            "in": "At the start of your night shift. Skip it if you plan to sleep soon.",
+            "out": "Right after the meal you eat when you get home."
+          }
+        },
+        "m": {
+          "type": "s",
+          "settings": {
+            "label": "Mixed",
+            "in": "Before every shift, whenever it starts. Skip it if sleep is close.",
+            "out": "After every shift, right after your meal at home."
+          }
+        }
+      },
+      "block_order": [
+        "d",
+        "n",
+        "m"
+      ],
+      "settings": {
+        "title": "Built around your shift, not the clock",
+        "default_tab": 2,
+        "note": "Clock-In has 100 mg caffeine per serving.",
+        "link": "See every dose",
+        "link_url": "#ingredients"
       }
     },
     "ingredients": {
@@ -411,156 +397,113 @@
         "i8"
       ],
       "settings": {
-        "note": "Doses pending final supplier label.",
-        "sub": "Clock-In, per serving.",
+        "note": "Doses pending the final supplier label.",
+        "sub": "Per serving, every dose listed",
         "title": "What's in",
         "title_hl": "Clock-In"
       }
     },
-    "videos": {
-      "type": "t-videos",
+    "timeline": {
+      "type": "t-timeline",
       "blocks": {
-        "v1": {
-          "type": "v",
+        "t1": {
+          "type": "ph",
           "settings": {
-            "label": "TASTE"
+            "icon": "bolt",
+            "label": "Week 1",
+            "t1": "Steadier energy through the shift",
+            "x1": "No mid-shift crash",
+            "t2": "Fewer trips to the vending machine"
           }
         },
-        "v2": {
-          "type": "v",
+        "t2": {
+          "type": "ph",
           "settings": {
-            "label": "BENEFITS"
+            "icon": "flame",
+            "label": "Weeks 2–4",
+            "t1": "Cravings on breaks get quieter",
+            "t2": "Scrubs and work pants start to fit easier"
           }
         },
-        "v3": {
-          "type": "v",
+        "t3": {
+          "type": "ph",
           "settings": {
-            "label": "INGREDIENTS"
-          }
-        },
-        "v4": {
-          "type": "v",
-          "settings": {
-            "label": "RESULTS"
+            "icon": "star",
+            "label": "Weeks 5–8",
+            "t1": "Visible changes in the mirror",
+            "t2": "Feeling like yourself again after work"
           }
         }
       },
       "block_order": [
-        "v1",
-        "v2",
-        "v3",
-        "v4"
-      ],
-      "settings": {}
-    },
-    "why": {
-      "type": "t-why",
-      "blocks": {
-        "c1": {
-          "type": "c",
-          "settings": {
-            "ph": "Photo: nurse on a 12",
-            "title": "Built for 12-hour shifts",
-            "text": "One stick before you clock in. Steady energy that lasts the shift, not a spike and crash."
-          }
-        },
-        "c2": {
-          "type": "c",
-          "settings": {
-            "ph": "Photo: break room",
-            "title": "Quiets break-room cravings",
-            "text": "Fewer donuts at the nurses' station, fewer drive-thrus on the way home."
-          }
-        },
-        "c3": {
-          "type": "c",
-          "settings": {
-            "ph": "Photo: shaking bottle",
-            "title": "Takes 10 seconds",
-            "text": "Tear, pour, shake. Fits in a locker, a scrub pocket or a lunch bag."
-          }
-        },
-        "c4": {
-          "type": "c",
-          "settings": {
-            "ph": "Photo: after shift",
-            "title": "Pairs with Clock-Out",
-            "text": "Clock-In for your shift, Clock-Out after your meal at home. Made to work together."
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4"
+        "t1",
+        "t2",
+        "t3"
       ],
       "settings": {
-        "text": "You give 12 hours to everyone else. Clock-In gives some of that energy back to you."
-      },
-      "disabled": true
+        "title": "What to aim for,",
+        "title_hl": "week by week"
+      }
     },
-    "stats": {
-      "type": "t-stats",
-      "blocks": {
-        "n1": {
-          "type": "s",
-          "settings": {
-            "n": "8",
-            "t": "active ingredients"
-          }
-        },
-        "n2": {
-          "type": "s",
-          "settings": {
-            "n": "100 mg",
-            "t": "caffeine per serving"
-          }
-        },
-        "n3": {
-          "type": "s",
-          "settings": {
-            "n": "1",
-            "t": "stick before each shift"
-          }
-        },
-        "n4": {
-          "type": "s",
-          "settings": {
-            "n": "90",
-            "t": "day Shift Promise"
-          }
-        }
-      },
-      "block_order": [
-        "n1",
-        "n2",
-        "n3",
-        "n4"
-      ],
-      "settings": {},
-      "disabled": true
-    },
-    "howto": {
-      "type": "t-howto",
+    "promise": {
+      "type": "v-promise",
       "settings": {
-        "p1": "12–16 oz is perfect.",
-        "p2": "Until it is fully mixed.",
-        "p3": "At the start of your shift, not close to the sleep you get after.",
-        "title": "How to use",
-        "t1": "Add one stick to cold water",
-        "t2": "Shake for 10 seconds",
-        "t3": "Drink it before your shift"
+        "image": "shopify://shop_images/hs-break.png",
+        "days": 90,
+        "title": "The 90-Day Shift Promise",
+        "text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Results vary.",
+        "s1": "Photo your scale on day 1",
+        "s2": "Take both daily for 90 days",
+        "s3": "Not down 20 lbs? Send your day-90 photo for a full refund",
+        "link": "Get both in The 12-Hour Stack",
+        "link_url": "/products/the-12-hour-stack"
       }
     },
     "reviewlist": {
       "type": "t-review-list",
       "settings": {}
     },
-    "iconbar": {
-      "type": "t-iconbar",
-      "settings": {},
-      "disabled": true
+    "faq": {
+      "type": "t-faq",
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "Who is Clock-In for?",
+            "a": "<p>Women who work long, physical shifts: nurses, CNAs, retail, servers, warehouse. Anyone who is on her feet and running on fumes by hour ten.</p>"
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "How much caffeine is in it?",
+            "a": "<p>100 mg per serving, about one cup of coffee, paired with 100 mg L-Theanine.</p>"
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "Can I take it with Clock-Out?",
+            "a": "<p>Yes. Clock-In is for your shift, Clock-Out for right after your meal at home. Together they are The 12-Hour Stack, and you need both for the 90-Day Shift Promise.</p>"
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "Who should not take it?",
+            "a": "<p>Do not take it if you are pregnant or nursing, under 18 or sensitive to caffeine. If you take medication, ask your doctor first.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "title": "Questions"
+      }
     },
     "help": {
       "type": "t-help",
@@ -572,7 +515,7 @@
             "product": "the-12-hour-stack",
             "pack": "stack",
             "sub": "Clock-In + Clock-Out",
-            "tag": "Covers the 90-Day Promise",
+            "tag": "Covers the Promise",
             "url": "/products/the-12-hour-stack"
           }
         },
@@ -593,141 +536,8 @@
         "h2"
       ],
       "settings": {
-        "title": "Complete your shift"
-      }
-    },
-    "faq": {
-      "type": "t-faq",
-      "blocks": {
-        "q1": {
-          "type": "q",
-          "settings": {
-            "q": "Who is Clock-In for?",
-            "a": "<p>Women who work long, physical shifts: nurses, CNAs, retail, servers, warehouse. Anyone who's on her feet and running on fumes.</p>"
-          }
-        },
-        "q2": {
-          "type": "q",
-          "settings": {
-            "q": "When should I take it?",
-            "a": "<p>One stick before your shift. If you work nights, take it at the start of your shift, not before sleep.</p>"
-          }
-        },
-        "q3": {
-          "type": "q",
-          "settings": {
-            "q": "How much caffeine is in it?",
-            "a": "<p>100mg per serving, about one cup of coffee, paired with 100mg L-Theanine.</p>"
-          }
-        },
-        "q4": {
-          "type": "q",
-          "settings": {
-            "q": "Can I take it with Clock-Out?",
-            "a": "<p>Yes. Clock-In is for your shift, Clock-Out after your meal at home. Together they're The 12-Hour Stack.</p>"
-          }
-        },
-        "q5": {
-          "type": "q",
-          "settings": {
-            "q": "How does the 90-Day Shift Promise work?",
-            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. Photograph your scale on day 1 and day 90. Not down at least 20 lbs? Send both photos and we refund your order in full, opened packs included. Results vary. <a href=\"/pages/shift-promise\">Full terms</a></p>"
-          }
-        },
-        "q11": {
-          "type": "q",
-          "settings": {
-            "q": "Who should NOT take it?",
-            "a": "<p>Do not take it if you are pregnant or nursing, under 18, sensitive to caffeine, or taking medication, unless your doctor says it is okay.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q11"
-      ],
-      "settings": {
-        "title": "Questions"
-      }
-    },
-    "shift": {
-      "type": "h-shift",
-      "blocks": {
-        "d": {
-          "type": "s",
-          "settings": {
-            "label": "Days",
-            "in": "Before you clock in, with breakfast or on the drive.",
-            "out": "Right after the meal you eat when you get home from your shift."
-          }
-        },
-        "n": {
-          "type": "s",
-          "settings": {
-            "label": "Nights",
-            "in": "Before your night shift starts. Not close to the sleep you get after.",
-            "out": "Right after the meal you eat when you get home."
-          }
-        },
-        "m": {
-          "type": "s",
-          "settings": {
-            "label": "Mixed",
-            "in": "Before every shift, whenever it starts. Skip it when sleep is close.",
-            "out": "After every shift, right after your meal at home."
-          }
-        }
-      },
-      "block_order": [
-        "d",
-        "n",
-        "m"
-      ],
-      "settings": {
-        "default_tab": 1,
-        "link_url": "#ingredients"
-      }
-    },
-    "feature": {
-      "type": "v-feature",
-      "blocks": {
-        "i1": {
-          "type": "i",
-          "settings": {
-            "text": "Helps burn fat while you work*"
-          }
-        },
-        "i2": {
-          "type": "i",
-          "settings": {
-            "text": "Steady energy without the crash*"
-          }
-        },
-        "i3": {
-          "type": "i",
-          "settings": {
-            "text": "100 mg caffeine, about one coffee"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/hs-nurse-hallway.png",
-        "flip": false,
-        "bg": "white",
-        "kicker": "Made for the 12",
-        "title": "Built for hour ten, not hour one",
-        "text": "Clock-In goes in before your shift starts. It helps your body burn fat while you work and keeps your energy steady, so the last hours feel like the first.*",
-        "cta": "Choose your plan",
-        "cta_url": "#MainContent"
+        "title": "Complete your shift",
+        "text": "One for each end of the day. The Shift Promise needs both."
       }
     },
     "closer": {
@@ -735,19 +545,9 @@
       "settings": {
         "image": "shopify://shop_images/hs-coworkers.png",
         "title": "Your next shift is the first one that counts",
-        "text": "Holiday Sale ends Dec 31: the more months you take, the less you pay per month, plus 2 free gifts on 3 months. Free shipping from $75.",
+        "text": "Holiday Sale ends Dec 31. The more months you take, the less you pay per month, plus 2 free gifts on 3 months. Free shipping from $75.",
         "cta": "Choose your plan",
-        "cta_url": "#MainContent"
-      }
-    },
-    "band": {
-      "type": "v-band",
-      "settings": {
-        "image": "shopify://shop_images/hs-goal-energy.png",
-        "alt": "A server laughing behind a diner counter with a coffee in the morning",
-        "title": "Before the shift, not after",
-        "text": "Take Clock-In before you head out and let the shift do the work.*",
-        "align": "left"
+        "cta_url": "#top"
       }
     }
   },
@@ -756,17 +556,13 @@
     "reviews",
     "band",
     "feature",
-    "howto",
     "shift",
     "ingredients",
     "timeline",
-    "videos",
+    "promise",
     "reviewlist",
     "faq",
     "help",
-    "closer",
-    "why",
-    "stats",
-    "iconbar"
+    "closer"
   ]
 }
