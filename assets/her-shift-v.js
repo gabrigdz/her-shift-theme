@@ -16,12 +16,12 @@
   var G=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;
   var lenis=null;
   if(L){
-    lenis=new L({lerp:.1,smoothWheel:true,autoRaf:!G});
+    lenis=new L({lerp:.1,smoothWheel:true,autoRaf:!(G&&ST)});
     window.hsLenis=lenis;
     $$('.hs-drawer__bd,.hs-drawer,[data-lenis-prevent]').forEach(function(e){e.setAttribute('data-lenis-prevent','')});
     var ov=d.querySelector('.hs-ov');
     if(ov&&'MutationObserver' in window){new MutationObserver(function(){ov.classList.contains('is-on')?lenis.stop():lenis.start()}).observe(ov,{attributes:true,attributeFilter:['class']})}
-    $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var t=d.querySelector(id);if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:-72})})});
+    $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var t=d.querySelector(id);if(!t)return;e.preventDefault();var dr=a.closest('dialog');if(dr&&dr.open&&dr.close)dr.close();lenis.scrollTo(t,{offset:-72,onComplete:function(){history.replaceState(null,'',id)}})})});
   }
   if(!G||!ST)return;
   G.registerPlugin(ST);
@@ -56,7 +56,7 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-v-car]').forEach(function(c){
     var t=c.querySelector('[data-v-car-track]');if(!t)return;
-    t.setAttribute('data-lenis-prevent-wheel','');
+    t.setAttribute('data-lenis-prevent-horizontal','');
     var prev=c.querySelector('[data-v-car-prev]'),next=c.querySelector('[data-v-car-next]');
     function step(){var k=t.firstElementChild;if(!k)return t.clientWidth;var g=parseFloat(getComputedStyle(t).columnGap)||16;return k.getBoundingClientRect().width+g;}
     function sync(){var max=t.scrollWidth-t.clientWidth-2;c.classList.toggle('is-static',max<=0);
@@ -76,7 +76,7 @@
         if(btn)btn.setAttribute('data-hs-add',r.value);
         if(pr)pr.textContent=r.dataset.price;
         if(cm)cm.textContent=r.dataset.cmp||'';
-        if(pm)pm.textContent=r.dataset.pm||'';
+        if(pm)pm.textContent=r.dataset.note||'';
       });
     });
   });

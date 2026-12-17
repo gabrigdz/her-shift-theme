@@ -35,7 +35,7 @@
       <div class="p-sum__row"><span>Subtotal</span><b class="h-price">{{ cart.total_price | money }}</b></div>
       <p class="p-sum__note">Taxes and shipping calculated at checkout.</p>
       <button type="submit" name="checkout" class="h-btn p-sum__btn">Checkout</button>
-      <p class="p-sum__promise">{% render 'hs-icon', name: 'shield' %}{{ settings.hs_promise_title | default: 'The Shift Promise' }}: 60 days, or your money back. Results vary. See full terms.</p>
+      <p class="p-sum__promise">{% render 'hs-icon', name: 'shield' %}90-Day Shift Promise: not down 20 lbs in 90 days? Full refund. Results vary. <a href="/pages/shift-promise">Full terms</a></p>
       <noscript><button type="submit" name="update" class="h-link">Update cart</button></noscript>
     </aside>
   </form>

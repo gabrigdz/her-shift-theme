@@ -5,7 +5,7 @@
     <button class="hs-ico" data-hs-close aria-label="Close cart">{% render 'hs-icon', name: 'close' %}</button>
   </div>
   {%- if settings.hs_free_ship > 0 -%}
-  <div class="hs-ship"><p data-hs-shipmsg>Free shipping on orders over {{ settings.hs_free_ship | times: 100 | money_without_trailing_zeros }}</p><div class="hs-bar"><i data-hs-shipbar></i></div></div>
+  <div class="hs-ship"><p data-hs-shipmsg>Free shipping from {{ settings.hs_free_ship | times: 100 | money_without_trailing_zeros }}</p><div class="hs-bar"><i data-hs-shipbar></i></div></div>
   {%- endif -%}
   <div class="hs-drawer__bd">
     <ul class="hs-items" data-hs-items></ul>

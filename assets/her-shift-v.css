@@ -544,3 +544,51 @@ html.lenis,html.lenis body{height:auto}
 .v-founder .v-link{color:#fff;background-image:linear-gradient(var(--y),var(--y))}
 @media(prefers-reduced-motion:reduce){.v-car__t{scroll-behavior:auto}.v-pc__media img{transition:none}}
 /* v7 product schemes */
+
+/* ===== v8: review round (17 agents) — contrast, plan clarity, focus, mobile ===== */
+:root{--rt:#C8005F}
+/* small pink text uses the darker text pink (5.8:1 on white, 5:1 on light pink) */
+.t .v-tag,.v-pc__when,.v-plan__x,.t-plan__note,.t .v-link,.v-shop__note a,.t-acc a,.t-faq a{color:var(--rt)}
+.t-saving{background:var(--y);color:#111}
+/* one visible focus ring everywhere */
+.t a:focus-visible,.t button:focus-visible,.t summary:focus-visible,.t input:focus-visible+*,.t [tabindex]:focus-visible{outline:3px solid #111;outline-offset:3px;border-radius:6px}
+/* announcement: readable, all messages on phones (rotating) */
+.t-ann{background:var(--r);color:#111}
+.t-ann__track span{font-weight:700;font-size:14px}
+@media(max-width:749px){
+ .t-ann__track{display:grid!important;width:100%;animation:none}
+ .t-ann__track span,.t-ann__track span+span{display:block!important;grid-area:1/1;text-align:center;padding:8px 16px;opacity:0;animation:v-ann 16s infinite}
+ .t-ann__track span:nth-child(2){animation-delay:4s}.t-ann__track span:nth-child(3){animation-delay:8s}.t-ann__track span:nth-child(4){animation-delay:12s}
+}
+@keyframes v-ann{0%,2%{opacity:0;transform:translateY(4px)}5%,22%{opacity:1;transform:none}25%,100%{opacity:0}}
+@media(max-width:749px) and (prefers-reduced-motion:reduce){.t-ann__track span{animation:none}.t-ann__track span:first-child{opacity:1}}
+/* PDP plan cards: price per month leads, total second */
+.t-plan__pm{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums}
+.t-plan__pm strong{font-size:24px;line-height:1;color:var(--ink)}
+.t-plan__pm small{font-size:14px;color:var(--ink2)}
+.t-plan__tot{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-plan__tot s{opacity:.7}
+.t-plan__note{display:block;font-size:13px;font-weight:700;margin-top:2px}
+.t-plan__badge{font-weight:700}
+.t-or{display:none!important}
+/* order summary repeated the selected card: keep only the savings line */
+.t-sum{border:0!important;padding:0!important;margin-top:12px!important;background:none!important}
+.t-sum__head,.t-sum__row{display:none!important}
+.t-sum__save{font-size:15px;font-weight:700;color:var(--ink)}
+/* urgency bar sits above the plans, slim */
+.t-urg2{margin:16px 0 0;padding:12px 16px;background:var(--p)!important}
+.t-urg2__t{font-weight:800;color:var(--ink)}
+/* sticky buy bar: white, readable, never hides the last content */
+.hs-sticky{background:#fff!important;color:var(--ink)!important;border-top:1px solid rgba(17,17,17,.1);box-shadow:0 -8px 24px rgba(17,17,17,.08)}
+.hs-sticky__info b{color:var(--ink)}
+.hs-sticky__info span{color:var(--ink2);font-size:14px}
+.hs-sticky .t-atc{background:var(--r)!important;color:#fff!important}
+@media(max-width:989px){.t--product main{padding-bottom:80px}}
+/* home shop chips: price per month visible, deal tag on top */
+.v-pc__plans{margin-top:16px}
+.v-plan{min-height:64px;padding:14px 4px 8px}
+.v-plan__x{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--y);color:#111!important;font-size:11px;padding:2px 8px;border-radius:999px}
+.v-plan__p{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.v-pc__price span{color:var(--rt);font-weight:700;font-size:14px}
+/* white body text on hot pink needs size to stay readable */
+.t--index [id$="__night"] .v-night__x,.v-founder .v-lead{font-size:18px;font-weight:500}

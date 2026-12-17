@@ -64,29 +64,22 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "icon": "scale",
-            "text": "Reduces Body Fat*"
+            "icon": "flame",
+            "text": "Helps burn fat while you work*"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
-            "icon": "flame",
-            "text": "Boosts Metabolism*"
+            "icon": "bolt",
+            "text": "Steady energy, no 3 PM crash*"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "icon": "cookie",
-            "text": "Kills Cravings and Appetite*"
-          }
-        },
-        "b4": {
-          "type": "benefit",
-          "settings": {
-            "icon": "bolt",
-            "text": "Increase Energy and Focus*"
+            "icon": "heart",
+            "text": "100 mg caffeine, about one coffee"
           }
         },
         "p1": {
@@ -95,15 +88,16 @@
             "value": "3-Month Supply",
             "days": 90,
             "mode": "auto",
-            "badge": "Best value · Buy 2, Get 1 Free",
+            "badge": "Buy 2, Get 1 Free",
             "badge_style": "lime",
             "title": "3 Months",
-            "sub_t": "3 Packs / 90 Servings",
-            "summary": "90-Day Supply | 2 Packs + 1 Pack Free",
+            "sub_t": "3 packs · 90 servings",
+            "summary": "3 Months",
             "renew": "every 3 months",
             "free_ship": true,
             "gifts": true,
-            "selected": true
+            "selected": true,
+            "note": "Only $9 more than 2 months"
           }
         },
         "p2": {
@@ -113,9 +107,9 @@
             "days": 30,
             "mode": "auto",
             "hide_no_sub": true,
-            "title": "30-Day Supply",
+            "title": "1 Month",
             "sub_t": "1 Pack / 30 Servings",
-            "summary": "30-Day Supply | 1 Pack",
+            "summary": "1 Month",
             "renew": "every month"
           }
         },
@@ -125,10 +119,10 @@
             "value": "1-Month Supply",
             "days": 30,
             "mode": "one",
-            "or_before": true,
-            "title": "1 Month · One-Time Purchase",
-            "sub_t": "1 Pack / 30 Servings",
-            "summary": "One-Time Purchase | 1 Pack"
+            "or_before": false,
+            "title": "1 Month",
+            "sub_t": "1 pack · 30 servings",
+            "summary": "1 Month"
           }
         },
         "g1": {
@@ -147,14 +141,6 @@
             "value": ""
           }
         },
-        "g3": {
-          "type": "gift",
-          "settings": {
-            "icon": "truck",
-            "title": "Free Shipping",
-            "value": ""
-          }
-        },
         "w1": {
           "type": "win",
           "settings": {}
@@ -170,36 +156,36 @@
         "a1": {
           "type": "acc",
           "settings": {
-            "q": "What's In This?",
+            "q": "What's in it?",
             "a": "<p>8 active ingredients per serving: Green Tea Extract 500mg, L-Ornithine 500mg, Caffeine 100mg, L-Theanine 100mg, Dandelion Root 50mg, Grains of Paradise 40mg, Synephrine 30mg and Piperine 5mg. Full label coming from the supplier.</p>"
           }
         },
         "a2": {
           "type": "acc",
           "settings": {
-            "q": "How / Why Does It Work?",
+            "q": "How does it work?",
             "a": "<p>Clock-In pairs ingredients that support your metabolism with a steady caffeine and L-Theanine blend, so you get energy for a long shift without the crash and fewer cravings on your break.</p>"
           }
         },
         "a3": {
           "type": "acc",
           "settings": {
-            "q": "90-Day Shift Promise",
-            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. Dated scale photo on day 1 and day 90 required. Results vary.</p>"
+            "q": "90-Day Shift Promise: full terms",
+            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. Photograph your scale on day 1 and day 90. Not down at least 20 lbs? Send both photos and we refund your order in full, opened packs included. Results vary. <a href=\"/pages/shift-promise\">Full terms</a></p>"
           }
         },
         "a4": {
           "type": "acc",
           "settings": {
-            "q": "When / How To Use?",
+            "q": "How to take it",
             "a": "<p>Mix one stick into 12–16 oz of cold water and drink it before your shift. Not close to the sleep you get after your shift.</p>"
           }
         },
         "a5": {
           "type": "acc",
           "settings": {
-            "q": "Shipping & Subscription Info?",
-            "a": "<p>Free shipping on orders over $75. Subscriptions can be paused, skipped or cancelled anytime from your account.</p>"
+            "q": "Shipping",
+            "a": "<p>Free shipping on orders from $75. Subscribe &amp; save is coming soon.</p>"
           }
         },
         "p2m": {
@@ -211,8 +197,8 @@
             "badge": "",
             "badge_style": "raspberry",
             "title": "2 Months",
-            "sub_t": "2 Packs / 60 Servings",
-            "summary": "60-Day Supply | 2 Packs",
+            "sub_t": "2 packs · 60 servings",
+            "summary": "2 Months",
             "renew": "every 2 months",
             "free_ship": true,
             "gifts": false,
@@ -230,14 +216,12 @@
         "b1",
         "b2",
         "b3",
-        "b4",
         "p1",
         "p2m",
         "p2",
         "p3",
         "g1",
         "g2",
-        "g3",
         "w1",
         "w2",
         "w3",
@@ -249,9 +233,15 @@
       ],
       "settings": {
         "short_name": "Clock-In",
-        "title": "Fat Burner for Hardworking Women",
+        "title": "Clock-In: the on-shift fat burner",
         "plan_heading": "Choose your shift plan",
-        "urg_text": "Holiday Sale ends Dec 31 at 11:59 PM ET. Free gifts while supplies last."
+        "urg_text": "Buy 2, Get 1 Free on 3 months, plus 2 free gifts.",
+        "urg_title": "Holiday Sale ends Dec 31",
+        "gifts_line": "2 Free Gifts",
+        "sum_gifts": "2 free gifts included",
+        "promise_line": "90-Day Shift Promise (taken with Clock-Out)",
+        "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund, opened packs included.",
+        "promise_text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Scale photo on day 1 and day 90 required."
       }
     },
     "reviews": {
@@ -421,7 +411,8 @@
         "i8"
       ],
       "settings": {
-        "note": "Doses pending final supplier label."
+        "note": "Doses pending final supplier label.",
+        "sub": "Clock-In, per serving."
       }
     },
     "videos": {
@@ -571,60 +562,33 @@
         "h1": {
           "type": "p",
           "settings": {
-            "cat": "Best Sellers",
+            "cat": "Complete your shift",
+            "product": "the-12-hour-stack",
             "pack": "stack",
-            "tag": "Best value",
             "sub": "Clock-In + Clock-Out",
-            "f_title": "The 12-Hour Stack",
-            "f_price": "$84.00",
-            "f_compare": "$98.00",
+            "tag": "Covers the 90-Day Promise",
             "url": "/products/the-12-hour-stack"
           }
         },
         "h2": {
           "type": "p",
           "settings": {
-            "cat": "Best Sellers",
+            "cat": "Complete your shift",
+            "product": "clock-out",
             "pack": "out",
-            "sub": "For after your shift",
-            "f_title": "Clock-Out",
-            "f_price": "$44.00",
-            "f_compare": "$49.00",
-            "url": "/products/clock-out"
-          }
-        },
-        "h3": {
-          "type": "p",
-          "settings": {
-            "cat": "Energy",
-            "pack": "in",
-            "sub": "Before your shift",
-            "f_title": "Clock-In",
-            "f_price": "$44.00",
-            "f_compare": "$49.00",
-            "url": "/products/clock-in"
-          }
-        },
-        "h4": {
-          "type": "p",
-          "settings": {
-            "cat": "Cravings",
-            "pack": "out",
-            "sub": "Evening cravings",
-            "f_title": "Clock-Out",
-            "f_price": "$44.00",
-            "f_compare": "$49.00",
+            "sub": "After your meal at home",
+            "tag": "",
             "url": "/products/clock-out"
           }
         }
       },
       "block_order": [
         "h1",
-        "h2",
-        "h3",
-        "h4"
+        "h2"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Complete your shift"
+      }
     },
     "faq": {
       "type": "t-faq",
@@ -660,15 +624,15 @@
         "q5": {
           "type": "q",
           "settings": {
-            "q": "How does the Shift Promise work?",
-            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we refund your order. Dated scale photos on day 1 and day 90 required.</p>"
+            "q": "How does the 90-Day Shift Promise work?",
+            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. Photograph your scale on day 1 and day 90. Not down at least 20 lbs? Send both photos and we refund your order in full, opened packs included. Results vary. <a href=\"/pages/shift-promise\">Full terms</a></p>"
           }
         },
-        "q6": {
+        "q11": {
           "type": "q",
           "settings": {
-            "q": "Can I cancel my subscription?",
-            "a": "<p>Yes, pause, skip or cancel anytime from your account.</p>"
+            "q": "Who should NOT take it?",
+            "a": "<p>Do not take it if you are pregnant or nursing, under 18, sensitive to caffeine, or taking medication, unless your doctor says it is okay.</p>"
           }
         }
       },
@@ -678,7 +642,7 @@
         "q3",
         "q4",
         "q5",
-        "q6"
+        "q11"
       ],
       "settings": {}
     },
@@ -738,7 +702,7 @@
         "i3": {
           "type": "i",
           "settings": {
-            "text": "Every dose on the label"
+            "text": "100 mg caffeine, about one coffee"
           }
         }
       },

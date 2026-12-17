@@ -115,25 +115,25 @@
           "t-announcement-0": {
             "type": "m",
             "settings": {
-              "text": "Nutrition for hardworking women"
+              "text": "Holiday Sale ends Dec 31: Buy 2, Get 1 Free"
             }
           },
           "t-announcement-1": {
             "type": "m",
             "settings": {
-              "text": "Free shipping on orders $75+"
+              "text": "Free shipping from $75"
             }
           },
           "t-announcement-2": {
             "type": "m",
             "settings": {
-              "text": "Holiday Sale: Buy 2, Get 1 Free + free gifts"
+              "text": "90-Day Shift Promise"
             }
           },
           "t-announcement-3": {
             "type": "m",
             "settings": {
-              "text": "90-Day Shift Promise"
+              "text": "Nutrition for hardworking women"
             }
           }
         },
@@ -198,7 +198,10 @@
       "foreground": "#000000",
       "color1": "#333333",
       "color2": "#DFDFDF"
-    }
+    },
+    "hs_promise_title": "90-Day Shift Promise",
+    "hs_addon": "clock-out",
+    "hs_addon_note": "Needed for the 90-Day Shift Promise"
   },
   "presets": {
     "Horizon": {
