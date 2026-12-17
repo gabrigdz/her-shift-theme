@@ -471,5 +471,4 @@ html.lenis,html.lenis body{height:auto}
 .v-stack__s{color:#fff;opacity:1}
 .h-facts{background:#fff}
 .v-promise__num{font-size:clamp(96px,13vw,190px)}
-.t--product [id$="__offer"] .t-bfo__card,.t--product [id$="__offer"] .t-bfo__card *:not(.t-bfo__save):not(.t-bfo__savehead):not(.t-bfo__thumb):not(button):not(svg):not(path){background-color:transparent}
 .t--product [id$="__offer"] .t-bfo__card{background:#fff!important}
