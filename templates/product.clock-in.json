@@ -34,39 +34,36 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "icon": "flame",
-            "text": "Helps burn fat while you work*"
+            "text": "Reduces body fat*"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
-            "icon": "bolt",
-            "text": "Steady energy to the end of your shift, no crash*"
+            "text": "Boosts metabolism*"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "icon": "cookie",
-            "text": "Fewer cravings on your break*"
+            "text": "Kills cravings & appetite*"
           }
         },
-        "p1": {
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "text": "Increases energy & focus*"
+          }
+        },
+        "p1m": {
           "type": "plan",
           "settings": {
-            "value": "3-Month Supply",
-            "days": 90,
-            "mode": "auto",
-            "badge": "Best value",
-            "badge_style": "lime",
-            "title": "3 months",
-            "sub_t": "3 packs · 90 servings",
-            "summary": "3 months",
-            "renew": "every 3 months",
-            "free_ship": true,
-            "gifts": true,
-            "selected": true
+            "value": "1-Month Supply",
+            "days": 30,
+            "title": "1 month",
+            "sub_t": "Try it once",
+            "gifts": false,
+            "selected": false
           }
         },
         "p2m": {
@@ -74,78 +71,34 @@
           "settings": {
             "value": "2-Month Supply",
             "days": 60,
-            "mode": "auto",
-            "badge_style": "raspberry",
             "title": "2 months",
-            "sub_t": "2 packs · 60 servings",
-            "summary": "2 months",
-            "renew": "every 2 months",
-            "free_ship": true,
+            "sub_t": "2 packs",
             "gifts": false,
             "selected": false
           }
         },
-        "p2": {
+        "p3m": {
           "type": "plan",
           "settings": {
-            "value": "1-Month Supply",
-            "days": 30,
-            "mode": "auto",
-            "hide_no_sub": true,
-            "title": "1 month",
-            "sub_t": "1 pack · 30 servings",
-            "summary": "1 month",
-            "renew": "every month"
-          }
-        },
-        "p3": {
-          "type": "plan",
-          "settings": {
-            "value": "1-Month Supply",
-            "days": 30,
-            "mode": "one",
-            "or_before": false,
-            "title": "1 month",
-            "sub_t": "1 pack · 30 servings",
-            "summary": "1 month",
-            "free_ship": false
+            "value": "3-Month Supply",
+            "days": 90,
+            "title": "3 months",
+            "sub_t": "3 packs",
+            "gifts": true,
+            "selected": true,
+            "badge": "Best value"
           }
         },
         "g1": {
           "type": "gift",
           "settings": {
-            "icon": "gift",
-            "title": "Mystery gift",
-            "value": ""
+            "title": "Mystery gift"
           }
         },
         "g2": {
           "type": "gift",
           "settings": {
-            "icon": "book",
-            "title": "Shift meal guide",
-            "value": ""
-          }
-        },
-        "a1": {
-          "type": "acc",
-          "settings": {
-            "q": "How to take it",
-            "a": "<p>Mix one stick into 12–16 oz of cold water and drink it before your shift. On nights, take it at the start of your shift, not close to sleep.</p>"
-          }
-        },
-        "a2": {
-          "type": "acc",
-          "settings": {
-            "q": "What's in it?",
-            "a": "<p>8 active ingredients per serving, including 100 mg caffeine (about one cup of coffee) and 100 mg L-Theanine. <a href=\"#ingredients\">See every dose</a></p>"
-          }
-        },
-        "a3": {
-          "type": "acc",
-          "settings": {
-            "q": "Shipping",
-            "a": "<p>Free shipping on every order from $75. Your total shows before you pay.</p>"
+            "title": "Shift meal guide"
           }
         }
       },
@@ -155,29 +108,21 @@
         "b1",
         "b2",
         "b3",
-        "p1",
+        "b4",
+        "p1m",
         "p2m",
-        "p2",
-        "p3",
+        "p3m",
         "g1",
-        "g2",
-        "a1",
-        "a2",
-        "a3"
+        "g2"
       ],
       "settings": {
         "short_name": "Clock-In",
-        "title": "Clock-In",
-        "sub": "The on-shift fat burner you take before you clock in",
+        "headline": "Fat burner for hardworking women",
         "plan_heading": "Choose your plan",
-        "urg_title": "Holiday Sale ends Dec 31",
-        "urg_text": "Lowest price per month on 3 months, plus 2 free gifts.",
-        "gifts_line": "2 free gifts with 3 months",
-        "sum_gifts": "2 free gifts included",
+        "gifts_line": "Your free gifts",
         "promise_name": "90-Day Shift Promise",
-        "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund, opened packs included.",
-        "promise_text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included.",
-        "promise_products": "Clock-In and Clock-Out",
+        "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
+        "ba_title": "Real women, real shifts",
         "stack": "the-12-hour-stack",
         "stack_text": "The Promise covers Clock-In and Clock-Out taken together.",
         "stack_cta": "Get both in The 12-Hour Stack"

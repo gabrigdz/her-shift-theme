@@ -34,40 +34,36 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "icon": "flame",
-            "text": "Clock-In helps burn fat while you work*"
+            "text": "Reduces body fat*"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
-            "icon": "cookie",
-            "text": "Clock-Out helps curb after-shift cravings*"
+            "text": "Boosts metabolism*"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "icon": "shield",
-            "text": "The pair the 90-Day Shift Promise is built on"
+            "text": "Kills cravings & appetite*"
           }
         },
-        "p1": {
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "text": "Increases energy & focus*"
+          }
+        },
+        "p1m": {
           "type": "plan",
           "settings": {
-            "value": "3-Month Supply",
-            "days": 90,
-            "mode": "auto",
-            "badge": "Best value",
-            "badge_style": "lime",
-            "title": "3 months",
-            "sub_t": "3 of each · 90 days",
-            "summary": "3 months",
-            "renew": "every 3 months",
-            "free_ship": true,
-            "gifts": true,
-            "selected": true,
-            "note": "Covers all 90 days of the Shift Promise"
+            "value": "1-Month Supply",
+            "days": 30,
+            "title": "1 month",
+            "sub_t": "Try it once",
+            "gifts": false,
+            "selected": false
           }
         },
         "p2m": {
@@ -75,78 +71,35 @@
           "settings": {
             "value": "2-Month Supply",
             "days": 60,
-            "mode": "auto",
-            "badge_style": "raspberry",
             "title": "2 months",
-            "sub_t": "2 of each · 60 days",
-            "summary": "2 months",
-            "renew": "every 2 months",
-            "free_ship": true,
+            "sub_t": "2 of each",
             "gifts": false,
             "selected": false
           }
         },
-        "p2": {
+        "p3m": {
           "type": "plan",
           "settings": {
-            "value": "1-Month Supply",
-            "days": 30,
-            "mode": "auto",
-            "hide_no_sub": true,
-            "title": "1 month",
-            "sub_t": "1 of each · 30 days",
-            "summary": "1 month",
-            "renew": "every month"
-          }
-        },
-        "p3": {
-          "type": "plan",
-          "settings": {
-            "value": "1-Month Supply",
-            "days": 30,
-            "mode": "one",
-            "or_before": false,
-            "title": "1 month",
-            "sub_t": "1 of each · 30 days",
-            "summary": "1 month",
-            "free_ship": true
+            "value": "3-Month Supply",
+            "days": 90,
+            "title": "3 months",
+            "sub_t": "3 of each",
+            "gifts": true,
+            "selected": true,
+            "badge": "Best value",
+            "note": "Covers all 90 days of the Shift Promise"
           }
         },
         "g1": {
           "type": "gift",
           "settings": {
-            "icon": "gift",
-            "title": "Mystery gift",
-            "value": ""
+            "title": "Mystery gift"
           }
         },
         "g2": {
           "type": "gift",
           "settings": {
-            "icon": "book",
-            "title": "Shift meal guide",
-            "value": ""
-          }
-        },
-        "a1": {
-          "type": "acc",
-          "settings": {
-            "q": "How to take it",
-            "a": "<p>Clock-In before your shift, mixed into 12–16 oz of cold water. Clock-Out right after the meal you eat when you get home. Follow the directions on each label.</p>"
-          }
-        },
-        "a2": {
-          "type": "acc",
-          "settings": {
-            "q": "What's in it?",
-            "a": "<p>Clock-In: 8 active ingredients, including 100 mg caffeine and 100 mg L-Theanine. <a href=\"#ingredients\">See every dose</a>. The Clock-Out label is coming soon.</p>"
-          }
-        },
-        "a3": {
-          "type": "acc",
-          "settings": {
-            "q": "Shipping",
-            "a": "<p>Free shipping on every Stack plan. Your total shows before you pay.</p>"
+            "title": "Shift meal guide"
           }
         }
       },
@@ -156,29 +109,21 @@
         "b1",
         "b2",
         "b3",
-        "p1",
+        "b4",
+        "p1m",
         "p2m",
-        "p2",
-        "p3",
+        "p3m",
         "g1",
-        "g2",
-        "a1",
-        "a2",
-        "a3"
+        "g2"
       ],
       "settings": {
         "short_name": "The 12-Hour Stack",
-        "title": "The 12-Hour Stack",
-        "sub": "Clock-In before your shift, Clock-Out after your meal at home",
+        "headline": "The 12-Hour Stack for hardworking women",
         "plan_heading": "Choose your plan",
-        "urg_title": "Holiday Sale ends Dec 31",
-        "urg_text": "Lowest price per month on 3 months, plus 2 free gifts.",
-        "gifts_line": "2 free gifts with 3 months",
-        "sum_gifts": "2 free gifts included",
+        "gifts_line": "Your free gifts",
         "promise_name": "90-Day Shift Promise",
-        "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund, opened packs included.",
-        "promise_text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included.",
-        "promise_products": "Clock-In and Clock-Out"
+        "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
+        "ba_title": "Real women, real shifts"
       }
     },
     "reviews": {
