@@ -1,1 +1,101 @@
-/* Her Shift v11 shine layer */
+/* Her Shift v11 shine layer
+   A soft diagonal highlight sweeps across key CTAs once every 4s (0.9s sweep, then rest).
+   Technique: ::after band, transform only (compositor), host is isolated so the band
+   (z-index:-1) paints above the host background but below its text and icons.
+   No motion at all under prefers-reduced-motion. */
+
+:root{--hs-shine-t:4s;--hs-shine-c:rgba(255,255,255,.42)}
+
+/* ---- 1. CTA buttons: overflow hidden host, band translated across ---- */
+.hs-shine:not(.pd-plan):not(.pd-promise),
+.v-btn:not(.v-btn--ink),
+.v-pc__atc,
+.t-atc,
+.hs-btn--primary,
+.v-band__b,
+.p-sum__btn{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.hs-shine:not(.pd-plan):not(.pd-promise)::after,
+.v-btn:not(.v-btn--ink)::after,
+.v-pc__atc::after,
+.t-atc::after,
+.hs-btn--primary::after,
+.v-band__b::after,
+.p-sum__btn::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(105deg,transparent 30%,var(--hs-shine-c) 46%,rgba(255,255,255,.6) 50%,var(--hs-shine-c) 54%,transparent 70%);
+  transform:translate3d(-101%,0,0);
+  opacity:0;
+}
+
+/* ---- 2. Cards with badges that sit outside the box (bundle card, guarantee banner):
+   no overflow clipping (it would cut the "Best value" badge), so the band lives inside an
+   inset:0 layer with the card's radius and moves via background-position ---- */
+.hs-shine.pd-plan,
+.hs-shine.pd-promise{position:relative;isolation:isolate}
+.hs-shine.pd-plan::after,
+.hs-shine.pd-promise::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat;
+  background-size:250% 100%;
+  background-position:150% 0;
+  opacity:0;
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .hs-shine:not(.pd-plan):not(.pd-promise)::after,
+  .v-btn:not(.v-btn--ink)::after,
+  .v-pc__atc::after,
+  .t-atc::after,
+  .hs-btn--primary::after,
+  .v-band__b::after,
+  .p-sum__btn::after{
+    opacity:1;
+    will-change:transform;
+    animation:hs-shine var(--hs-shine-t) cubic-bezier(.4,0,.2,1) var(--hs-shine-d,.8s) infinite;
+  }
+  .hs-shine.pd-plan::after,
+  .hs-shine.pd-promise::after{
+    opacity:1;
+    animation:hs-shine-bg var(--hs-shine-t) cubic-bezier(.4,0,.2,1) var(--hs-shine-d,.8s) infinite;
+  }
+}
+
+/* sweep takes 22.5% of 4s = 0.9s, then rests off-element */
+@keyframes hs-shine{
+  0%{transform:translate3d(-101%,0,0)}
+  22.5%,100%{transform:translate3d(101%,0,0)}
+}
+@keyframes hs-shine-bg{
+  0%{background-position:150% 0}
+  22.5%,100%{background-position:-50% 0}
+}
+
+/* never shine on a button that can't be pressed */
+.t-atc[disabled]::after,.t-atc.is-load::after,
+.hs-btn--primary[disabled]::after,.hs-btn--primary.is-load::after,
+.v-pc__atc[disabled]::after,.v-pc__atc.is-load::after,
+.hs-shine[disabled]::after{animation:none;opacity:0}
+
+/* ---- stagger: buttons that share a screen don't flash in sync ---- */
+.v-pc:nth-child(3n+2) .v-pc__atc{--hs-shine-d:1.6s}
+.v-pc:nth-child(3n+3) .v-pc__atc{--hs-shine-d:2.4s}
+.t-pc:nth-child(3n+2) .t-atc{--hs-shine-d:1.6s}
+.t-pc:nth-child(3n+3) .t-atc{--hs-shine-d:2.4s}
+.hs-shine.pd-plan{--hs-shine-d:2s}
+.hs-shine.pd-promise{--hs-shine-d:3.2s}
+.hs-sticky .t-atc,[data-hs-sticky-btn]{--hs-shine-d:1.2s}
+.hs-cart__ft .hs-btn{--hs-shine-d:.4s}
