@@ -489,14 +489,14 @@ html.lenis,html.lenis body{height:auto}
 .v-car__t{display:grid;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:4px 20px 12px;scroll-padding-inline:20px}
 .v-car__t::-webkit-scrollbar{display:none}
 .v-car__t>*{scroll-snap-align:start;min-width:0;margin-top:0!important}
-@media(min-width:750px){.v-car__t{grid-auto-columns:calc((100% - 80px - 24px)/2);gap:24px;margin:0 -40px;padding:4px 40px 12px;scroll-padding-inline:40px}}
-@media(min-width:990px){.v-car__t{grid-auto-columns:calc((100% - 80px - 48px)/3)}}
+@media(min-width:750px){.v-car__t{grid-auto-columns:calc((100% - 24px)/2);gap:24px;margin:0 -40px;padding:4px 40px 12px;scroll-padding-inline:40px}}
+@media(min-width:990px){.v-car__t{grid-auto-columns:calc((100% - 48px)/3)}}
 /* product cards */
 .v-pc{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(17,17,17,.08);border-radius:24px;padding:8px;transition:border-color var(--e1) var(--ease)}
 .v-pc:hover{border-color:rgba(255,45,135,.45)}
 .v-pc--hi{border:2px solid var(--r)}
 .v-pc__media{position:relative;display:block;aspect-ratio:1/1;border-radius:16px;background:var(--p);overflow:hidden}
-.v-pc__media img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;transition:transform var(--e2) var(--ease)}
+.v-pc__media img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;mix-blend-mode:multiply;transition:transform var(--e2) var(--ease)}
 .v-pc:hover .v-pc__media img{transform:translateY(-4px)}
 .v-pc__badge{position:absolute;top:12px;left:12px;z-index:1;background:var(--y);color:#111;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
 .v-pc__b{display:flex;flex-direction:column;flex:1;padding:20px 16px 16px}
