@@ -96,7 +96,7 @@
           {%- assign show_gifts = false -%}{%- if b.gifts -%}{%- assign show_gifts = true -%}{%- elsif ship and mo > 1 -%}{%- assign show_gifts = true -%}{%- endif -%}
           {%- assign sp_id = '' -%}{%- assign sp_pr = '' -%}
           {%- if has_sp and pv.selling_plan_allocations.size > 0 -%}{%- assign sp_id = pv.selling_plan_allocations[0].selling_plan.id -%}{%- assign sp_pr = pv.selling_plan_allocations[0].price -%}{%- endif -%}
-          <label class="pd-b{% if b.selected %} is-on hs-shine{% endif %}{% if off > 0 or b.badge != blank %} pd-b--badge{% endif %}" data-pd-plan data-v="{{ pv.id }}" data-price="{{ pr }}" data-cmp="{{ cmp }}" data-avail="{% if pv.available %}1{% else %}0{% endif %}" data-sp="{{ sp_id }}" data-spp="{{ sp_pr }}" data-mo="{{ mo }}" data-label="{{ b.title | escape }}" {{ block.shopify_attributes }}>
+          <label class="pd-b pd-plan{% if b.selected %} is-on hs-shine{% endif %}{% if off > 0 or b.badge != blank %} pd-b--badge{% endif %}" data-pd-plan data-v="{{ pv.id }}" data-price="{{ pr }}" data-cmp="{{ cmp }}" data-avail="{% if pv.available %}1{% else %}0{% endif %}" data-sp="{{ sp_id }}" data-spp="{{ sp_pr }}" data-mo="{{ mo }}" data-label="{{ b.title | escape }}" {{ block.shopify_attributes }}>
             <input type="radio" class="pd-b__in" name="pd-plan-{{ section.id }}" value="{{ pv.id }}" {% if b.selected %}checked{% endif %}>
             {%- if off > 0 or b.badge != blank -%}
             <span class="pd-b__tags">{%- if off > 0 -%}<span class="pd-tag pd-tag--off">{{ off }}% OFF</span>{%- endif -%}{%- if b.badge != blank -%}<span class="pd-tag pd-tag--best">{{ b.badge }}</span>{%- endif -%}</span>
