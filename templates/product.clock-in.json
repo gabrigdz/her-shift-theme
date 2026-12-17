@@ -412,7 +412,9 @@
       ],
       "settings": {
         "note": "Doses pending final supplier label.",
-        "sub": "Clock-In, per serving."
+        "sub": "Clock-In, per serving.",
+        "title": "What's in",
+        "title_hl": "Clock-In"
       }
     },
     "videos": {
@@ -542,9 +544,13 @@
     "howto": {
       "type": "t-howto",
       "settings": {
-        "p1": "Tear open one stick and pour it into 12–16 oz of cold water.",
-        "p2": "Shake for 10 seconds until it's fully mixed.",
-        "p3": "Drink it before your shift starts. Not close to the sleep you get after."
+        "p1": "12–16 oz is perfect.",
+        "p2": "Until it is fully mixed.",
+        "p3": "At the start of your shift, not close to the sleep you get after.",
+        "title": "How to use",
+        "t1": "Add one stick to cold water",
+        "t2": "Shake for 10 seconds",
+        "t3": "Drink it before your shift"
       }
     },
     "reviewlist": {
@@ -644,7 +650,9 @@
         "q5",
         "q11"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Questions"
+      }
     },
     "shift": {
       "type": "h-shift",
@@ -680,7 +688,7 @@
         "m"
       ],
       "settings": {
-        "default_tab": 2,
+        "default_tab": 1,
         "link_url": "#ingredients"
       }
     },
@@ -716,7 +724,7 @@
         "flip": false,
         "bg": "white",
         "kicker": "Made for the 12",
-        "title": "Built for hour ten, not hour one.",
+        "title": "Built for hour ten, not hour one",
         "text": "Clock-In goes in before your shift starts. It helps your body burn fat while you work and keeps your energy steady, so the last hours feel like the first.*",
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
@@ -726,8 +734,8 @@
       "type": "v-close",
       "settings": {
         "image": "shopify://shop_images/hs-coworkers.png",
-        "title": "Your next shift is the first one that counts.",
-        "text": "Holiday Sale: Buy 2, Get 1 Free, with free shipping over $75.",
+        "title": "Your next shift is the first one that counts",
+        "text": "Holiday Sale ends Dec 31: Buy 2, Get 1 Free, plus 2 free gifts on 3 months. Free shipping from $75.",
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
       }

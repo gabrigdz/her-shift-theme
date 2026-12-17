@@ -592,3 +592,19 @@ html.lenis,html.lenis body{height:auto}
 .v-pc__price span{color:var(--rt);font-weight:700;font-size:14px}
 /* white body text on hot pink needs size to stay readable */
 .t--index [id$="__night"] .v-night__x,.v-founder .v-lead{font-size:18px;font-weight:500}
+/* v8b unslop: one weight for the display face, no tracking hacks, quieter buy box */
+.v-h2,.v-hero__h,.v-close__h,.v-price,.v-night__time,.v-promise__num,.v-pc__name{font-weight:400!important;letter-spacing:0!important}
+.t .v-btn,.t .t-atc,.t .v-btn--r{color:#fff}
+.t .v-founder .v-tag{color:#111}
+.t--index .v-promise__num{display:none}
+.t-buy h2::after,.t-dialog h2::after,.t-guar2 h2::after,.t-sum h2::after{display:none!important}
+.t-buy .t-h{color:var(--ink);font-weight:700;font-size:17px;margin-top:24px}
+/* how to use: three clean steps */
+.t-how--v8{padding:72px 0}
+@media(min-width:990px){.t-how--v8{padding:104px 0}}
+.t-how--v8 .t-how__list{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px}
+@media(min-width:750px){.t-how--v8 .t-how__list{grid-template-columns:repeat(3,1fr);gap:24px}}
+.t-how--v8 li{background:#fff;border:1px solid rgba(17,17,17,.08);border-radius:24px;padding:24px}
+.t-how__n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--r);color:#fff;font-family:var(--fh);font-size:18px;margin-bottom:16px}
+.t-how--v8 .t-how__t{font-size:20px;line-height:1.2;margin:0 0 8px;color:var(--ink)}
+.t-how--v8 .t-how__p{margin:0;color:var(--ink2);font-size:16px;line-height:1.55}

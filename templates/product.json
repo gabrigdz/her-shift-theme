@@ -370,7 +370,7 @@
         "i8"
       ],
       "settings": {
-        "title": "What is inside",
+        "title": "What's in",
         "title_hl": "Clock-In",
         "note": "Clock-Out label coming from our supplier. Doses pending final supplier label.",
         "sub": "Clock-In, per serving."
@@ -504,12 +504,12 @@
     "howto": {
       "type": "t-howto",
       "settings": {
-        "title": "How to use the Stack",
-        "t1": "Step 1 - Clock-In",
-        "p1": "Before your shift: one stick in 12–16 oz of cold water.",
-        "t2": "Step 2 - Work your shift",
+        "title": "How to use",
+        "t1": "Clock-In before your shift",
+        "p1": "One stick in 12–16 oz of cold water.",
+        "t2": "Work your shift",
         "p2": "Steady energy through hour ten.*",
-        "t3": "Step 3 - Clock-Out",
+        "t3": "Clock-Out after your meal",
         "p3": "Right after the meal you eat when you get home."
       }
     },
@@ -610,7 +610,9 @@
         "q5",
         "q11"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Questions"
+      }
     },
     "shift": {
       "type": "h-shift",
@@ -646,7 +648,7 @@
         "m"
       ],
       "settings": {
-        "default_tab": 2,
+        "default_tab": 1,
         "link_url": "#ingredients"
       }
     },
@@ -682,7 +684,7 @@
         "flip": false,
         "bg": "white",
         "kicker": "The whole shift",
-        "title": "One for each end of your shift.",
+        "title": "One for each end of your shift",
         "text": "Clock-In before your shift helps you burn fat while you work. Clock-Out after your meal at home blocks the snack attack. Two steps, one plan, the full 12 hours covered.*",
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
@@ -692,8 +694,8 @@
       "type": "v-close",
       "settings": {
         "image": "shopify://shop_images/hs-coworkers.png",
-        "title": "You carry everyone. Let us carry the plan.",
-        "text": "Holiday Sale: Buy 2, Get 1 Free, with free shipping over $75.",
+        "title": "Both ends of your shift, covered",
+        "text": "Holiday Sale ends Dec 31: Buy 2, Get 1 Free, plus 2 free gifts on 3 months. Free shipping from $75.",
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
       }

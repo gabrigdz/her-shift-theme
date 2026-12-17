@@ -356,13 +356,13 @@
     "howto": {
       "type": "t-howto",
       "settings": {
-        "title": "How To Use",
-        "t1": "Step 1 - Clock out",
-        "p1": "Finish your shift and head home.",
-        "t2": "Step 2 - Eat your meal",
-        "p2": "Have your normal after-shift meal.",
-        "t3": "Step 3 - Take Clock-Out",
-        "p3": "Right after you eat. Let the snack cravings pass you by.*"
+        "title": "How to use",
+        "t1": "Finish your shift",
+        "p1": "Head home.",
+        "t2": "Eat your meal",
+        "p2": "Your normal after-shift meal.",
+        "t3": "Take Clock-Out",
+        "p3": "Right after you eat, so the snack cravings pass you by.*"
       }
     },
     "reviewlist": {
@@ -464,7 +464,9 @@
         "q5",
         "q11"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Questions"
+      }
     },
     "shift": {
       "type": "h-shift",
@@ -500,8 +502,9 @@
         "m"
       ],
       "settings": {
-        "default_tab": 2,
-        "link_url": "#ingredients"
+        "default_tab": 1,
+        "link_url": "#ingredients",
+        "link": ""
       }
     },
     "feature": {
@@ -536,7 +539,7 @@
         "flip": false,
         "bg": "white",
         "kicker": "After your shift",
-        "title": "The meal is done. The snacking stops here.",
+        "title": "The meal is done. The snacking stops here",
         "text": "Take Clock-Out right after the meal you eat when you get home. It blocks the after-shift snack attack, so the couch doesn't undo what your shift burned.*",
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
@@ -546,8 +549,8 @@
       "type": "v-close",
       "settings": {
         "image": "shopify://shop_images/hs-apron-off.png",
-        "title": "Clock out. For real this time.",
-        "text": "Holiday Sale: Buy 2, Get 1 Free, with free shipping over $75.",
+        "title": "Clock out. For real this time",
+        "text": "Holiday Sale ends Dec 31: Buy 2, Get 1 Free, plus 2 free gifts on 3 months. Free shipping from $75.",
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
       }

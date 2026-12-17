@@ -131,9 +131,9 @@
         "days": 90,
         "title": "The 90-Day Shift Promise",
         "text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Results vary.",
-        "s1": "Take both daily for 90 days",
-        "s2": "Not down 20 lbs?",
-        "s3": "Send day-1 and day-90 scale photos for a full refund",
+        "s1": "Photo your scale on day 1",
+        "s2": "Take both daily for 90 days",
+        "s3": "Not down 20 lbs? Send your day-90 photo for a full refund",
         "link": "Read the full terms",
         "link_url": "/pages/shift-promise"
       }
@@ -193,13 +193,13 @@
         "q11"
       ],
       "settings": {
-        "title": "Frequently Asked Questions"
+        "title": "Questions"
       }
     },
     "shop": {
       "type": "v-shop",
       "settings": {
-        "kicker": "Shop",
+        "kicker": "",
         "title": "Pick your shift",
         "best": "Buy 2, get 1 free",
         "cta": "Add to cart",
