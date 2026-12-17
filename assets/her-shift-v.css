@@ -469,3 +469,5 @@ html.lenis,html.lenis body{height:auto}
 .v-lead{font-size:clamp(18px,1.4vw,20px);line-height:1.6;max-width:58ch}
 .t-acc summary{font-size:17px;padding:18px 0}
 .v-stack__s{color:#fff;opacity:1}
+.h-facts{background:#fff}
+.v-promise__num{font-size:clamp(96px,13vw,190px)}
