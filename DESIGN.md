@@ -6,15 +6,16 @@ Built from: taste-skill (product kind), hallmark floor, ui-ux-pro-max, unslop. A
 Editorial and warm. Real-looking women at work lead every screen. One idea per screen, big serif type, quiet chrome.
 
 ## Color (tokens in assets/her-shift-v.css)
-- White `--pg` page, Aubergine `--au` #2B0D1C text and dark bands (night timeline, footer, stack bar, closing scrims)
-- Raspberry `--r` #B5174F headings accents, prices, secondary buttons, numbers
-- Soft Pink `--p` #FCE4EC section bands (steps, promise, feature pink)
-- Lime `--l` #C6F135 only for the primary CTA, timeline fill and tiny dots. Never as a band.
-- Raspberry is no longer used as a full section background.
+Palette "Strawberry Pop + Sunshine" (Gabi's pick, 17.12.2026, from the moodboards):
+- White `--pg` page, Milk `--p` #FFF0F3 and `--p2` #FFE1EB section bands
+- Wine `--ink`/`--au` #4A0E26 text and dark bands (night timeline, footer, stack bar)
+- Button pink `--r` #E0006A (white text passes 4.5:1), prices, links
+- Hot Pink `--hp` #FF2D87 decorative only: dots, numbers, ticks, packs (fails as small text on white)
+- Sunshine `--l` #FFD400 accent: primary CTA, offer chip, badges, hero accent line. Never as a band.
 
 ## Type
-- Fraunces 600 for headings, tight leading (0.98 to 1.05), negative tracking. Fraunces italic 500 for one accent line (hero).
-- DM Sans 400/500/600/700 for body, 17px base.
+- Bowlby One (400 only, font-synthesis off) for headings and logo, no negative tracking.
+- Karla 400 to 800 for body, 17px base.
 - No eyebrows in tracked caps, no middle-dot meta strings. Small labels are sentence case, 15px, raspberry.
 
 ## Photos
