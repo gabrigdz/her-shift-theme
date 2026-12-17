@@ -81,3 +81,22 @@
     });
   });
 })();
+
+/* v9: swipe feedback — active card full size, neighbours slightly scaled, dots */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('[data-v-car-track]').forEach(function(t){
+    var kids=Array.prototype.slice.call(t.children);if(kids.length<2)return;
+    var dots=document.createElement('div');dots.className='v-car__dots';dots.setAttribute('aria-hidden','true');
+    kids.forEach(function(){dots.appendChild(document.createElement('span'))});
+    t.parentNode.insertBefore(dots,t.nextSibling);
+    var ticking=false;
+    function upd(){ticking=false;var r=t.getBoundingClientRect(),c=r.left+parseFloat(getComputedStyle(t).scrollPaddingLeft||0),best=0,bd=1e9;
+      kids.forEach(function(k,i){var kr=k.getBoundingClientRect(),dist=Math.abs(kr.left-c),p=Math.min(dist/kr.width,1);
+        if(window.innerWidth<990){k.style.transform='scale('+(1-p*.05).toFixed(3)+')';k.style.opacity=(1-p*.25).toFixed(2)}else{k.style.transform='';k.style.opacity=''}
+        if(dist<bd){bd=dist;best=i}});
+      Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle('is-on',i===best)});}
+    t.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+    window.addEventListener('resize',upd);upd();
+  });
+})();

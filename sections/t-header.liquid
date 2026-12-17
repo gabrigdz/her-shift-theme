@@ -13,9 +13,31 @@
 </header>
 <aside id="HsMenu" class="hs-drawer hs-drawer--r" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="hs-drawer__hd"><span class="t-logo">{{ settings.hs_logo_text | default: 'her shift' }}<i></i></span><button class="hs-ico" data-hs-close aria-label="Close menu">{% render 'hs-icon', name: 'close' %}</button></div>
-  <div class="hs-drawer__bd">
-    <nav class="hs-mnav">{%- for l in menu.links -%}<a href="{{ l.url }}">{{ l.title }}{% render 'hs-icon', name: 'chev' %}</a>{%- endfor -%}</nav>
-    <div class="hs-mnav__cta"><a class="hs-btn" href="/products/the-12-hour-stack">Shop the 12-Hour Stack</a></div>
+  <div class="hs-drawer__bd v-mm">
+    <div class="v-mm__hd"><p class="v-mm__k">Best sellers</p><a href="/collections/her-shift">View all</a></div>
+    <div class="v-mm__bs" data-lenis-prevent>
+      {%- assign bs = 'the-12-hour-stack,clock-in,clock-out' | split: ',' -%}
+      {%- for h in bs -%}{%- assign p = all_products[h] -%}{%- if p.id -%}
+      {%- assign lo = p.price_min -%}{%- for v in p.variants -%}{%- if v.title contains '3' -%}{%- assign lo = v.price | divided_by: 3 -%}{%- endif -%}{%- endfor -%}
+      <a class="v-mm__card" href="{{ p.url }}">
+        <span class="v-mm__tag">{% if forloop.first %}Both in one{% elsif h == 'clock-in' %}Before your shift{% else %}After your meal{% endif %}</span>
+        <span class="v-mm__img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: p.title, sizes: '60vw' }}{%- endif -%}</span>
+        <span class="v-mm__t">{{ p.title }}</span>
+        <span class="v-mm__p">From {{ lo | money }}/mo</span>
+      </a>
+      {%- endif -%}{%- endfor -%}
+    </div>
+    <p class="v-mm__k v-mm__k--g">Shop by goal</p>
+    <nav class="v-mm__goals" aria-label="Shop by goal">
+      <a href="/collections/goal-fat-burn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Burn fat on shift</span><i>&rarr;</i></a>
+      <a href="/collections/goal-cravings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg><span>Stop after-shift cravings</span><i>&rarr;</i></a>
+      <a href="/collections/goal-energy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Steady energy on shift</span><i>&rarr;</i></a>
+      <a href="/collections/goal-full-shift"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>The whole shift, covered</span><i>&rarr;</i></a>
+    </nav>
+    <nav class="v-mm__more" aria-label="More">
+      <a href="/pages/our-story">About us</a>
+      <a href="/pages/faq">FAQ</a>
+    </nav>
   </div>
 </aside>
 {% schema %}
