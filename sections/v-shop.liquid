@@ -1,0 +1,76 @@
+{%- assign s = section.settings -%}
+<section class="v-sec v-shop" id="shop" aria-labelledby="v-shop-{{ section.id }}">
+  <div class="t-pw v-car" data-v-car>
+    <div class="v-car__head">
+      <div>
+        {%- if s.kicker != blank -%}<p class="v-tag">{{ s.kicker }}</p>{%- endif -%}
+        <h2 class="v-h2" id="v-shop-{{ section.id }}">{{ s.title }}</h2>
+      </div>
+      <div class="v-car__nav">
+        <button type="button" class="v-car__btn" data-v-car-prev aria-label="Previous product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="v-car__btn" data-v-car-next aria-label="Next product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="v-car__t" data-v-car-track>
+      {%- for block in section.blocks -%}{%- assign b = block.settings -%}{%- assign pr = b.product -%}
+      {%- if pr.id -%}
+      <article class="v-pc{% if b.featured %} v-pc--hi{% endif %}" {{ block.shopify_attributes }} data-v-pc>
+        <a class="v-pc__media" href="{{ pr.url }}" tabindex="-1" aria-hidden="true">
+          {%- if b.badge != blank -%}<span class="v-pc__badge">{{ b.badge }}</span>{%- endif -%}
+          {%- if pr.featured_image -%}{{ pr.featured_image | image_url: width: 700 | image_tag: alt: '', loading: 'lazy', sizes: '(min-width: 990px) 30vw, 80vw' }}{%- endif -%}
+        </a>
+        <div class="v-pc__b">
+          <p class="v-pc__when">{{ b.when }}</p>
+          <h3 class="v-pc__name"><a href="{{ pr.url }}">{{ pr.title }}</a></h3>
+          <p class="v-pc__txt">{{ b.text }}</p>
+          <fieldset class="v-pc__plans">
+            <legend class="v-vh">Choose your plan</legend>
+            {%- for i in (1..3) -%}{%- assign key = i | append: '-' -%}
+              {%- for v in pr.variants -%}{%- if v.title contains key -%}
+              {%- assign pm = v.price | divided_by: i -%}
+              <label class="v-plan">
+                <input type="radio" name="v-plan-{{ block.id }}" value="{{ v.id }}"{% if i == 3 %} checked{% endif %}
+                  data-price="{{ v.price | money_without_trailing_zeros }}"
+                  data-cmp="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_without_trailing_zeros }}{% endif %}"
+                  data-pm="{% if i > 1 %}{{ pm | money }}/mo{% endif %}">
+                <span class="v-plan__m">{{ i }} {% if i == 1 %}month{% else %}months{% endif %}</span>
+                {%- if i == 3 and s.best != blank -%}<span class="v-plan__x">{{ s.best }}</span>{%- endif -%}
+              </label>
+              {%- endif -%}{%- endfor -%}
+            {%- endfor -%}
+          </fieldset>
+          {%- assign dv = pr.selected_or_first_available_variant -%}
+          {%- for v in pr.variants -%}{%- if v.title contains '3-' -%}{%- assign dv = v -%}{%- endif -%}{%- endfor -%}
+          <div class="v-pc__ft">
+            <p class="v-pc__price">
+              <strong data-v-pc-price>{{ dv.price | money_without_trailing_zeros }}</strong>
+              <s data-v-pc-cmp>{% if dv.compare_at_price > dv.price %}{{ dv.compare_at_price | money_without_trailing_zeros }}{% endif %}</s>
+              <span data-v-pc-pm>{{ dv.price | divided_by: 3 | money }}/mo</span>
+            </p>
+            <button type="button" class="v-btn v-pc__atc" data-hs-add="{{ dv.id }}">{{ s.cta }}</button>
+          </div>
+          <a class="v-pc__more" href="{{ pr.url }}">{{ s.more }}<span class="v-vh"> about {{ pr.title }}</span></a>
+        </div>
+      </article>
+      {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if s.note != blank -%}<p class="v-shop__note">{{ s.note }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"V Shop","settings":[
+{"type":"text","id":"kicker","label":"Small label","default":"Shop"},
+{"type":"text","id":"title","label":"Headline","default":"Pick your shift"},
+{"type":"text","id":"best","label":"3-month note","default":"Buy 2, get 1 free"},
+{"type":"text","id":"cta","label":"Button","default":"Add to cart"},
+{"type":"text","id":"more","label":"Details link","default":"Details"},
+{"type":"text","id":"note","label":"Note under cards","default":"Free shipping from $75. 90-Day Shift Promise on every order."}],
+"blocks":[{"type":"p","name":"Product","settings":[
+{"type":"product","id":"product","label":"Product"},
+{"type":"text","id":"when","label":"When","default":"Before your shift"},
+{"type":"textarea","id":"text","label":"Text","default":"Helps you burn fat while you work."},
+{"type":"text","id":"badge","label":"Badge"},
+{"type":"checkbox","id":"featured","label":"Highlight card","default":false}]}],
+"presets":[{"name":"V Shop"}]}
+{% endschema %}

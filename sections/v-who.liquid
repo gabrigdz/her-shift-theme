@@ -1,14 +1,20 @@
 {%- assign s = section.settings -%}
 <section class="v-sec v-who" aria-labelledby="v-who-{{ section.id }}">
-  <div class="t-pw">
-    <div class="v-who__head" data-v-rv>
-      <h2 class="v-h2" id="v-who-{{ section.id }}">{{ s.title }}</h2>
-      <p class="v-lead">{{ s.text }}</p>
+  <div class="t-pw v-car" data-v-car>
+    <div class="v-car__head v-who__head">
+      <div>
+        <h2 class="v-h2" id="v-who-{{ section.id }}">{{ s.title }}</h2>
+        <p class="v-lead">{{ s.text }}</p>
+      </div>
+      <div class="v-car__nav">
+        <button type="button" class="v-car__btn" data-v-car-prev aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="v-car__btn" data-v-car-next aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
     </div>
-    <div class="v-who__g">
+    <div class="v-car__t v-who__g" data-v-car-track>
       {%- for block in section.blocks -%}
-      <figure class="v-who__f" {{ block.shopify_attributes }} data-v-rv>
-        <div class="v-ph v-ph--45" data-v-par>{%- render 'v-img', img: block.settings.image, sizes: '(min-width: 990px) 33vw, 100vw' -%}</div>
+      <figure class="v-who__f" {{ block.shopify_attributes }}>
+        <div class="v-ph v-ph--45">{%- render 'v-img', img: block.settings.image, sizes: '(min-width: 990px) 33vw, 100vw' -%}</div>
         <figcaption><strong>{{ block.settings.role }}</strong> {{ block.settings.line }}</figcaption>
       </figure>
       {%- endfor -%}

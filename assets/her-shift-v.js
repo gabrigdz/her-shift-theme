@@ -50,3 +50,34 @@
   /* headlines stay static so they are always readable */
   window.addEventListener('load',function(){ST.refresh()});
 })();
+
+/* v7: swipe carousels + product-card plan picker */
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-v-car]').forEach(function(c){
+    var t=c.querySelector('[data-v-car-track]');if(!t)return;
+    t.setAttribute('data-lenis-prevent-wheel','');
+    var prev=c.querySelector('[data-v-car-prev]'),next=c.querySelector('[data-v-car-next]');
+    function step(){var k=t.firstElementChild;if(!k)return t.clientWidth;var g=parseFloat(getComputedStyle(t).columnGap)||16;return k.getBoundingClientRect().width+g;}
+    function sync(){var max=t.scrollWidth-t.clientWidth-2;c.classList.toggle('is-static',max<=0);
+      if(prev)prev.disabled=t.scrollLeft<=2;if(next)next.disabled=t.scrollLeft>=max;}
+    function go(d){t.scrollBy({left:d*step(),behavior:reduce?'auto':'smooth'});}
+    if(prev)prev.addEventListener('click',function(){go(-1)});
+    if(next)next.addEventListener('click',function(){go(1)});
+    t.addEventListener('scroll',function(){window.requestAnimationFrame(sync)},{passive:true});
+    window.addEventListener('resize',sync);sync();
+  });
+  document.querySelectorAll('[data-v-pc]').forEach(function(card){
+    var btn=card.querySelector('[data-hs-add]'),pr=card.querySelector('[data-v-pc-price]'),
+        cm=card.querySelector('[data-v-pc-cmp]'),pm=card.querySelector('[data-v-pc-pm]');
+    card.querySelectorAll('.v-plan input').forEach(function(r){
+      r.addEventListener('change',function(){
+        if(!r.checked)return;
+        if(btn)btn.setAttribute('data-hs-add',r.value);
+        if(pr)pr.textContent=r.dataset.price;
+        if(cm)cm.textContent=r.dataset.cmp||'';
+        if(pm)pm.textContent=r.dataset.pm||'';
+      });
+    });
+  });
+})();

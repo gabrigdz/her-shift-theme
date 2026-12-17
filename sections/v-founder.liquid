@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}
+<section class="v-sec v-founder" aria-labelledby="v-founder-{{ section.id }}">
+  <div class="t-pw v-founder__g">
+    <div class="v-founder__media" data-v-rv><div class="v-ph">{%- render 'v-img', img: s.image, sizes: '(min-width: 990px) 40vw, 100vw' -%}</div></div>
+    <div class="v-founder__b" data-v-rv>
+      <p class="v-tag">{{ s.kicker }}</p>
+      <h2 class="v-h2" id="v-founder-{{ section.id }}">{{ s.title }}</h2>
+      <p class="v-lead">{{ s.text }}</p>
+      {%- if s.link != blank -%}<a class="v-link" href="{{ s.link_url | default: '/pages/our-story' }}">{{ s.link }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"V Founder","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"text","id":"kicker","label":"Small label","default":"Why Her Shift exists"},
+{"type":"text","id":"title","label":"Headline","default":"It started with my mom"},
+{"type":"textarea","id":"text","label":"Text","default":"She worked long days and never had a minute for herself."},
+{"type":"text","id":"link","label":"Link","default":"Read our story"},
+{"type":"url","id":"link_url","label":"Link target"}],
+"presets":[{"name":"V Founder"}]}
+{% endschema %}
