@@ -30,7 +30,7 @@
       ],
       "settings": {
         "image": "shopify://shop_images/hs-hero-sunrise.png",
-        "offer": "Holiday Sale ends Dec 31: Buy 2, Get 1 Free",
+        "offer": "Holiday Sale ends Dec 31: save 40%+ on 3 months",
         "title_a": "Your shift already burns it.",
         "title_b": "Don't let the snacks undo it",
         "sub": "Clock-In before your shift helps you burn more while you work. Clock-Out after your meal at home blocks the snack attack.*",
@@ -201,7 +201,7 @@
       "settings": {
         "kicker": "",
         "title": "Pick your shift",
-        "best": "Buy 2, get 1 free",
+        "best": "Best value",
         "cta": "Add to cart",
         "more": "Details",
         "note": "Free shipping from $75. The 90-Day Shift Promise covers Clock-In and Clock-Out taken together."

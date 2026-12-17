@@ -18,7 +18,7 @@
           "settings": {
             "kind": "offer",
             "pack": "in3",
-            "label": "Clock-In Buy 2 Get 1 Free"
+            "label": "Clock-In 3-month supply"
           }
         },
         "s2": {
@@ -88,7 +88,7 @@
             "value": "3-Month Supply",
             "days": 90,
             "mode": "auto",
-            "badge": "Buy 2, Get 1 Free",
+            "badge": "Best value",
             "badge_style": "lime",
             "title": "3 Months",
             "sub_t": "3 packs · 90 servings",
@@ -97,7 +97,7 @@
             "free_ship": true,
             "gifts": true,
             "selected": true,
-            "note": "Only $9 more than 2 months"
+            "note": "Lowest price per month"
           }
         },
         "p2": {
@@ -235,7 +235,7 @@
         "short_name": "Clock-In",
         "title": "Clock-In: the on-shift fat burner",
         "plan_heading": "Choose your shift plan",
-        "urg_text": "Buy 2, Get 1 Free on 3 months, plus 2 free gifts.",
+        "urg_text": "Lowest price per month on 3 months, plus 2 free gifts.",
         "urg_title": "Holiday Sale ends Dec 31",
         "gifts_line": "2 Free Gifts",
         "sum_gifts": "2 free gifts included",
@@ -735,7 +735,7 @@
       "settings": {
         "image": "shopify://shop_images/hs-coworkers.png",
         "title": "Your next shift is the first one that counts",
-        "text": "Holiday Sale ends Dec 31: Buy 2, Get 1 Free, plus 2 free gifts on 3 months. Free shipping from $75.",
+        "text": "Holiday Sale ends Dec 31: the more months you take, the less you pay per month, plus 2 free gifts on 3 months. Free shipping from $75.",
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
       }
