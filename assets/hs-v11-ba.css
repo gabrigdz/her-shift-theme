@@ -1,1 +1,40 @@
-/* Her Shift v11 ba layer */
+/* Her Shift v11 ba layer: before/after cards (snippets/hs-ba) + PDP mini FAQ (snippets/hs-pdp-faq). 4px grid, Karla 400/700, Bowlby 400 */
+.hs-ba{margin:32px 0 0;font-family:var(--fb);color:#111}
+.hs-ba__h{margin:0 0 16px;font-family:var(--fh);font-weight:400;font-size:24px;line-height:28px;letter-spacing:0;color:#111;text-wrap:balance}
+.hs-ba__row{display:grid;grid-auto-flow:column;grid-auto-columns:70%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
+.hs-ba__row::-webkit-scrollbar{display:none}
+.hs-ba__item{scroll-snap-align:start;min-width:0}
+.hs-ba__card{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;margin:0;border:0;border-radius:16px;overflow:hidden;background:#FFEAF2;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hs-ba__card:focus-visible{outline:2px solid #111;outline-offset:3px}
+.hs-ba__layer{position:absolute;inset:0;display:block;transition:opacity .4s cubic-bezier(.2,.7,.2,1)}
+.hs-ba__layer--a{opacity:0}
+.hs-ba__card.is-after .hs-ba__layer--a{opacity:1}
+.hs-ba__card.is-after .hs-ba__layer--b{opacity:0}
+.hs-ba__img{display:block;width:100%;height:100%;object-fit:cover}
+.hs-ba__ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:2px dashed #FF8FBF;border-radius:16px;background:#FFEAF2;color:#C8005F;font-size:16px;line-height:24px;font-weight:700}
+.hs-ba__tag{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:999px;background:#fff;color:#111;font-size:13px;line-height:16px;font-weight:700}
+.hs-ba__card.is-after .hs-ba__tag{background:#FF2D87;color:#111}
+.hs-ba__hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:8px 16px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font-size:14px;line-height:16px;font-weight:700;pointer-events:none;animation:hs-ba-hop 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+.hs-ba__card[data-seen] .hs-ba__hint{animation:none}
+@keyframes hs-ba-hop{0%,60%,100%{transform:translate(-50%,0)}70%{transform:translate(-50%,-6px)}80%{transform:translate(-50%,0)}88%{transform:translate(-50%,-3px)}}
+@media (prefers-reduced-motion:reduce){.hs-ba__hint{animation:none}.hs-ba__layer{transition:none}}
+.hs-ba__fine{margin:8px 0 0;font-size:13px;line-height:20px;color:#4D4D4D}
+@media (min-width:750px){
+  .hs-ba__row{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:0;padding:0}
+}
+
+/* mini FAQ */
+.hs-faq{margin:24px 0 0;font-family:var(--fb);color:#111;border-top:1px solid #E6E6E6}
+.hs-faq__row{border-bottom:1px solid #E6E6E6}
+.hs-faq__q{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 0;cursor:pointer;list-style:none;font-size:16px;line-height:24px;font-weight:700;color:#111;-webkit-tap-highlight-color:transparent}
+.hs-faq__q::-webkit-details-marker{display:none}
+.hs-faq__q::marker{content:""}
+.hs-faq__q:focus-visible{outline:2px solid #111;outline-offset:2px;border-radius:4px}
+.hs-faq__chev{flex:0 0 auto;color:#111;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.hs-faq__row[open] .hs-faq__chev{transform:rotate(90deg)}
+.hs-faq__a{padding:0 32px 16px 0;font-size:15px;line-height:24px;font-weight:400;color:#111}
+.hs-faq__a p{margin:0 0 8px}
+.hs-faq__a p:last-child{margin-bottom:0}
+.hs-faq__a a{color:#C8005F;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hs-faq__fine{font-size:13px;line-height:20px;color:#4D4D4D}
+@media (prefers-reduced-motion:reduce){.hs-faq__chev{transition:none}}

@@ -1,0 +1,66 @@
+{%- comment -%}
+  Her Shift before/after block. Render: {% render 'hs-ba', s: section.settings, product: product %}
+  Uses REAL customer photos only (s.ba_b1..3 / s.ba_a1..3). Empty pairs show a placeholder frame.
+{%- endcomment -%}
+{%- liquid
+  assign ba_title = s.ba_title | default: 'Real women, real shifts'
+  assign ba_uid = 'hs-ba-' | append: product.id
+-%}
+<div class="hs-ba" id="{{ ba_uid }}">
+  <h2 class="hs-ba__h">{{ ba_title | escape }}</h2>
+  <div class="hs-ba__row" role="list">
+    {%- for i in (1..3) -%}
+      {%- liquid
+        assign bkey = 'ba_b' | append: i
+        assign akey = 'ba_a' | append: i
+        assign bimg = s[bkey]
+        assign aimg = s[akey]
+      -%}
+      <div class="hs-ba__item" role="listitem">
+        <button type="button" class="hs-ba__card" aria-pressed="false" aria-label="Customer {{ i }}: showing before photo, tap to see after">
+          <span class="hs-ba__layer hs-ba__layer--b">
+            {%- if bimg != blank -%}
+              {{ bimg | image_url: width: 720 | image_tag: loading: 'lazy', widths: '360, 540, 720', sizes: '(min-width: 990px) 300px, 70vw', class: 'hs-ba__img', alt: '' }}
+            {%- else -%}
+              <span class="hs-ba__ph">Before photo</span>
+            {%- endif -%}
+          </span>
+          <span class="hs-ba__layer hs-ba__layer--a" aria-hidden="true">
+            {%- if aimg != blank -%}
+              {{ aimg | image_url: width: 720 | image_tag: loading: 'lazy', widths: '360, 540, 720', sizes: '(min-width: 990px) 300px, 70vw', class: 'hs-ba__img', alt: '' }}
+            {%- else -%}
+              <span class="hs-ba__ph">After photo</span>
+            {%- endif -%}
+          </span>
+          <span class="hs-ba__tag" data-b="Before" data-a="After">Before</span>
+          <span class="hs-ba__hint" data-b="Tap to see after" data-a="Tap to see before">Tap to see after</span>
+        </button>
+      </div>
+    {%- endfor -%}
+  </div>
+  <p class="hs-ba__fine">Individual results vary.*</p>
+</div>
+<script>
+  (function () {
+    var root = document.getElementById('{{ ba_uid }}');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    root.querySelectorAll('.hs-ba__card').forEach(function (btn, n) {
+      var tag = btn.querySelector('.hs-ba__tag');
+      var hint = btn.querySelector('.hs-ba__hint');
+      var lb = btn.querySelector('.hs-ba__layer--b');
+      var la = btn.querySelector('.hs-ba__layer--a');
+      btn.addEventListener('click', function () {
+        btn.setAttribute('data-seen', '');
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.classList.toggle('is-after', on);
+        tag.textContent = on ? tag.dataset.a : tag.dataset.b;
+        hint.textContent = on ? hint.dataset.a : hint.dataset.b;
+        lb.setAttribute('aria-hidden', on ? 'true' : 'false');
+        la.setAttribute('aria-hidden', on ? 'false' : 'true');
+        btn.setAttribute('aria-label', 'Customer ' + (n + 1) + ': showing ' + (on ? 'after' : 'before') + ' photo, tap to see ' + (on ? 'before' : 'after'));
+      });
+    });
+  })();
+</script>
