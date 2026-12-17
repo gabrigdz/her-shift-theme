@@ -84,10 +84,6 @@
           {%- assign is_sub = false -%}{%- if b.mode != 'one' and has_sp and pv.selling_plan_allocations.size > 0 -%}{%- assign is_sub = true -%}{%- assign pr = pv.selling_plan_allocations[0].price -%}{%- if cmp < pv.price -%}{%- assign cmp = pv.price -%}{%- endif -%}{%- endif -%}
           {%- assign per_mo = pr | divided_by: mo -%}
           {%- assign note = b.note -%}
-          {%- if note == blank and b.badge != blank and mo > 1 -%}
-            {%- assign prev_days = b.days | minus: 30 | append: '' -%}
-            {%- for t in tier_list -%}{%- assign tp = t | split: ':' -%}{%- if tp[0] == prev_days -%}{%- assign more = pr | minus: tp[1] -%}{%- assign prev_mo = mo | minus: 1 -%}{%- if more > 0 -%}{%- capture note -%}Only {{ more | money_without_trailing_zeros }} more than {{ prev_mo }} {% if prev_mo == 1 %}month{% else %}months{% endif %}{%- endcapture -%}{%- endif -%}{%- endif -%}{%- endfor -%}
-          {%- endif -%}
           <article class="hs-plan pd-plan {% if b.selected %}is-on{% endif %}{% if b.badge != blank %} pd-plan--badge{% endif %}" data-value="{{ b.value | escape }}" data-days="{{ d }}" data-label="{{ b.summary | default: b.title | escape }}" data-sub="{% if is_sub %}1{% else %}0{% endif %}" data-gifts="{% if b.gifts %}1{% else %}0{% endif %}" {{ block.shopify_attributes }}>
             {%- if b.badge != blank -%}<span class="pd-plan__badge">{{ b.badge }}</span>{%- endif -%}
             <label class="pd-plan__row">
