@@ -9,11 +9,17 @@
 <title>{{ page_title }}{% unless page_title contains 'Her Shift' %} | Her Shift{% endunless %}</title>
 {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 {{ 'her-shift-tn.css' | asset_url | stylesheet_tag }}
+{{ 'her-shift-v.css' | asset_url | stylesheet_tag }}
+<script>document.documentElement.className+=' v-js';</script>
 <script>window.HS_CFG={moneyFormat:{{ shop.money_format | json }},freeShip:{{ settings.hs_free_ship | default: 0 | json }},routes:{add:"{{ routes.cart_add_url }}.js",change:"{{ routes.cart_change_url }}.js",cart:"{{ routes.cart_url }}.js"},t:{add:"Add to cart",added:"Added",soldout:"Sold out",unavailable:"Unavailable",remove:"Remove",checkout:"Checkout",perDay:"/day",save:"Total savings [x] ([p]%)",shipAway:"You're [x] away from free shipping",shipDone:"Free shipping unlocked"}};</script>
 <script src="{{ 'her-shift.js' | asset_url }}" defer></script>
 <script src="{{ 'her-shift-tn.js' | asset_url }}" defer></script>
+<script src="{{ 'lenis.min.js' | asset_url }}" defer></script>
+<script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+<script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
+<script src="{{ 'her-shift-v.js' | asset_url }}" defer></script>
 {{ content_for_header }}
 </head>
 <body class="t">

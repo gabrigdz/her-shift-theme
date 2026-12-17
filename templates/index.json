@@ -2,27 +2,24 @@
   "layout": "hs-tn",
   "sections": {
     "hero": {
-      "type": "h-hero",
+      "type": "v-hero",
       "blocks": {
         "t1": {
           "type": "t",
           "settings": {
-            "icon": "bolt",
-            "text": "Energy without the crash*"
+            "text": "Helps burn fat on shift*"
           }
         },
         "t2": {
           "type": "t",
           "settings": {
-            "icon": "cookie",
             "text": "Stops after-shift cravings*"
           }
         },
         "t3": {
           "type": "t",
           "settings": {
-            "icon": "flame",
-            "text": "Helps burn fat on shift*"
+            "text": "90-Day Shift Promise"
           }
         }
       },
@@ -32,95 +29,66 @@
         "t3"
       ],
       "settings": {
-        "eyebrow": "Holiday Sale · Buy 2, Get 1 Free",
-        "title": "Your shift already burns it. Don't let the snacks undo it.",
-        "sub": "Clock-In before your shift helps you burn more while you work. Clock-Out after your meal at home blocks the snack attack. Made for hardworking women.*",
-        "cta": "Get My 12-Hour Stack",
-        "cta_url": "",
+        "image": "shopify://shop_images/hs-hero-sunrise.png",
+        "offer": "Holiday Sale: Buy 2, Get 1 Free",
+        "title_a": "Your shift already burns it.",
+        "title_b": "Don't let the snacks undo it.",
+        "sub": "Clock-In before your shift helps you burn more while you work. Clock-Out after your meal at home blocks the snack attack.*",
+        "cta": "Get the 12-Hour Stack",
         "link": "How it works",
-        "link_url": "",
-        "tc_shift": "Night shift · 7p–7a",
-        "tc1": "Before your shift",
-        "tc1_time": "6:45p",
-        "tc2": "After your meal",
-        "tc2_time": "7:45a",
-        "tc3": "Bed, no snack run",
-        "tc3_sub": "You did it again",
-        "tc3_time": "8:15a"
+        "link_url": "#how"
       }
     },
-    "thanks": {
-      "type": "h-band",
-      "settings": {
-        "title": "Nobody thanks you for the 12 hours. We do",
-        "dot": true,
-        "text": "You're on your feet for the patients, the shoppers, the tables, the kids, the whole house. No wonder you stopped putting yourself on the list.",
-        "cta": "",
-        "cta_url": ""
-      }
-    },
-    "pain": {
-      "type": "h-pain",
-      "settings": {
-        "title": "Sound familiar?",
-        "no_title": "Your shift right now",
-        "no": "The 3am vending machine | The break room goodies, again | The healthy lunch you packed and never ate | The hour-10 crash | Scrubs that fit last year",
-        "yes_title": "Your shift with Her Shift",
-        "yes": "Steady energy from the start of your shift* | Fewer after-shift snack runs* | One plan for days, nights or both | 90 days to see it for yourself",
-        "cta": "Get My 12-Hour Stack",
-        "cta_url": ""
-      }
-    },
-    "fault": {
-      "type": "h-cards",
+    "who": {
+      "type": "v-who",
       "blocks": {
-        "c1": {
-          "type": "c",
+        "f1": {
+          "type": "f",
           "settings": {
-            "icon": "heart",
-            "text": "Pregnancy, kids, caring for everyone else. Your body carried a lot."
+            "image": "shopify://shop_images/hs-nurse-hallway.png",
+            "role": "Nurses",
+            "line": "running a 12 on three coffees."
           }
         },
-        "c2": {
-          "type": "c",
+        "f2": {
+          "type": "f",
           "settings": {
-            "icon": "moon",
-            "text": "Night shifts and no real breaks make you eat when you're tired, not hungry."
+            "image": "shopify://shop_images/hs-server-diner.png",
+            "role": "Servers",
+            "line": "on a double with no real break."
           }
         },
-        "c3": {
-          "type": "c",
+        "f3": {
+          "type": "f",
           "settings": {
-            "icon": "cookie",
-            "text": "The break room is full of goodies, and it's been a long night."
+            "image": "shopify://shop_images/hs-retail-aisle.png",
+            "role": "Retail",
+            "line": "on her feet from open to close."
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3"
+        "f1",
+        "f2",
+        "f3"
       ],
       "settings": {
-        "title": "It's not you. It's the shift.",
-        "close": "You didn't \"let yourself go.\" You gave yourself away, to patients, customers, kids and double shifts.",
-        "cta": "Get My 12-Hour Stack",
-        "cta_url": ""
+        "title": "Nobody thanks you for the 12 hours. We do.",
+        "text": "You're on your feet for the patients, the shoppers, the tables, the kids, the whole house. No wonder you stopped putting yourself on the list."
       }
     },
     "system": {
-      "type": "h-system",
+      "type": "v-steps",
       "blocks": {
         "p1": {
           "type": "p",
           "settings": {
             "product": "clock-in",
-            "stripe": "in",
-            "when": "Before your shift.",
+            "image": "shopify://shop_images/hs-laces.png",
+            "tone": "in",
+            "when": "Before your shift",
             "name": "Clock-In",
-            "text": "Helps you burn fat on shift, with steady energy.*",
-            "f_price": "$44.00",
-            "f_compare": "$49.00",
+            "text": "Helps you burn fat while you work, with steady energy and no crash.*",
             "url": "/products/clock-in",
             "cta": "Shop Clock-In"
           }
@@ -129,12 +97,11 @@
           "type": "p",
           "settings": {
             "product": "clock-out",
-            "stripe": "out",
-            "when": "After your shift.",
+            "image": "shopify://shop_images/hs-kitchen-after-shift.png",
+            "tone": "out",
+            "when": "After your meal at home",
             "name": "Clock-Out",
-            "text": "Take it after your meal at home. Blocks the snack attack.*",
-            "f_price": "$44.00",
-            "f_compare": "$49.00",
+            "text": "Blocks the after-shift snack attack, so the couch doesn't undo your shift.*",
             "url": "/products/clock-out",
             "cta": "Shop Clock-Out"
           }
@@ -148,62 +115,127 @@
         "title": "Two steps. One for each end of your shift.",
         "stack": "the-12-hour-stack",
         "stack_title": "Better together: The 12-Hour Stack",
-        "stack_text": "Clock-In + Clock-Out. The whole shift, covered.",
-        "stack_price": "$84.00",
-        "stack_compare": "$98.00",
-        "stack_save": "Save $14",
+        "stack_text": "Clock-In and Clock-Out. The whole shift, covered.",
         "stack_cta": "Get the Stack"
       }
     },
-    "shift": {
-      "type": "h-shift",
+    "night": {
+      "type": "v-night",
       "blocks": {
-        "d": {
+        "s1": {
           "type": "s",
           "settings": {
-            "label": "Days",
-            "in": "Before you clock in, with breakfast or on the drive.",
-            "out": "Right after the meal you eat when you get home from your shift.",
-            "rec": "Day shift? Start with The 12-Hour Stack.",
-            "rec_cta": "Get the Stack",
-            "rec_url": ""
+            "time": "6:45p",
+            "title": "Clock in",
+            "text": "Take Clock-In before you head out. Steady energy for the long haul.*"
           }
         },
-        "n": {
+        "s2": {
           "type": "s",
           "settings": {
-            "label": "Nights",
-            "in": "Before your night shift starts. Not close to the sleep you get after.",
-            "out": "Right after the meal you eat when you get home.",
-            "rec": "Night shift? The 12-Hour Stack covers both ends.",
-            "rec_cta": "Get the Stack",
-            "rec_url": ""
+            "time": "3:00a",
+            "title": "Hour eight",
+            "text": "The vending machine calls. You keep walking past it."
           }
         },
-        "m": {
+        "s3": {
           "type": "s",
           "settings": {
-            "label": "Mixed",
-            "in": "Before every shift, whenever it starts. Skip it when sleep is close.",
-            "out": "After every shift, right after your meal at home.",
-            "rec": "Rotating? The 12-Hour Stack follows your schedule.",
-            "rec_cta": "Get the Stack",
-            "rec_url": ""
+            "time": "7:45a",
+            "title": "Meal, then Clock-Out",
+            "text": "Eat your meal at home, then take Clock-Out. The snack attack doesn't get a chance.*"
+          }
+        },
+        "s4": {
+          "type": "s",
+          "settings": {
+            "time": "8:15a",
+            "title": "Bed, no snack run",
+            "text": "You did it again."
           }
         }
       },
       "block_order": [
-        "d",
-        "n",
-        "m"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
       "settings": {
-        "title": "What's your shift?",
-        "text": "Days, nights or a schedule that changes every week. Pick yours.",
-        "default_tab": 2,
-        "note": "Timing and caffeine details are on the label.",
-        "link": "See the full label",
-        "link_url": ""
+        "shift": "Night shift, 7p to 7a",
+        "title": "How a shift goes with Her Shift."
+      }
+    },
+    "truth": {
+      "type": "v-truth",
+      "blocks": {
+        "c1": {
+          "type": "r",
+          "settings": {
+            "text": "Pregnancy, kids, caring for everyone else. Your body carried a lot."
+          }
+        },
+        "c2": {
+          "type": "r",
+          "settings": {
+            "text": "Night shifts and no real breaks make you eat when you're tired, not hungry."
+          }
+        },
+        "c3": {
+          "type": "r",
+          "settings": {
+            "text": "The break room is full of goodies, and it's been a long night."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hs-breakroom.png",
+        "title": "It's not you. It's the shift.",
+        "text": "You didn't \"let yourself go.\" You gave yourself away, to patients, customers, kids and double shifts.",
+        "no_title": "Your shift right now",
+        "no": "The 3am vending machine | The break room goodies, again | The healthy lunch you packed and never ate | The hour-10 crash | Scrubs that fit last year",
+        "yes_title": "Your shift with Her Shift",
+        "yes": "Steady energy from the start of your shift* | Fewer after-shift snack runs* | One plan for days, nights or both | 90 days to see it for yourself",
+        "cta": "Get the 12-Hour Stack"
+      }
+    },
+    "promise": {
+      "type": "v-promise",
+      "settings": {
+        "image": "shopify://shop_images/hs-apron-off.png",
+        "days": 90,
+        "title": "The 90-Day Shift Promise.",
+        "text": "Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order in full. Opened packs included.",
+        "s1": "Take both daily for 90 days",
+        "s2": "Not down 20 lbs?",
+        "s3": "Email us for a full refund",
+        "link": "Read the full terms",
+        "link_url": "/pages/shift-promise"
+      }
+    },
+    "story": {
+      "type": "v-story",
+      "settings": {
+        "image": "shopify://shop_images/hs-mom-sofa.png",
+        "kicker": "Why Her Shift exists",
+        "title": "It started with my mom.",
+        "text": "She worked long days and came home with nothing left for herself. She wasn't happy with her body, and nothing she tried was made for a life like hers. So we built it, together with a manufacturer, for every woman who gives her whole day away.",
+        "link": "Read our story",
+        "link_url": "/pages/our-story"
+      }
+    },
+    "close": {
+      "type": "v-close",
+      "settings": {
+        "image": "shopify://shop_images/hs-coworkers.png",
+        "title": "You carry everyone. Let us carry the plan.",
+        "text": "Holiday Sale: Buy 2, Get 1 Free, with free shipping over $75.",
+        "cta": "Get the 12-Hour Stack"
       }
     },
     "compare": {
@@ -273,8 +305,7 @@
         "c2": "Energy drinks",
         "c3": "Prescription shots",
         "c4": "Willpower",
-        "cta": "Get My 12-Hour Stack",
-        "cta_url": ""
+        "cta": "Get My 12-Hour Stack"
       }
     },
     "label": {
@@ -352,7 +383,6 @@
         "text": "No mystery blends. Every ingredient and every dose, right on the label, so you can decide for yourself.",
         "points": "Every dose listed | No proprietary blends | Caffeine listed in mg",
         "cta": "See the label",
-        "cta_url": "",
         "facts_title": "Clock-In",
         "facts_sub": "Per serving (1 stick)",
         "facts_note": "Doses pending final supplier label."
@@ -400,18 +430,6 @@
       "settings": {
         "badge": "",
         "title": "From women on the floor."
-      }
-    },
-    "promise": {
-      "type": "h-promise",
-      "settings": {
-        "title": "The Shift Promise.",
-        "text": "Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order in full. Opened packs included.",
-        "s1": "Take both daily for 90 days",
-        "s2": "Not down 20 lbs?",
-        "s3": "Email us for a full refund",
-        "link": "Read the full terms",
-        "link_url": "/pages/shift-promise"
       }
     },
     "faq": {
@@ -511,27 +529,19 @@
       "settings": {
         "title": "Frequently Asked Questions"
       }
-    },
-    "close": {
-      "type": "h-close",
-      "settings": {
-        "title": "You carry everyone. Let us carry the plan",
-        "cta": "Get The 12-Hour Stack",
-        "cta_url": ""
-      }
     }
   },
   "order": [
     "hero",
-    "thanks",
-    "pain",
-    "fault",
+    "who",
     "system",
-    "shift",
+    "night",
+    "truth",
     "compare",
     "label",
     "voices",
     "promise",
+    "story",
     "faq",
     "close"
   ]

@@ -1,0 +1,30 @@
+{%- assign s = section.settings -%}
+<section class="v-sec v-promise" aria-labelledby="v-promise-{{ section.id }}">
+  <div class="t-pw v-promise__g">
+    <div class="v-promise__b">
+      <p class="v-promise__num" aria-hidden="true"><span data-v-count="{{ s.days }}">{{ s.days }}</span></p>
+      <h2 class="v-h2" id="v-promise-{{ section.id }}" data-v-rv>{{ s.title }}</h2>
+      <p class="v-lead" data-v-rv>{{ s.text }}</p>
+      <ol class="v-promise__steps" data-v-rv>
+        {%- if s.s1 != blank -%}<li><span>1</span>{{ s.s1 }}</li>{%- endif -%}
+        {%- if s.s2 != blank -%}<li><span>2</span>{{ s.s2 }}</li>{%- endif -%}
+        {%- if s.s3 != blank -%}<li><span>3</span>{{ s.s3 }}</li>{%- endif -%}
+      </ol>
+      <a class="v-link" href="{{ s.link_url | default: '/pages/shift-promise' }}" data-v-rv>{{ s.link }}</a>
+    </div>
+    <div class="v-promise__media" data-v-rv><div class="v-ph v-ph--45">{%- render 'v-img', img: s.image, sizes: '(min-width: 990px) 40vw, 100vw' -%}</div></div>
+  </div>
+</section>
+{% schema %}
+{"name":"V Promise","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"number","id":"days","label":"Days","default":90},
+{"type":"text","id":"title","label":"Headline","default":"The 90-Day Shift Promise."},
+{"type":"textarea","id":"text","label":"Text","default":"Take both daily for 90 days."},
+{"type":"text","id":"s1","label":"Step 1","default":"Take both daily for 90 days"},
+{"type":"text","id":"s2","label":"Step 2","default":"Not down 20 lbs?"},
+{"type":"text","id":"s3","label":"Step 3","default":"Email us for a full refund"},
+{"type":"text","id":"link","label":"Link","default":"Read the full terms"},
+{"type":"url","id":"link_url","label":"Link target"}],
+"presets":[{"name":"V Promise"}]}
+{% endschema %}

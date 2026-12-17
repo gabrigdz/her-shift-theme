@@ -1,0 +1,29 @@
+{%- assign s = section.settings -%}
+<section class="v-sec v-night" aria-labelledby="v-night-{{ section.id }}" data-v-night>
+  <div class="t-pw">
+    <div class="v-night__head" data-v-rv>
+      <p class="v-tag">{{ s.shift }}</p>
+      <h2 class="v-h2" id="v-night-{{ section.id }}">{{ s.title }}</h2>
+    </div>
+    <div class="v-night__line">
+      <span class="v-night__track" aria-hidden="true"><i data-v-fill></i></span>
+      <ol class="v-night__ol">
+      {%- for block in section.blocks -%}{%- assign b = block.settings -%}
+      <li class="v-night__stop" {{ block.shopify_attributes }} data-v-stop>
+        <span class="v-night__dot" aria-hidden="true"></span>
+        <time class="v-night__time">{{ b.time }}</time>
+        <h3 class="v-night__t">{{ b.title }}</h3>
+        <p class="v-night__x">{{ b.text }}</p>
+      </li>
+      {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"V Night","settings":[
+{"type":"text","id":"shift","label":"Shift label","default":"Night shift, 7p to 7a"},
+{"type":"text","id":"title","label":"Headline","default":"How a shift goes with Her Shift."}],
+"blocks":[{"type":"s","name":"Moment","settings":[{"type":"text","id":"time","label":"Time","default":"6:45p"},{"type":"text","id":"title","label":"Title","default":"Clock in"},{"type":"textarea","id":"text","label":"Text","default":"Take Clock-In before you leave."}]}],
+"presets":[{"name":"V Night"}]}
+{% endschema %}

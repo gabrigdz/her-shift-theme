@@ -1,0 +1,24 @@
+{%- assign s = section.settings -%}
+<section class="v-sec v-who" aria-labelledby="v-who-{{ section.id }}">
+  <div class="t-pw">
+    <div class="v-who__head" data-v-rv>
+      <h2 class="v-h2" id="v-who-{{ section.id }}">{{ s.title }}</h2>
+      <p class="v-lead">{{ s.text }}</p>
+    </div>
+    <div class="v-who__g">
+      {%- for block in section.blocks -%}
+      <figure class="v-who__f" {{ block.shopify_attributes }} data-v-rv>
+        <div class="v-ph v-ph--45" data-v-par>{%- render 'v-img', img: block.settings.image, sizes: '(min-width: 990px) 33vw, 100vw' -%}</div>
+        <figcaption><strong>{{ block.settings.role }}</strong> {{ block.settings.line }}</figcaption>
+      </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"V Who","settings":[
+{"type":"text","id":"title","label":"Headline","default":"Nobody thanks you for the 12 hours. We do."},
+{"type":"textarea","id":"text","label":"Text","default":"You're on your feet for everyone else."}],
+"blocks":[{"type":"f","name":"Photo","settings":[{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"role","label":"Role","default":"Nurses"},{"type":"text","id":"line","label":"Line","default":"on nights."}]}],
+"presets":[{"name":"V Who"}]}
+{% endschema %}

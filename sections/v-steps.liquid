@@ -1,0 +1,47 @@
+{%- assign s = section.settings -%}
+<section class="v-sec v-steps" id="how" aria-labelledby="v-steps-{{ section.id }}">
+  <div class="t-pw">
+    <h2 class="v-h2 v-steps__h" id="v-steps-{{ section.id }}" data-v-rv>{{ s.title }}</h2>
+    <div class="v-steps__g">
+      {%- for block in section.blocks -%}{%- assign b = block.settings -%}{%- assign pr = b.product -%}
+      <article class="v-step v-step--{{ b.tone }}" {{ block.shopify_attributes }} data-v-rv>
+        <a class="v-step__media" href="{{ pr.url | default: b.url }}" tabindex="-1" aria-hidden="true">
+          <div class="v-ph v-ph--45">{%- render 'v-img', img: b.image, sizes: '(min-width: 990px) 46vw, 100vw' -%}</div>
+          {%- if pr.featured_image -%}<span class="v-step__pack">{{ pr.featured_image | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}</span>{%- endif -%}
+        </a>
+        <div class="v-step__b">
+          <p class="v-step__when"><span class="v-step__n">{{ forloop.index }}</span>{{ b.when }}</p>
+          <h3 class="v-step__name"><a href="{{ pr.url | default: b.url }}">{{ pr.title | default: b.name }}</a></h3>
+          <p class="v-step__txt">{{ b.text }}</p>
+          <div class="v-step__ft">
+            <span class="v-price">{%- if pr.id -%}{{ pr.price | money }}{% if pr.compare_at_price > pr.price %}<s>{{ pr.compare_at_price | money }}</s>{% endif %}{%- endif -%}</span>
+            <a class="v-btn v-btn--ink" href="{{ pr.url | default: b.url }}">{{ b.cta }}</a>
+          </div>
+        </div>
+      </article>
+      {%- endfor -%}
+    </div>
+    {%- assign st = s.stack -%}
+    <div class="v-stack" data-v-rv>
+      <div class="v-stack__img">{%- if st.featured_image -%}{{ st.featured_image | image_url: width: 600 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}</div>
+      <div class="v-stack__b">
+        <p class="v-stack__t">{{ s.stack_title }}</p>
+        <p class="v-stack__s">{{ s.stack_text }}</p>
+      </div>
+      <div class="v-stack__ft">
+        <span class="v-price v-price--light">{%- if st.id -%}{{ st.price | money }}{% if st.compare_at_price > st.price %}<s>{{ st.compare_at_price | money }}</s>{% endif %}{%- endif -%}</span>
+        <a class="v-btn" href="{{ st.url | default: '/products/the-12-hour-stack' }}">{{ s.stack_cta }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"V Steps","settings":[
+{"type":"text","id":"title","label":"Headline","default":"Two steps. One for each end of your shift."},
+{"type":"product","id":"stack","label":"Bundle product"},
+{"type":"text","id":"stack_title","label":"Bundle title","default":"Better together: The 12-Hour Stack"},
+{"type":"text","id":"stack_text","label":"Bundle text","default":"Clock-In and Clock-Out. The whole shift, covered."},
+{"type":"text","id":"stack_cta","label":"Bundle button","default":"Get the Stack"}],
+"blocks":[{"type":"p","name":"Step","settings":[{"type":"product","id":"product","label":"Product"},{"type":"image_picker","id":"image","label":"Lifestyle photo"},{"type":"select","id":"tone","label":"Tone","options":[{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"}],"default":"in"},{"type":"text","id":"when","label":"Timing","default":"Before your shift"},{"type":"text","id":"name","label":"Fallback name","default":"Clock-In"},{"type":"textarea","id":"text","label":"Text","default":"Steady energy for the long haul."},{"type":"url","id":"url","label":"Fallback link"},{"type":"text","id":"cta","label":"Button","default":"Shop Clock-In"}]}],
+"presets":[{"name":"V Steps"}]}
+{% endschema %}

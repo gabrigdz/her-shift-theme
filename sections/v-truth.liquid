@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+<section class="v-sec v-truth" aria-labelledby="v-truth-{{ section.id }}">
+  <div class="t-pw v-truth__g">
+    <div class="v-truth__media"><div class="v-ph v-ph--45">{%- render 'v-img', img: s.image, sizes: '(min-width: 990px) 44vw, 100vw' -%}</div></div>
+    <div class="v-truth__b">
+      <h2 class="v-h2" id="v-truth-{{ section.id }}" data-v-rv>{{ s.title }}</h2>
+      <p class="v-lead" data-v-rv>{{ s.text }}</p>
+      <ol class="v-truth__list">
+        {%- for block in section.blocks -%}<li {{ block.shopify_attributes }} data-v-rv><span class="v-truth__n">0{{ forloop.index }}</span><p>{{ block.settings.text }}</p></li>{%- endfor -%}
+      </ol>
+      <div class="v-vs" data-v-rv>
+        <div class="v-vs__c v-vs__c--no"><p class="v-vs__h">{{ s.no_title }}</p><ul>{%- assign items = s.no | split: '|' -%}{%- for i in items -%}<li>{{ i | strip }}</li>{%- endfor -%}</ul></div>
+        <div class="v-vs__c v-vs__c--yes"><p class="v-vs__h">{{ s.yes_title }}</p><ul>{%- assign items = s.yes | split: '|' -%}{%- for i in items -%}<li>{{ i | strip }}</li>{%- endfor -%}</ul></div>
+      </div>
+      <a class="v-btn v-btn--r" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}" data-v-rv>{{ s.cta }}</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"V Truth","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"text","id":"title","label":"Headline","default":"It's not you. It's the shift."},
+{"type":"textarea","id":"text","label":"Intro","default":"You didn't let yourself go."},
+{"type":"text","id":"no_title","label":"Left title","default":"Your shift right now"},
+{"type":"textarea","id":"no","label":"Left list (separate with |)","default":"The 3am vending machine"},
+{"type":"text","id":"yes_title","label":"Right title","default":"Your shift with Her Shift"},
+{"type":"textarea","id":"yes","label":"Right list (separate with |)","default":"Steady energy from the start*"},
+{"type":"text","id":"cta","label":"Button","default":"Get the 12-Hour Stack"},
+{"type":"url","id":"cta_url","label":"Button link"}],
+"blocks":[{"type":"r","name":"Reason","settings":[{"type":"textarea","id":"text","label":"Text","default":"Night shifts make you eat when you're tired."}]}],
+"presets":[{"name":"V Truth"}]}
+{% endschema %}

@@ -1,0 +1,18 @@
+{%- assign s = section.settings -%}
+<section class="v-close" aria-labelledby="v-close-{{ section.id }}">
+  <div class="v-close__media">{%- render 'v-img', img: s.image, sizes: '100vw' -%}</div>
+  <div class="t-pw v-close__in" data-v-rv>
+    <h2 class="v-close__h" id="v-close-{{ section.id }}">{{ s.title }}</h2>
+    {%- if s.text != blank -%}<p class="v-close__t">{{ s.text }}</p>{%- endif -%}
+    <a class="v-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+{% schema %}
+{"name":"V Close","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"text","id":"title","label":"Headline","default":"You carry everyone. Let us carry the plan."},
+{"type":"textarea","id":"text","label":"Text","default":"Holiday Sale: Buy 2, Get 1 Free."},
+{"type":"text","id":"cta","label":"Button","default":"Get the 12-Hour Stack"},
+{"type":"url","id":"cta_url","label":"Button link"}],
+"presets":[{"name":"V Close"}]}
+{% endschema %}

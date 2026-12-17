@@ -1,0 +1,11 @@
+{%- comment -%} Responsive image. Params: img, alt, sizes, cls, eager {%- endcomment -%}
+{%- if img != blank -%}
+  {%- assign _alt = alt | default: img.alt | escape -%}
+  {%- if eager -%}
+    {{ img | image_url: width: 2400 | image_tag: widths: '600,900,1200,1600,2000,2400', sizes: sizes, alt: _alt, class: cls, loading: 'eager', fetchpriority: 'high' }}
+  {%- else -%}
+    {{ img | image_url: width: 2000 | image_tag: widths: '500,750,1000,1400,2000', sizes: sizes, alt: _alt, class: cls, loading: 'lazy' }}
+  {%- endif -%}
+{%- else -%}
+  <span class="v-slot {{ cls }}" aria-hidden="true"></span>
+{%- endif -%}

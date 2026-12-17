@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}
+<section class="v-story" aria-labelledby="v-story-{{ section.id }}">
+  <div class="v-story__media" data-v-par>{%- render 'v-img', img: s.image, sizes: '100vw' -%}</div>
+  <div class="t-pw">
+    <div class="v-story__card" data-v-rv>
+      <p class="v-tag">{{ s.kicker }}</p>
+      <h2 class="v-h2" id="v-story-{{ section.id }}">{{ s.title }}</h2>
+      <p class="v-lead">{{ s.text }}</p>
+      <a class="v-link" href="{{ s.link_url | default: '/pages/our-story' }}">{{ s.link }}</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"V Story","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"text","id":"kicker","label":"Small label","default":"Why Her Shift exists"},
+{"type":"text","id":"title","label":"Headline","default":"It started with my mom."},
+{"type":"textarea","id":"text","label":"Text","default":"She worked long days and never had a minute for herself."},
+{"type":"text","id":"link","label":"Link","default":"Read our story"},
+{"type":"url","id":"link_url","label":"Link target"}],
+"presets":[{"name":"V Story"}]}
+{% endschema %}
