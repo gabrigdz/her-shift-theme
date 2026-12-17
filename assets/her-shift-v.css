@@ -608,3 +608,7 @@ html.lenis,html.lenis body{height:auto}
 .t-how__n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--r);color:#fff;font-family:var(--fh);font-size:18px;margin-bottom:16px}
 .t-how--v8 .t-how__t{font-size:20px;line-height:1.2;margin:0 0 8px;color:var(--ink)}
 .t-how--v8 .t-how__p{margin:0;color:var(--ink2);font-size:16px;line-height:1.55}
+/* v8c: content is always readable; reveal is a short rise only */
+.v-js [data-v-rv]{opacity:1!important;transform:translateY(16px);transition:transform .41s var(--ease)}
+.v-js [data-v-rv].is-in{transform:none}
+@media(prefers-reduced-motion:reduce){.v-js [data-v-rv]{transform:none}}
