@@ -10,7 +10,10 @@
         {%- if s.s2 != blank -%}<li><span>2</span>{{ s.s2 }}</li>{%- endif -%}
         {%- if s.s3 != blank -%}<li><span>3</span>{{ s.s3 }}</li>{%- endif -%}
       </ol>
-      <a class="v-link" href="{{ s.link_url | default: '/pages/shift-promise' }}" data-v-rv>{{ s.link }}</a>
+      <div class="v-promise__ctas" data-v-rv>
+        {%- if s.cta != blank -%}<a class="v-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a>{%- endif -%}
+        {%- if s.link != blank -%}<a class="v-link" href="{{ s.link_url | default: '/pages/shift-promise' }}">{{ s.link }}</a>{%- endif -%}
+      </div>
     </div>
     <div class="v-promise__media" data-v-rv><div class="v-ph v-ph--45">{%- render 'v-img', img: s.image, sizes: '(min-width: 990px) 40vw, 100vw' -%}</div></div>
   </div>
@@ -24,6 +27,8 @@
 {"type":"text","id":"s1","label":"Step 1","default":"Take both daily for 90 days"},
 {"type":"text","id":"s2","label":"Step 2","default":"Not down 20 lbs?"},
 {"type":"text","id":"s3","label":"Step 3","default":"Email us for a full refund"},
+{"type":"text","id":"cta","label":"Button","default":"Start with the 12-Hour Stack"},
+{"type":"url","id":"cta_url","label":"Button link"},
 {"type":"text","id":"link","label":"Link","default":"Read the full terms"},
 {"type":"url","id":"link_url","label":"Link target"}],
 "presets":[{"name":"V Promise"}]}

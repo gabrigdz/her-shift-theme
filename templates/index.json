@@ -33,10 +33,12 @@
         "offer": "Holiday Sale ends Dec 31: save 40%+ on 3 months",
         "title_a": "Your shift already burns it.",
         "title_b": "Don't let the snacks undo it",
-        "sub": "Clock-In before your shift helps you burn more while you work. Clock-Out after your meal at home blocks the snack attack.*",
+        "sub": "Clock-In before work helps you burn more on shift. Clock-Out after your meal at home blocks the snack attack.*",
         "cta": "Get the 12-Hour Stack",
         "link": "See the plans",
-        "link_url": "#shop"
+        "link_url": "#shop",
+        "in_time": "6:45 AM",
+        "out_time": "7:45 PM"
       }
     },
     "who": {
@@ -47,15 +49,15 @@
           "settings": {
             "image": "shopify://shop_images/hs-nurse-hallway.png",
             "role": "Nurses",
-            "line": "running a 12 on three coffees."
+            "line": "Running a 12 on three coffees"
           }
         },
         "f2": {
           "type": "f",
           "settings": {
-            "image": "shopify://shop_images/hs-server-diner.png",
+            "image": "shopify://shop_images/hs-goal-energy.png",
             "role": "Servers",
-            "line": "on a double with no real break."
+            "line": "On a double with no real break"
           }
         },
         "f3": {
@@ -63,14 +65,23 @@
           "settings": {
             "image": "shopify://shop_images/hs-retail-aisle.png",
             "role": "Retail",
-            "line": "on her feet from open to close."
+            "line": "On her feet from open to close"
+          }
+        },
+        "f4": {
+          "type": "f",
+          "settings": {
+            "image": "shopify://shop_images/hs-goal-routine.png",
+            "role": "Moms",
+            "line": "Clocking in again the minute she gets home"
           }
         }
       },
       "block_order": [
         "f1",
         "f2",
-        "f3"
+        "f3",
+        "f4"
       ],
       "settings": {
         "title": "Nobody thanks you for the 12 hours. We do",
@@ -85,7 +96,8 @@
           "settings": {
             "time": "6:45 AM",
             "title": "Clock in",
-            "text": "Take Clock-In before you head out. Steady energy for the long haul.*"
+            "text": "Take Clock-In before you head out. Steady energy for the long haul.*",
+            "image": "shopify://shop_images/hs-laces.png"
           }
         },
         "s2": {
@@ -93,7 +105,8 @@
           "settings": {
             "time": "3:00 PM",
             "title": "Hour eight",
-            "text": "The vending machine calls. You keep walking past it."
+            "text": "The vending machine calls. You walk past it and grab your water.",
+            "image": "shopify://shop_images/hs-break.png"
           }
         },
         "s3": {
@@ -101,7 +114,8 @@
           "settings": {
             "time": "7:45 PM",
             "title": "Meal, then Clock-Out",
-            "text": "Eat your meal at home, then take Clock-Out. The snack attack doesn't get a chance.*"
+            "text": "Eat your meal at home, then take Clock-Out. The snack attack doesn't get a chance.*",
+            "image": "shopify://shop_images/hs-meal.png"
           }
         },
         "s4": {
@@ -109,7 +123,8 @@
           "settings": {
             "time": "10:00 PM",
             "title": "Bed, no snack run",
-            "text": "You did it again."
+            "text": "The fridge stays closed. You did it again.",
+            "image": "shopify://shop_images/hs-goal-cravings.png"
           }
         }
       },
@@ -135,7 +150,8 @@
         "s2": "Take both daily for 90 days",
         "s3": "Not down 20 lbs? Send your day-90 photo for a full refund",
         "link": "Read the full terms",
-        "link_url": "/pages/shift-promise"
+        "link_url": "/pages/shift-promise",
+        "cta": "Start with the 12-Hour Stack"
       }
     },
     "faq": {

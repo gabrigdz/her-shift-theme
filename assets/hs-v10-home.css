@@ -1,1 +1,106 @@
-/* Her Shift v10 home layer: loaded after her-shift-v.css */
+/* Her Shift v10 home layer: loaded after her-shift-v.css. Everything scoped to .t--index.
+   Signature: the punch stamp (.hs-punch), a timecard tag with a hot-pink edge. It marks
+   times and names on photos: hero, the shift timeline, the who carousel. Nowhere else. */
+
+/* ---------- rhythm: compact sections, one headline size ---------- */
+.t--index .v-sec{padding:56px 0}
+.t--index .t-faq{padding:56px 0}
+@media(min-width:990px){.t--index .v-sec,.t--index .t-faq{padding:88px 0}}
+.t--index .v-h2,.t--index .t-faq__h{font-size:clamp(28px,3.2vw,44px);line-height:1.04}
+.t--index main h2::after{margin-top:12px}
+.t--index .v-car__head{margin-bottom:24px;gap:24px}
+.t--index .v-car__head .v-lead{margin-top:12px}
+.t--index .v-lead{font-size:17px;line-height:1.55}
+@media(min-width:990px){.t--index .v-lead{font-size:18px}}
+
+/* ---------- signature: punch stamp ---------- */
+.hs-punch{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:8px;border-left:4px solid var(--hp);background:#fff;color:#111;font-family:var(--fb);font-size:14px;line-height:1;white-space:nowrap;box-shadow:0 1px 2px rgba(17,17,17,.12)}
+.hs-punch b{font-weight:700;font-variant-numeric:tabular-nums}
+.hs-punch span{font-weight:500;color:var(--ink2)}
+.hs-punch__i{flex:none;width:16px;height:16px;color:var(--rt)}
+
+/* ---------- hero: photo + punch stamps, CTA above the fold on a 390px phone ---------- */
+.t--index .v-hero__media{position:relative}
+.t--index .v-hero__img{animation:none}
+.t--index .hs-punches{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.t--index .v-in{animation-duration:.41s;animation-delay:calc(var(--d,0) * 60ms + 60ms)}
+@media(max-width:989px){
+ .t--index .v-hero__media{aspect-ratio:auto;height:clamp(168px,26svh,360px)}
+ .t--index .v-hero__img{object-position:60% 38%}
+ .t--index .v-hero__in{padding-top:20px;padding-bottom:32px}
+ .t--index .v-chip{margin-bottom:12px;min-height:28px;padding:4px 12px 4px 10px;font-size:14px;gap:8px}
+ .t--index .v-hero__h{font-size:clamp(28px,7.8vw,40px);line-height:1.04}
+ .t--index .v-hero__sub{margin-top:12px;font-size:16px;line-height:1.45}
+ .t--index .v-hero__ctas{margin-top:16px;gap:12px 24px}
+ .t--index .v-hero__ctas .v-btn{min-height:52px}
+ .t--index .v-hero__trust{margin-top:20px;gap:8px 16px;font-size:14px}
+}
+@media(max-width:749px){.t--index .v-hero__ctas .v-link{margin:0 auto}}
+@media(min-width:990px){
+ .t--index .v-hero{min-height:min(80svh,760px)}
+ .t--index .hs-punches{left:24px;bottom:24px}
+ .t--index .v-hero__sub{margin-top:20px}
+ .t--index .v-hero__ctas{margin-top:28px}
+ .t--index .v-hero__trust{margin-top:28px}
+}
+
+/* ---------- carousels: follow the finger, one card per swipe on phones ---------- */
+.t--index .v-car__t>*{transition:none}
+@media(max-width:749px){.t--index .v-car__t>*{scroll-snap-stop:always}}
+
+/* ---------- shop: shorter cards ---------- */
+.t--index .v-pc__media{aspect-ratio:5/4}
+.t--index .v-pc__media img{inset:10% 18%;width:64%;height:80%}
+.t--index .v-pc__b{padding:16px 12px 12px}
+.t--index .v-pc__name{font-size:24px}
+.t--index .v-pc__txt{margin:6px 0 0;font-size:15px}
+.t--index .v-shop__note{margin-top:16px}
+
+/* ---------- shift timeline: photo cards on hot pink ---------- */
+.t--index .v-night__row{list-style:none;margin-top:0;margin-bottom:0}
+.t--index .v-night__c{display:flex;flex-direction:column}
+.t--index .v-night__ph{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.2)}
+.t--index .v-night__ph img,.t--index .v-night__ph .v-slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t--index .v-night__ph .hs-punch{position:absolute;left:12px;top:12px}
+.t--index .v-night__h{margin:16px 0 0;font-family:var(--fh);font-size:20px;line-height:1.15;color:#fff}
+.t--index [id$="__night"] .v-night__x{margin:4px 0 0;max-width:none;font-size:16px;line-height:1.5;font-weight:500;color:#fff;opacity:1}
+.t--index .v-night .v-tag{color:#fff}
+.t--index .v-night .v-car__btn{border-color:#fff;background:transparent;color:#fff}
+.t--index .v-night .v-car__btn:hover:not(:disabled){background:#fff;color:var(--rt)}
+.t--index .v-night .v-car__btn:focus-visible{outline-color:#fff}
+.t--index .v-night .v-car__dots span{background:rgba(255,255,255,.45)}
+.t--index .v-night .v-car__dots span.is-on{background:#fff}
+@media(min-width:990px){.t--index .v-night__row{grid-auto-columns:calc((100% - 72px) / 4)}}
+
+/* ---------- who: portrait carousel with name tags ---------- */
+.t--index .v-who__f{grid-column:auto;margin:0}
+.t--index .v-who__f .v-ph{aspect-ratio:4/5;border-radius:20px}
+.t--index .v-who__role{position:absolute;left:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;border-left:4px solid var(--hp);background:#fff;color:#111;font-size:15px;font-weight:700;box-shadow:0 1px 2px rgba(17,17,17,.12)}
+.t--index .v-who__f figcaption{margin-top:12px;font-size:16px;line-height:1.45;color:var(--ink2)}
+@media(min-width:990px){.t--index .v-who__g{grid-auto-columns:calc((100% - 72px) / 3.25)}}
+
+/* ---------- promise: image first on phones, short; a real button ---------- */
+.t--index .v-promise__g{gap:32px}
+.t--index .v-promise .v-lead{margin-top:16px}
+.t--index .v-promise__steps{margin:24px 0 0;gap:12px}
+.t--index .v-promise__steps li{font-size:17px;align-items:flex-start}
+.t--index .v-promise__steps span{width:32px;height:32px;font-size:15px}
+.t--index .v-promise__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:28px}
+@media(max-width:989px){
+ .t--index .v-promise__media{order:-1}
+ .t--index .v-promise__media .v-ph{aspect-ratio:4/3}
+ .t--index .v-promise__media img{object-position:50% 30%}
+}
+@media(max-width:749px){.t--index .v-promise__ctas .v-btn{width:100%}.t--index .v-promise__ctas .v-link{margin:0 auto}}
+@media(min-width:990px){.t--index .v-promise__g{grid-template-columns:7fr 5fr;gap:64px}}
+
+/* ---------- founder ---------- */
+.t--index .v-founder__g{gap:24px}
+.t--index .v-founder .v-lead{margin:12px 0 20px}
+@media(min-width:990px){.t--index .v-founder__g{gap:64px}}
+
+/* ---------- faq ---------- */
+.t--index .t-faq__h{margin-bottom:24px}
+.t--index .t-faq .t-acc summary{padding:16px 0}
+
+@media(prefers-reduced-motion:reduce){.t--index .v-in{animation:none}}

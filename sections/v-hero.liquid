@@ -1,17 +1,26 @@
 {%- assign s = section.settings -%}
+{%- capture clock -%}<svg class="hs-punch__i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 <section class="v-hero" aria-labelledby="v-hero-h">
-  <div class="v-hero__media">{%- render 'v-img', img: s.image, sizes: '100vw', cls: 'v-hero__img', eager: true -%}</div>
+  <div class="v-hero__media">
+    {%- render 'v-img', img: s.image, sizes: '(min-width: 990px) 50vw, 100vw', cls: 'v-hero__img', eager: true -%}
+    {%- if s.in_time != blank or s.out_time != blank -%}
+    <ul class="hs-punches" aria-label="When to take it">
+      {%- if s.in_time != blank -%}<li class="hs-punch">{{ clock }}<b>{{ s.in_time }}</b><span>Clock-In</span></li>{%- endif -%}
+      {%- if s.out_time != blank -%}<li class="hs-punch">{{ clock }}<b>{{ s.out_time }}</b><span>Clock-Out</span></li>{%- endif -%}
+    </ul>
+    {%- endif -%}
+  </div>
   <div class="v-hero__in t-pw">
     <div class="v-hero__copy">
       {%- if s.offer != blank -%}<p class="v-chip v-in" style="--d:0"><span class="v-chip__dot" aria-hidden="true"></span>{{ s.offer }}</p>{%- endif -%}
-      <h1 class="v-hero__h" id="v-hero-h"><span class="v-in" style="--d:1">{{ s.title_a }}</span> <em class="v-in" style="--d:2">{{ s.title_b }}</em></h1>
-      <p class="v-hero__sub v-in" style="--d:3">{{ s.sub }}</p>
-      <div class="v-hero__ctas v-in" style="--d:4">
+      <h1 class="v-hero__h" id="v-hero-h"><span class="v-in" style="--d:1">{{ s.title_a }}</span> <em class="v-in" style="--d:1">{{ s.title_b }}</em></h1>
+      <p class="v-hero__sub v-in" style="--d:2">{{ s.sub }}</p>
+      <div class="v-hero__ctas v-in" style="--d:2">
         <a class="v-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        {%- if s.link != blank -%}<a class="v-link v-link--light" href="{{ s.link_url | default: '#how' }}">{{ s.link }}</a>{%- endif -%}
+        {%- if s.link != blank -%}<a class="v-link v-link--light" href="{{ s.link_url | default: '#shop' }}">{{ s.link }}</a>{%- endif -%}
       </div>
       {%- if section.blocks.size > 0 -%}
-      <ul class="v-hero__trust v-in" style="--d:5">
+      <ul class="v-hero__trust v-in" style="--d:3">
         {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ block.settings.text }}</li>{%- endfor -%}
       </ul>
       {%- endif -%}
@@ -21,14 +30,16 @@
 {% schema %}
 {"name":"V Hero","settings":[
 {"type":"image_picker","id":"image","label":"Photo"},
+{"type":"text","id":"in_time","label":"Clock-In stamp time","default":"6:45 AM"},
+{"type":"text","id":"out_time","label":"Clock-Out stamp time","default":"7:45 PM"},
 {"type":"text","id":"offer","label":"Offer chip","default":"Holiday Sale ends Dec 31"},
 {"type":"text","id":"title_a","label":"Headline line 1","default":"Your shift already burns it."},
-{"type":"text","id":"title_b","label":"Headline line 2 (accent)","default":"Don't let the snacks undo it."},
+{"type":"text","id":"title_b","label":"Headline line 2 (accent)","default":"Don't let the snacks undo it"},
 {"type":"textarea","id":"sub","label":"Subheadline","default":"Clock-In before your shift. Clock-Out after your meal at home."},
 {"type":"text","id":"cta","label":"Button","default":"Get the 12-Hour Stack"},
 {"type":"url","id":"cta_url","label":"Button link"},
-{"type":"text","id":"link","label":"Second link","default":"How it works"},
-{"type":"text","id":"link_url","label":"Second link target (anchor)","default":"#how"}],
+{"type":"text","id":"link","label":"Second link","default":"See the plans"},
+{"type":"text","id":"link_url","label":"Second link target (anchor)","default":"#shop"}],
 "blocks":[{"type":"t","name":"Trust point","settings":[{"type":"text","id":"text","label":"Text","default":"Energy without the crash*"}]}],
 "presets":[{"name":"V Hero"}]}
 {% endschema %}
