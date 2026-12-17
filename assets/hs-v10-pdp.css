@@ -58,7 +58,7 @@
 .t--product .pd-b__top{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px}
 .t--product .pd-b--badge .pd-b__top{padding-top:24px}
 .t--product .pd-b__img{display:flex;align-items:center;justify-content:center;width:64px;height:64px}
-.t--product .pd-b__img img{display:block;width:64px;height:64px;object-fit:contain}
+.t--product .pd-b__img img{display:block;width:64px;height:64px;object-fit:contain;mix-blend-mode:multiply}
 .t--product .pd-b__img--2 img{width:40px;height:52px}
 .t--product .pd-b__img--2 img+img{margin-left:-16px}
 .t--product .pd-b__img--3 img{width:32px;height:48px}
