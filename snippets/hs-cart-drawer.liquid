@@ -1,7 +1,7 @@
 <div class="hs-ov" aria-hidden="true"></div>
 <aside id="HsCart" class="hs-drawer hs-drawer--r" role="dialog" aria-modal="true" aria-label="Cart" aria-hidden="true">
   <div class="hs-drawer__hd">
-    <p class="hs-cart__title">Your cart <span class="hs-dot">&bull;</span> <span data-hs-count data-n="{{ cart.item_count }}">{{ cart.item_count }}</span></p>
+    <p class="hs-cart__title">Your cart <span class="hs-cart__n">(<span data-hs-count data-n="{{ cart.item_count }}">{{ cart.item_count }}</span>)</span></p>
     <button class="hs-ico" data-hs-close aria-label="Close cart">{% render 'hs-icon', name: 'close' %}</button>
   </div>
   {%- if settings.hs_free_ship > 0 -%}
@@ -10,21 +10,37 @@
   <div class="hs-drawer__bd">
     <ul class="hs-items" data-hs-items></ul>
     <div class="hs-empty" data-hs-empty {% if cart.item_count > 0 %}hidden{% endif %}>
-      <p class="hs-h3">Your cart is empty<span class="hs-dot">.</span></p>
-      <a class="hs-btn hs-btn--primary" href="{{ routes.root_url }}products/the-12-hour-stack">Get The 12-Hour Stack</a>
+      <p class="hs-h3">Your cart is empty</p>
+      <p class="hs-empty__sub">Start with a goal, or see all three products</p>
+      <nav class="hs-empty__goals" aria-label="Shop by goal">
+        <a href="{{ routes.collections_url }}/goal-fat-burn"><span class="hs-empty__i">{% render 'hs-icon', name: 'flame' %}</span><span>Burn fat on shift</span>{% render 'hs-icon', name: 'chev' %}</a>
+        <a href="{{ routes.collections_url }}/goal-cravings"><span class="hs-empty__i">{% render 'hs-icon', name: 'cookie' %}</span><span>Stop after-shift cravings</span>{% render 'hs-icon', name: 'chev' %}</a>
+        <a href="{{ routes.collections_url }}/goal-energy"><span class="hs-empty__i">{% render 'hs-icon', name: 'bolt' %}</span><span>Steady energy on shift</span>{% render 'hs-icon', name: 'chev' %}</a>
+        <a href="{{ routes.collections_url }}/goal-full-shift"><span class="hs-empty__i">{% render 'hs-icon', name: 'clock' %}</span><span>The whole shift, covered</span>{% render 'hs-icon', name: 'chev' %}</a>
+      </nav>
+      <a class="hs-btn hs-btn--primary" href="{{ routes.collections_url }}/her-shift">Shop all products</a>
     </div>
     {%- assign ad = settings.hs_addon -%}
     {%- if ad != blank -%}
-    <div class="hs-addon" data-hs-addon data-product="{{ ad.id }}" data-variant="{{ ad.selected_or_first_available_variant.id }}">
-      <div class="hs-addon__img">{% if ad.featured_image %}{{ ad.featured_image | image_url: width: 160 | image_tag: alt: ad.title, loading: 'lazy' }}{% endif %}</div>
-      <div><p class="hs-addon__t">{{ ad.title }}</p><p class="hs-addon__p">{{ settings.hs_addon_note }} &middot; {{ ad.price | money }}</p></div>
-      <button class="hs-btn hs-btn--gold hs-btn--sm" data-hs-add="{{ ad.selected_or_first_available_variant.id }}">Add</button>
+    {%- comment -%} Offer the 1-month supply so the shown price and the added variant match {%- endcomment -%}
+    {%- assign adv = ad.selected_or_first_available_variant -%}
+    {%- for v in ad.variants -%}{%- if v.title contains '1-' and v.available -%}{%- assign adv = v -%}{%- endif -%}{%- endfor -%}
+    <div class="hs-addon" data-hs-addon data-product="{{ ad.id }}" data-variant="{{ adv.id }}">
+      <div class="hs-addon__img">{% if ad.featured_image %}{{ ad.featured_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy' }}{% endif %}</div>
+      <div><p class="hs-addon__t">Add {{ ad.title }}</p><p class="hs-addon__p">{{ settings.hs_addon_note }} &middot; {{ adv.price | money_without_trailing_zeros }}</p></div>
+      <button class="hs-btn hs-btn--sm" data-hs-add="{{ adv.id }}" aria-label="Add {{ ad.title | escape }} to cart">Add</button>
     </div>
     {%- endif -%}
   </div>
   <div class="hs-cart__ft" data-hs-ft {% if cart.item_count == 0 %}hidden{% endif %}>
     <div class="hs-cart__row"><span>Subtotal</span><span data-hs-sub>{{ cart.total_price | money }}</span></div>
     <a class="hs-btn hs-btn--primary hs-btn--block" href="{{ routes.cart_url }}/checkout" data-hs-checkout>Checkout &middot; {{ cart.total_price | money }}</a>
-    <p class="hs-cart__promise">{% render 'hs-icon', name: 'shield' %}<span><b>{{ settings.hs_promise_title }}</b> &middot; Secure checkout</span></p>
+    <p class="hs-cart__promise">{% render 'hs-icon', name: 'shield' %}<span>{{ settings.hs_promise_title }} &middot; Secure checkout</span></p>
   </div>
 </aside>
+<script>
+/* The Stack already contains Clock-Out: hide the Clock-Out add-on when the Stack is in the cart */
+(function(){var box=document.getElementById('HsCart');if(!box)return;var list=box.querySelector('[data-hs-items]'),ad=box.querySelector('[data-hs-addon]');if(!list||!ad)return;
+function sync(){if(list.querySelector('a[href*="/products/the-12-hour-stack"]'))ad.hidden=true}
+new MutationObserver(sync).observe(list,{childList:true});sync()})();
+</script>

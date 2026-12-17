@@ -1,9 +1,11 @@
 {%- assign s = section.settings -%}
+{%- comment -%} Per-goal hero photo, product order and lead copy. Unknown handles fall back to the section settings. {%- endcomment -%}
+{%- assign lead = '' -%}{%- assign claim = false -%}
 {%- case collection.handle -%}
-  {%- when 'goal-fat-burn' -%}{%- assign hero_file = 'hs-goal-burn.png' -%}{%- assign fb = 'the-12-hour-stack,clock-in' -%}
-  {%- when 'goal-cravings' -%}{%- assign hero_file = 'hs-goal-cravings.png' -%}{%- assign fb = 'the-12-hour-stack,clock-out' -%}
-  {%- when 'goal-energy' -%}{%- assign hero_file = 'hs-goal-energy.png' -%}{%- assign fb = 'clock-in,the-12-hour-stack' -%}
-  {%- when 'goal-full-shift' -%}{%- assign hero_file = 'hs-goal-routine.png' -%}{%- assign fb = 'the-12-hour-stack,clock-in,clock-out' -%}
+  {%- when 'goal-fat-burn' -%}{%- assign hero_file = 'hs-goal-burn.png' -%}{%- assign fb = 'clock-in,the-12-hour-stack' -%}{%- assign lead = s.lead_burn -%}{%- assign claim = true -%}
+  {%- when 'goal-cravings' -%}{%- assign hero_file = 'hs-goal-cravings.png' -%}{%- assign fb = 'clock-out,the-12-hour-stack' -%}{%- assign lead = s.lead_cravings -%}{%- assign claim = true -%}
+  {%- when 'goal-energy' -%}{%- assign hero_file = 'hs-goal-energy.png' -%}{%- assign fb = 'clock-in,the-12-hour-stack' -%}{%- assign lead = s.lead_energy -%}{%- assign claim = true -%}
+  {%- when 'goal-full-shift' -%}{%- assign hero_file = 'hs-goal-routine.png' -%}{%- assign fb = 'the-12-hour-stack,clock-in,clock-out' -%}{%- assign lead = s.lead_full -%}
   {%- else -%}{%- assign hero_file = '' -%}{%- assign fb = 'the-12-hour-stack,clock-in,clock-out' -%}
 {%- endcase -%}
 {%- assign hero_img = s.image -%}
@@ -11,17 +13,28 @@
 {%- assign fb_handles = fb | split: ',' -%}
 {%- assign use_fb = true -%}
 {%- if collection.products.size > 0 -%}{%- assign use_fb = false -%}{%- endif -%}
+{%- liquid
+  if use_fb
+    assign n = fb_handles.size
+  else
+    assign n = collection.products.size
+  endif
+-%}
 
 <section class="vg-hero" aria-labelledby="vg-h-{{ section.id }}">
   <div class="t-pw vg-hero__in">
     <div class="vg-hero__txt">
       {%- if s.kicker != blank -%}<p class="vg-kick">{{ s.kicker }}</p>{%- endif -%}
-      <h1 class="vg-h1" id="vg-h-{{ section.id }}">{{ collection.title }}</h1>
-      {%- if collection.description != blank -%}<div class="vg-desc">{{ collection.description }}</div>{%- endif -%}
+      <h1 class="vg-h1" id="vg-h-{{ section.id }}">{{ collection.title }}{% if claim %}<span class="vg-star">*</span>{% endif %}</h1>
+      {%- if lead != blank -%}
+        <p class="vg-desc">{{ lead }}</p>
+      {%- elsif collection.description != blank -%}
+        <div class="vg-desc">{{ collection.description }}</div>
+      {%- endif -%}
     </div>
     {%- if hero_img -%}
     <div class="vg-hero__img">
-      {{ hero_img | image_url: width: 900 | image_tag: alt: hero_img.alt, loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 420px, 90vw' }}
+      {{ hero_img | image_url: width: 1100 | image_tag: alt: '', loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 46vw, 90vw' }}
     </div>
     {%- endif -%}
   </div>
@@ -29,14 +42,7 @@
 
 <section class="v-sec vg-shop" aria-label="{{ s.shop_label | escape }}">
   <div class="t-pw">
-    <div class="vg-grid">
-      {%- liquid
-        if use_fb
-          assign n = fb_handles.size
-        else
-          assign n = collection.products.size
-        endif
-      -%}
+    <div class="vg-grid vg-grid--n{{ n }}">
       {%- for i in (1..n) -%}
         {%- assign idx = i | minus: 1 -%}
         {%- if use_fb -%}{%- assign pr = all_products[fb_handles[idx]] -%}{%- else -%}{%- assign pr = collection.products[idx] -%}{%- endif -%}
@@ -61,7 +67,7 @@
             {%- for v in pr.variants -%}{%- if v.title contains '1-' -%}{%- assign v1 = v -%}{%- elsif v.title contains '2-' -%}{%- assign v2 = v -%}{%- elsif v.title contains '3-' -%}{%- assign v3 = v -%}{%- endif -%}{%- endfor -%}
             {%- if v1 or v2 or v3 -%}
             <fieldset class="v-pc__plans">
-              <legend class="v-vh">Choose your plan</legend>
+              <legend class="v-vh">Choose your plan for {{ pr.title }}</legend>
               {%- for m in (1..3) -%}
                 {%- if m == 1 -%}{%- assign v = v1 -%}{%- elsif m == 2 -%}{%- assign v = v2 -%}{%- else -%}{%- assign v = v3 -%}{%- endif -%}
                 {%- if v -%}{%- assign pm = v.price | divided_by: m -%}
@@ -109,65 +115,57 @@
       <li class="vg-step"><span class="vg-step__n" aria-hidden="true">2</span><h3 class="vg-step__t">{{ s.step2_t }}</h3><p class="vg-step__p">{{ s.step2_p }}</p></li>
       <li class="vg-step"><span class="vg-step__n" aria-hidden="true">3</span><h3 class="vg-step__t">{{ s.step3_t }}</h3><p class="vg-step__p">{{ s.step3_p }}</p></li>
     </ol>
-    <p class="vg-back"><a href="{{ routes.collections_url }}/her-shift">{{ s.back }}</a></p>
-    {%- if s.disclaimer != blank -%}<p class="vg-fine">{{ s.disclaimer }}</p>{%- endif -%}
+    <nav class="vg-more" aria-labelledby="vg-more-{{ section.id }}">
+      <h3 class="vg-more__h" id="vg-more-{{ section.id }}">{{ s.other_title }}</h3>
+      <ul class="vg-more__list">
+        {%- assign g_handles = 'goal-fat-burn,goal-cravings,goal-energy,goal-full-shift' | split: ',' -%}
+        {%- assign g_icons = 'flame,cookie,bolt,clock' | split: ',' -%}
+        {%- assign g_names = 'Burn fat on shift|Stop after-shift cravings|Steady energy on shift|The whole shift, covered' | split: '|' -%}
+        {%- for gh in g_handles -%}
+          {%- unless gh == collection.handle -%}
+          {%- assign gc = collections[gh] -%}
+          {%- assign g_name = g_names[forloop.index0] -%}{%- if gc.title != blank -%}{%- assign g_name = gc.title -%}{%- endif -%}
+          <li><a href="{{ routes.collections_url }}/{{ gh }}"><span class="vg-more__i">{% render 'hs-icon', name: g_icons[forloop.index0] %}</span><span>{{ g_name }}</span>{% render 'hs-icon', name: 'chev' %}</a></li>
+          {%- endunless -%}
+        {%- endfor -%}
+        <li><a href="{{ routes.collections_url }}/her-shift"><span class="vg-more__i">{% render 'hs-icon', name: 'bag' %}</span><span>{{ s.back }}</span>{% render 'hs-icon', name: 'chev' %}</a></li>
+      </ul>
+    </nav>
   </div>
 </section>
-
-{% stylesheet %}
-.vg-hero{background:#FFEAF2;padding:48px 0 40px}
-.vg-hero__in{display:grid;gap:28px;align-items:center}
-@media(min-width:990px){.vg-hero{padding:72px 0 64px}.vg-hero__in{grid-template-columns:1fr 420px;gap:56px}}
-.vg-kick{display:inline-block;margin:0 0 12px;padding:4px 14px;border-radius:999px;background:#FFE38A;color:#111;font-family:Karla,sans-serif;font-size:14px;font-weight:700}
-.vg-h1{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.01em;color:#FF2D87;margin:0;text-wrap:balance}
-.vg-desc{margin-top:16px;max-width:56ch;font-family:Karla,sans-serif;font-size:18px;line-height:1.55;color:#111}
-.vg-desc p{margin:0 0 8px}
-.vg-hero__img{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#fff}
-.vg-hero__img img{display:block;width:100%;height:100%;object-fit:cover}
-.vg-grid{display:grid;gap:20px;grid-template-columns:1fr}
-@media(min-width:750px){.vg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
-@media(min-width:990px){.vg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.vg-how{background:#FFEAF2}
-.vg-h2{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.05;color:#FF2D87;margin:0 0 28px;text-align:center}
-.vg-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-@media(min-width:750px){.vg-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
-.vg-step{background:#fff;border-radius:20px;padding:24px;font-family:Karla,sans-serif}
-.vg-step__n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#FFE38A;color:#111;font-weight:800;font-size:18px}
-.vg-step__t{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:22px;line-height:1.1;color:#FF2D87;margin:14px 0 6px}
-.vg-step__p{margin:0;font-size:16px;line-height:1.5;color:#111}
-.vg-back{margin:32px 0 0;text-align:center;font-family:Karla,sans-serif;font-size:17px;font-weight:700}
-.vg-back a{color:#111;text-underline-offset:4px;text-decoration-color:#FF2D87;text-decoration-thickness:2px}
-.vg-back a:hover{color:#FF2D87}
-.vg-fine{margin:24px auto 0;max-width:70ch;text-align:center;font-family:Karla,sans-serif;font-size:13px;line-height:1.5;color:#111;opacity:.75}
-{% endstylesheet %}
 
 {% schema %}
 {"name":"V Goal page","settings":[
 {"type":"image_picker","id":"image","label":"Fallback hero image"},
 {"type":"text","id":"kicker","label":"Small label","default":"Shop by goal"},
+{"type":"header","content":"Lead text per goal"},
+{"type":"textarea","id":"lead_burn","label":"Burn fat on shift","default":"Take Clock-In before your shift to support fat burning while you work, with steady energy and no crash.* Want the evening covered too? The 12-Hour Stack adds Clock-Out after your meal at home."},
+{"type":"textarea","id":"lead_cravings","label":"Stop after-shift cravings","default":"Take Clock-Out right after the meal you eat when you get home. It's made to block the snack attack that hits after a long shift.* It's not a sleep aid. Pair it with Clock-In as The 12-Hour Stack."},
+{"type":"textarea","id":"lead_energy","label":"Steady energy on shift","default":"Take Clock-In before your shift starts for steady energy through the hours on your feet, without the crash.* Skip it when sleep is close."},
+{"type":"textarea","id":"lead_full","label":"The whole shift, covered","default":"Clock-In before your shift, Clock-Out right after your meal at home. Both come in The 12-Hour Stack, the pair the 90-Day Shift Promise is built on."},
+{"type":"header","content":"Products"},
 {"type":"text","id":"shop_label","label":"Products area label","default":"Products for this goal"},
 {"type":"text","id":"best","label":"3-month note","default":"Best value"},
 {"type":"text","id":"gift_note","label":"3-month price note","default":"2 free gifts included"},
 {"type":"text","id":"cta","label":"Button","default":"Add to cart"},
 {"type":"text","id":"more","label":"Details link","default":"Details"},
-{"type":"text","id":"note","label":"Note under cards","default":"Free shipping from $75."},
-{"type":"header","content":"Product copy"},
+{"type":"text","id":"note","label":"Note under cards","default":"Free shipping from $75"},
 {"type":"text","id":"stack_when","label":"12-Hour Stack timing","default":"Before and after your shift"},
-{"type":"textarea","id":"stack_text","label":"12-Hour Stack text","default":"Clock-In and Clock-Out together. The whole shift, covered.*"},
+{"type":"textarea","id":"stack_text","label":"12-Hour Stack text","default":"Clock-In before your shift, Clock-Out after your meal at home. Both ends of the day in one order."},
 {"type":"text","id":"stack_badge","label":"12-Hour Stack badge","default":"Both in one"},
 {"type":"text","id":"in_when","label":"Clock-In timing","default":"Before your shift"},
-{"type":"textarea","id":"in_text","label":"Clock-In text","default":"Helps you burn fat while you work, with steady energy and no crash.*"},
+{"type":"textarea","id":"in_text","label":"Clock-In text","default":"Supports fat burning while you work, with steady energy and no crash.*"},
 {"type":"text","id":"out_when","label":"Clock-Out timing","default":"After your meal at home"},
-{"type":"textarea","id":"out_text","label":"Clock-Out text","default":"Blocks the after-shift snack attack, so the couch doesn't undo your shift.*"},
+{"type":"textarea","id":"out_text","label":"Clock-Out text","default":"Made to block the after-shift snack attack, so the couch doesn't undo your shift.*"},
 {"type":"header","content":"How it works"},
-{"type":"text","id":"how_title","label":"Heading","default":"How it works"},
+{"type":"text","id":"how_title","label":"Heading","default":"How to take it"},
 {"type":"text","id":"step1_t","label":"Step 1 title","default":"Pick your plan"},
-{"type":"textarea","id":"step1_p","label":"Step 1 text","default":"Choose 1, 2 or 3 months. The longer plan costs less per month."},
+{"type":"textarea","id":"step1_p","label":"Step 1 text","default":"Choose 1, 2 or 3 months. The 3-month plan has the lowest price per month and 2 free gifts."},
 {"type":"text","id":"step2_t","label":"Step 2 title","default":"Time it to your shift"},
 {"type":"textarea","id":"step2_p","label":"Step 2 text","default":"Clock-In before your shift starts. Clock-Out right after the meal you eat at home."},
-{"type":"text","id":"step3_t","label":"Step 3 title","default":"Make it routine"},
-{"type":"textarea","id":"step3_p","label":"Step 3 text","default":"Take it on every shift, days, nights or mixed, so it fits the way you already work."},
-{"type":"text","id":"back","label":"Back link","default":"See all Her Shift products"},
-{"type":"textarea","id":"disclaimer","label":"Fine print","default":"*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."}],
+{"type":"text","id":"step3_t","label":"Step 3 title","default":"Keep it going"},
+{"type":"textarea","id":"step3_p","label":"Step 3 text","default":"Take it every shift, days, nights or mixed. The 90-Day Shift Promise covers 90 days of both."},
+{"type":"text","id":"other_title","label":"Other goals heading","default":"Other goals"},
+{"type":"text","id":"back","label":"Shop all link","default":"All Her Shift products"}],
 "presets":[{"name":"V Goal page"}]}
 {% endschema %}

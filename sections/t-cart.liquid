@@ -4,8 +4,8 @@
   <h1 class="h-h1">Your cart</h1>
   {%- if cart.item_count == 0 -%}
     <div class="p-empty">
-      <p class="h-body">Your cart is empty. Your shift isn't.</p>
-      <a class="h-btn" href="{{ s.empty_url | default: '/collections/all' }}">Shop Her Shift</a>
+      <p class="h-body">Nothing in here yet. Clock-In covers the start of your shift, Clock-Out the end, and The 12-Hour Stack both.</p>
+      <a class="h-btn" href="{{ s.empty_url | default: '/collections/her-shift' }}">Shop all products</a>
     </div>
   {%- else -%}
   <form action="{{ routes.cart_url }}" method="post" class="p-cart__g">
@@ -19,8 +19,8 @@
           {%- if item.selling_plan_allocation -%}<p class="p-line__v">{{ item.selling_plan_allocation.selling_plan.name }}</p>{%- endif -%}
           <div class="p-qty">
             <label class="t-skip" for="Q-{{ forloop.index }}">Quantity</label>
-            <input id="Q-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" onchange="this.form.submit()">
-            <a class="p-line__rm" href="{{ item.url_to_remove }}">Remove</a>
+            <input id="Q-{{ forloop.index }}" type="number" inputmode="numeric" name="updates[]" value="{{ item.quantity }}" min="0" onchange="this.form.submit()">
+            <a class="p-line__rm" href="{{ item.url_to_remove }}">Remove<span class="v-vh"> {{ item.product.title }}</span></a>
           </div>
         </div>
         <span class="h-price">{{ item.final_line_price | money }}{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}</span>
@@ -35,7 +35,7 @@
       <div class="p-sum__row"><span>Subtotal</span><b class="h-price">{{ cart.total_price | money }}</b></div>
       <p class="p-sum__note">Taxes and shipping calculated at checkout.</p>
       <button type="submit" name="checkout" class="h-btn p-sum__btn">Checkout</button>
-      <p class="p-sum__promise">{% render 'hs-icon', name: 'shield' %}90-Day Shift Promise: not down 20 lbs in 90 days? Full refund. Results vary. <a href="/pages/shift-promise">Full terms</a></p>
+      <p class="p-sum__promise">{% render 'hs-icon', name: 'shield' %}<span><b>90-Day Shift Promise</b> Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund. Results vary. <a href="/pages/shift-promise">Full terms</a></span></p>
       <noscript><button type="submit" name="update" class="h-link">Update cart</button></noscript>
     </aside>
   </form>
