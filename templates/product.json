@@ -65,14 +65,14 @@
           "type": "benefit",
           "settings": {
             "icon": "bolt",
-            "text": "Energy before your shift*"
+            "text": "Helps burn fat while you work*"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
             "icon": "cookie",
-            "text": "Craving support after*"
+            "text": "Blocks after-shift cravings*"
           }
         },
         "b3": {
