@@ -125,7 +125,7 @@
         "s1": {
           "type": "s",
           "settings": {
-            "time": "6:45p",
+            "time": "6:45 AM",
             "title": "Clock in",
             "text": "Take Clock-In before you head out. Steady energy for the long haul.*"
           }
@@ -133,7 +133,7 @@
         "s2": {
           "type": "s",
           "settings": {
-            "time": "3:00a",
+            "time": "3:00 PM",
             "title": "Hour eight",
             "text": "The vending machine calls. You keep walking past it."
           }
@@ -141,7 +141,7 @@
         "s3": {
           "type": "s",
           "settings": {
-            "time": "7:45a",
+            "time": "7:45 PM",
             "title": "Meal, then Clock-Out",
             "text": "Eat your meal at home, then take Clock-Out. The snack attack doesn't get a chance.*"
           }
@@ -149,7 +149,7 @@
         "s4": {
           "type": "s",
           "settings": {
-            "time": "8:15a",
+            "time": "10:00 PM",
             "title": "Bed, no snack run",
             "text": "You did it again."
           }
@@ -162,7 +162,7 @@
         "s4"
       ],
       "settings": {
-        "shift": "Night shift, 7p to 7a",
+        "shift": "Day shift, 7 AM to 7 PM",
         "title": "How a shift goes with Her Shift"
       }
     },
