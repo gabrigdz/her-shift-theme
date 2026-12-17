@@ -1,0 +1,11 @@
+{
+  "layout": "hs-tn",
+  "sections": {
+    "main": {
+      "type": "v-goal",
+      "settings": {}
+    },
+    "promise": {"type": "h-promise", "settings": {}}
+  },
+  "order": ["main", "promise"]
+}
