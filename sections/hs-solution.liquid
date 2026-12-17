@@ -1,0 +1,26 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="solution">
+  <div class="hs-wrap hs-solve">
+    <div class="hs-solve__m hs-rv">{%- render 'hs-media', image: s.image, alt: s.title, tone: 'cream', pack: 'stack', label: s.title -%}</div>
+    <div class="hs-rv">
+      {%- if s.eyebrow != blank -%}<span class="hs-eyebrow" style="margin-bottom:12px">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="hs-lead" style="margin-top:14px">{{ s.text }}</p>{%- endif -%}
+      <ul class="hs-checks">{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><span><b>{{ block.settings.title }}</b>{% if block.settings.text != blank %} {{ block.settings.text }}{% endif %}</span></li>{%- endfor -%}</ul>
+      <a class="hs-btn hs-btn--primary" href="{{ s.cta_url | default: '#top' }}">{{ s.cta }}</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Solution","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"white","label":"White"},{"value":"rose","label":"Rose"}],"default":"white"},
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"The solution"},
+{"type":"text","id":"title","label":"Headline","default":"One system. Both ends of your shift."},
+{"type":"textarea","id":"text","label":"Text"},
+{"type":"text","id":"cta","label":"Button","default":"Try the Stack today"},
+{"type":"url","id":"cta_url","label":"Link"}],
+"blocks":[{"type":"pt","name":"Point","settings":[{"type":"text","id":"title","label":"Title","default":"Boosts metabolism"},{"type":"text","id":"text","label":"Text"}]}],
+"presets":[{"name":"HS Solution"}]}
+{% endschema %}
+

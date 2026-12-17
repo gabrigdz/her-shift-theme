@@ -1,0 +1,14 @@
+{%- assign s = section.settings -%}
+<section class="h-sec"><div class="t-pw">
+  <h2 class="h-h2 h-center">{{ s.title }}</h2>
+  <div class="h-cards__g">
+    {%- for block in section.blocks -%}<div class="h-card" {{ block.shopify_attributes }}>{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}<p>{{ block.settings.text }}</p></div>{%- endfor -%}
+  </div>
+  {%- if s.close != blank -%}<p class="h-body h-center h-cards__close">{{ s.close }}</p>{%- endif -%}
+  {%- if s.cta != blank -%}<div class="h-center" style="margin-top:32px"><a class="h-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a></div>{%- endif -%}
+</div></section>
+{% schema %}
+{"name":"H Cards","settings":[{"type":"text","id":"title","label":"Headline","default":"It's not you. It's the shift."},{"type":"textarea","id":"close","label":"Closing line"},{"type":"text","id":"cta","label":"Button"},{"type":"url","id":"cta_url","label":"Button link"}],
+"blocks":[{"type":"c","name":"Card","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"heart","label":"Heart"},{"value":"moon","label":"Moon"},{"value":"cookie","label":"Cookie"},{"value":"clock","label":"Clock"},{"value":"coffee","label":"Coffee"},{"value":"scrubs","label":"Scrubs"}],"default":"heart"},{"type":"textarea","id":"text","label":"Text"}]}],"presets":[{"name":"H Cards"}]}
+{% endschema %}
+

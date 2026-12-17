@@ -1,0 +1,9 @@
+{%- assign s = section.settings -%}
+<section class="h-sec h-close"><div class="t-pw"><div class="h-close__card">
+  <h2 class="h-h2">{{ s.title }}<i class="h-dot" aria-hidden="true"></i></h2>
+  <a class="h-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a>
+</div></div></section>
+{% schema %}
+{"name":"H Closing CTA","settings":[{"type":"text","id":"title","label":"Headline","default":"You carry everyone. Let us carry the plan"},{"type":"text","id":"cta","label":"Button","default":"Get The 12-Hour Stack"},{"type":"url","id":"cta_url","label":"Button-Link"}],"presets":[{"name":"H Closing CTA"}]}
+{% endschema %}
+

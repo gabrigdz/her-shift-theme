@@ -1,0 +1,24 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="reviews">
+  <div class="hs-wrap" style="max-width:1000px">
+    <div class="hs-head"><h2 class="hs-h2">{{ s.title }}</h2></div>
+    {%- if s.app_html != blank -%}{{ s.app_html }}{%- else -%}
+    <div class="hs-rsum">
+      <div class="hs-rsum__l"><span class="hs-rsum__score">–</span><span class="hs-stars hs-stars--off" aria-hidden="true">★★★★★</span><span class="hs-small">No reviews yet</span></div>
+      <ul class="hs-rsum__bars">{%- for i in (1..5) -%}{%- assign st = 6 | minus: i -%}<li><span>{{ st }}</span><i></i><span>0</span></li>{%- endfor -%}</ul>
+      <a class="hs-btn hs-btn--line hs-btn--sm" href="{{ s.write_url | default: '#' }}">Write a review</a>
+    </div>
+    <p class="hs-empty-note">{{ s.empty }}</p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"HS Review list","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"white","label":"White"}],"default":"cream"},
+{"type":"text","id":"title","label":"Headline","default":"Reviews"},
+{"type":"liquid","id":"app_html","label":"Review app widget (Judge.me / Loox)"},
+{"type":"text","id":"empty","label":"Empty text","default":"Reviews appear here once the first orders are in. Connect Judge.me or Loox in the field above."},
+{"type":"url","id":"write_url","label":"Write a review link"}],
+"presets":[{"name":"HS Review list"}]}
+{% endschema %}
+

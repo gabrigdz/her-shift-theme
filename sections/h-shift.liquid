@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}
+<section class="h-sec" id="shift"><div class="t-pw">
+  <div class="h-center"><h2 class="h-h2">{{ s.title }}</h2>{%- if s.text != blank -%}<p class="h-body" style="margin-top:16px">{{ s.text }}</p>{%- endif -%}</div>
+  <div class="h-shift__card" data-hs-tabs>
+    <div style="text-align:center"><div class="h-pills" role="tablist" aria-label="Your shift">
+      {%- for block in section.blocks -%}<button type="button" role="tab" data-hs-tab="sh{{ forloop.index }}" aria-selected="{% if forloop.index == s.default_tab %}true{% else %}false{% endif %}">{{ block.settings.label }}</button>{%- endfor -%}
+    </div></div>
+    {%- for block in section.blocks -%}
+    <div class="h-shift__rows" role="tabpanel" data-hs-panel="sh{{ forloop.index }}" {% unless forloop.index == s.default_tab %}hidden{% endunless %} {{ block.shopify_attributes }}>
+      <div class="h-shift__row"><b>Clock-In</b><span>{{ block.settings.in }}</span></div>
+      <div class="h-shift__row"><b>Clock-Out</b><span>{{ block.settings.out }}</span></div>
+      {%- if block.settings.rec != blank -%}<div class="h-shift__rec"><span>{{ block.settings.rec }}</span><a class="h-btn" href="{{ block.settings.rec_url | default: '/products/the-12-hour-stack' }}">{{ block.settings.rec_cta | default: 'Shop now' }}</a></div>{%- endif -%}
+    </div>
+    {%- endfor -%}
+    <p class="h-shift__note">{{ s.note }} {%- if s.link != blank -%} <a class="h-link" href="{{ s.link_url | default: '/products/clock-in#ingredients' }}">{{ s.link }}</a>{%- endif -%}</p>
+  </div>
+</div></section>
+{% schema %}
+{"name":"H Shift schedule","settings":[{"type":"text","id":"title","label":"Headline","default":"Built around your shift, not the clock."},{"type":"textarea","id":"text","label":"Text"},{"type":"range","id":"default_tab","label":"Preselected","min":1,"max":3,"step":1,"default":2},{"type":"text","id":"note","label":"Note","default":"Timing and caffeine details are on the label."},{"type":"text","id":"link","label":"Link","default":"See the full label"},{"type":"url","id":"link_url","label":"Link target"}],
+"blocks":[{"type":"s","name":"Shift","limit":3,"settings":[{"type":"text","id":"label","label":"Name","default":"Nights"},{"type":"textarea","id":"in","label":"Clock-In"},{"type":"textarea","id":"out","label":"Clock-Out"},{"type":"text","id":"rec","label":"Recommendation"},{"type":"text","id":"rec_cta","label":"Recommendation button"},{"type":"url","id":"rec_url","label":"Recommendation link"}]}],"presets":[{"name":"H Shift schedule"}]}
+{% endschema %}
+

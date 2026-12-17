@@ -1,0 +1,15 @@
+{%- assign s = section.settings -%}
+<section class="h-sec h-band h-promise" id="promise"><div class="t-pw h-promise__g">
+  <div class="h-seal" aria-hidden="true">{{ section.settings.seal | default: 90 }}<small>days</small></div>
+  <div>
+    <h2 class="h-h2">{{ s.title }}</h2>
+    <p class="h-body">{{ s.text }}</p>
+    {%- if s.link != blank -%}<a class="h-link" href="{{ s.link_url | default: '#' }}">{{ s.link }}</a>{%- endif -%}
+    {%- if s.s1 != blank -%}<ol class="h-steps"><li><b>1</b>{{ s.s1 }}</li><li><b>2</b>{{ s.s2 }}</li><li><b>3</b>{{ s.s3 }}</li></ol>{%- endif -%}
+    <p class="h-promise__fn">Results vary. See full terms.</p>
+  </div>
+</div></section>
+{% schema %}
+{"name":"H Shift Promise","settings":[{"type":"text","id":"seal","label":"Seal number (days)","default":"90"},{"type":"text","id":"title","label":"Headline","default":"The Shift Promise."},{"type":"textarea","id":"text","label":"Text","default":"Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. No hassle."},{"type":"text","id":"s1","label":"Step 1","default":"Take both daily for 60 days"},{"type":"text","id":"s2","label":"Step 2","default":"Not down 5 lbs?"},{"type":"text","id":"s3","label":"Step 3","default":"Email us for a full refund"},{"type":"text","id":"link","label":"Link","default":"Read the full terms"},{"type":"url","id":"link_url","label":"Link target"}],"presets":[{"name":"H Shift Promise"}]}
+{% endschema %}
+

@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}
+<section class="t-dark t-dark--top t-bft">
+  <div class="t-bft__card">
+    <h2 class="t-bft__title">{{ s.title }} <strong>{{ s.title_hl }}</strong></h2>
+    <div class="t-bft__rule"></div>
+    {%- for block in section.blocks -%}
+    <section class="t-bft__phase" {{ block.shopify_attributes }}>
+      <h3 class="t-bft__ph"><span class="t-bft__icon">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}</span>{{ block.settings.label }}</h3>
+      <ul class="t-bft__list">
+        {%- if block.settings.t1 != blank -%}<li>{%- if block.settings.m1 != blank -%}<span class="t-bft__mk">{{ block.settings.m1 }}</span>{%- endif -%}<span><span class="t-bft__t">{{ block.settings.t1 }}</span> {% if block.settings.x1 != blank %}<span class="t-bft__x">{{ block.settings.x1 }}</span>{% endif %}</span></li>{%- endif -%}
+        {%- if block.settings.t2 != blank -%}<li>{%- if block.settings.m2 != blank -%}<span class="t-bft__mk">{{ block.settings.m2 }}</span>{%- endif -%}<span><span class="t-bft__t">{{ block.settings.t2 }}</span> {% if block.settings.x2 != blank %}<span class="t-bft__x">{{ block.settings.x2 }}</span>{% endif %}</span></li>{%- endif -%}
+      </ul>
+    </section>
+    {%- endfor -%}
+  </div>
+  <p class="t-note" style="color:var(--p80)">Results vary. Individual experiences differ.</p>
+</section>
+{% schema %}
+{"name":"T Timeline","settings":[{"type":"text","id":"title","label":"Title","default":"What women on shift are"},{"type":"text","id":"title_hl","label":"Title (highlight)","default":"noticing"}],
+"blocks":[{"type":"ph","name":"Phase","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"bolt","label":"Bolt"},{"value":"flame","label":"Flame"},{"value":"star","label":"Star"},{"value":"heart","label":"Heart"}],"default":"bolt"},{"type":"text","id":"label","label":"Phase","default":"Week 1"},{"type":"text","id":"m1","label":"Marker 1"},{"type":"text","id":"t1","label":"Text 1"},{"type":"text","id":"x1","label":"Extra 1"},{"type":"text","id":"m2","label":"Marker 2"},{"type":"text","id":"t2","label":"Text 2"},{"type":"text","id":"x2","label":"Extra 2"}]}],"presets":[{"name":"T Timeline"}]}
+{% endschema %}
+

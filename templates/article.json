@@ -1,0 +1,5 @@
+{
+  "layout": "hs-tn",
+  "sections": {"main": {"type": "t-article", "settings": {}}},
+  "order": ["main"]
+}

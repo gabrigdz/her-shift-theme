@@ -1,0 +1,46 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+<header class="hs-hdr">
+  <div class="hs-wrap hs-hdr__in">
+    <div class="hs-hdr__l">
+      <button class="hs-ico hs-burger" data-hs-open="HsMenu" aria-label="Open menu">{% render 'hs-icon', name: 'menu' %}</button>
+      <nav class="hs-nav" aria-label="Main">
+        {%- if menu.links.size > 0 -%}
+          {%- for l in menu.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}<a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>{%- endfor -%}
+        {%- endif -%}
+      </nav>
+    </div>
+    <a href="{{ routes.root_url }}" class="hs-logo" aria-label="Her Shift home">
+      {%- if settings.hs_logo != blank -%}{{ settings.hs_logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'eager' }}{%- else -%}{{ settings.hs_logo_text }}<i></i>{%- endif -%}
+    </a>
+    <div class="hs-hdr__r">
+      <a class="hs-btn hs-btn--primary hs-btn--sm hs-hdr__cta" href="{{ section.settings.cta_url | default: '/products/the-12-hour-stack' }}">{{ section.settings.cta }}</a>
+      <a class="hs-ico" href="{{ routes.account_url }}" aria-label="Account">{% render 'hs-icon', name: 'user' %}</a>
+      <a class="hs-ico" href="{{ routes.cart_url }}" data-hs-open="HsCart" aria-label="Cart">{% render 'hs-icon', name: 'bag' %}<span class="hs-count" data-hs-count data-n="{{ cart.item_count }}">{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+<aside id="HsMenu" class="hs-drawer hs-drawer--l" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="hs-drawer__hd"><span class="hs-logo">{{ settings.hs_logo_text }}<i></i></span><button class="hs-ico" data-hs-close aria-label="Close menu">{% render 'hs-icon', name: 'close' %}</button></div>
+  <div class="hs-drawer__bd">
+    <nav class="hs-mnav" aria-label="Mobile">
+      {%- if menu.links.size > 0 -%}
+        {%- for l in menu.links -%}<a href="{{ l.url }}">{{ l.title }}{% render 'hs-icon', name: 'chev' %}</a>{%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}<a href="{{ block.settings.url | default: '#' }}">{{ block.settings.label }}<span style="width:22px;height:22px;display:inline-flex">{% render 'hs-icon', name: 'chev' %}</span></a>{%- endfor -%}
+      {%- endif -%}
+    </nav>
+    <div class="hs-mnav__cta"><a class="hs-btn hs-btn--primary hs-btn--block" href="{{ section.settings.cta_url | default: '/products/the-12-hour-stack' }}">{{ section.settings.cta }}</a>
+    <ul class="hs-trust"><li>{% render 'hs-icon', name: 'shield' %}{{ settings.hs_promise_title }}</li><li>{% render 'hs-icon', name: 'truck' %}Free shipping over ${{ settings.hs_free_ship }}</li></ul></div>
+  </div>
+</aside>
+{% schema %}
+{"name":"HS Header","settings":[
+{"type":"link_list","id":"menu","label":"Menu (optional, otherwise links below)"},
+{"type":"text","id":"cta","label":"Button","default":"Shop the Stack"},
+{"type":"url","id":"cta_url","label":"Button-Link"}],
+"blocks":[{"type":"link","name":"Link","settings":[{"type":"text","id":"label","label":"Text","default":"Shop"},{"type":"url","id":"url","label":"Link"}]}],
+"default":{"blocks":[{"type":"link","settings":{"label":"The 12-Hour Stack"}},{"type":"link","settings":{"label":"Clock-In"}},{"type":"link","settings":{"label":"Clock-Out"}},{"type":"link","settings":{"label":"Shift Promise"}},{"type":"link","settings":{"label":"FAQ"}}]}}
+{% endschema %}
+

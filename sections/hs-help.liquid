@@ -1,0 +1,23 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}">
+  <div class="hs-wrap hs-help">
+    <div class="hs-help__l">
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      <ul class="hs-help__cats">{%- for block in section.blocks -%}<li><a href="{{ block.settings.f_url | default: '#' }}">{{ block.settings.cat }}{% render 'hs-icon', name: 'chev' %}</a></li>{%- endfor -%}</ul>
+    </div>
+    <div class="hs-pgrid hs-pgrid--3">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <div {{ block.shopify_attributes }}>{%- render 'hs-product-card', product: b.product, tag: b.tag, sub: b.sub, pack: b.pack, f_title: b.f_title, f_price: b.f_price, f_compare: b.f_compare, f_url: b.f_url -%}</div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Help products","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"white","label":"White"},{"value":"cream","label":"Cream"}],"default":"white"},
+{"type":"text","id":"title","label":"Headline","default":"What do you need help with?"}],
+"blocks":[{"type":"product","name":"Product","settings":[{"type":"text","id":"cat","label":"Category","default":"Best sellers"},{"type":"product","id":"product","label":"Product"},{"type":"select","id":"pack","label":"Packshot","options":[{"value":"stack","label":"Stack"},{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"}],"default":"stack"},{"type":"text","id":"tag","label":"Badge"},{"type":"text","id":"sub","label":"Subline"},{"type":"text","id":"f_title","label":"Fallback title","default":"The 12-Hour Stack"},{"type":"text","id":"f_price","label":"Fallback price","default":"$84.00"},{"type":"text","id":"f_compare","label":"Fallback compare price"},{"type":"url","id":"f_url","label":"Fallback Link"}]}],
+"presets":[{"name":"HS Help products"}]}
+{% endschema %}
+

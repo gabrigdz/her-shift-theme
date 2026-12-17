@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}
+{%- assign real = 0 -%}{%- for block in section.blocks -%}{%- if block.settings.video != blank -%}{%- assign real = real | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if real > 0 or request.design_mode -%}
+<section class="t-dark t-dark--bot t-vid">
+  <h2 class="t-vid__heading">{{ s.h1 }} <strong>{{ s.h2 }}</strong> {{ s.h3 }}</h2>
+  <ul class="t-vid__cards">
+    {%- for block in section.blocks -%}{%- if block.settings.video == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+    <li class="t-vid__card" {{ block.shopify_attributes }}>
+      <div class="t-vid__label">{{ block.settings.label }}</div>
+      <div class="t-vid__media" data-t-play>
+        {%- if block.settings.video != blank -%}{{ block.settings.video | video_tag: playsinline: true, preload: 'none', image_size: '600x' }}{%- else -%}<span class="t-slot"></span>{%- endif -%}
+        <span class="t-vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      </div>
+    </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{%- endif -%}
+{% schema %}
+{"name":"T Video voices","settings":[{"type":"text","id":"h1","label":"Title part 1","default":"What hardworking women"},{"type":"text","id":"h2","label":"Highlight","default":"are"},{"type":"text","id":"h3","label":"Title part 3","default":"saying"}],
+"blocks":[{"type":"v","name":"Video","settings":[{"type":"text","id":"label","label":"Label","default":"TASTE"},{"type":"video","id":"video","label":"Video"},{"type":"text","id":"ph","label":"Placeholder","default":"UGC video slot"}]}],"presets":[{"name":"T Video voices"}]}
+{% endschema %}
+

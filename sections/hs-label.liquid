@@ -1,0 +1,27 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: 'label' }}">
+  <div class="hs-wrap hs-label">
+    <div class="hs-rv">{%- render 'hs-media', image: s.image, alt: s.title, ratio: '1/1', tone: 'cream', label: 'Supplement Facts label', icon: 'book' -%}</div>
+    <div class="hs-rv">
+      {%- if s.eyebrow != blank -%}<span class="hs-eyebrow" style="margin-bottom:12px">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="hs-lead" style="margin-top:14px">{{ s.text }}</p>{%- endif -%}
+      <ul class="hs-checks">{%- assign pts = s.points | split: '|' -%}{%- for p in pts -%}<li>{{ p | strip }}</li>{%- endfor -%}</ul>
+      {%- if s.cta != blank -%}<a class="hs-btn hs-btn--primary" href="{{ s.cta_url | default: '#ingredients' }}">{{ s.cta }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Image + text","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"white","label":"White"},{"value":"rose","label":"Rose"},{"value":"berry","label":"Berry"}],"default":"cream"},
+{"type":"text","id":"anchor","label":"Anchor ID","default":"label"},
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Full transparency"},
+{"type":"text","id":"title","label":"Headline","default":"Read the label. We want you to."},
+{"type":"textarea","id":"text","label":"Text","default":"You read charts all day. You should be able to read your supplement too."},
+{"type":"textarea","id":"points","label":"Points (separate with |)","default":"No proprietary blends | Every dose listed | Caffeine in mg on the label"},
+{"type":"text","id":"cta","label":"Button","default":"See the label"},
+{"type":"url","id":"cta_url","label":"Link"}],
+"presets":[{"name":"HS Image + text"}]}
+{% endschema %}
+

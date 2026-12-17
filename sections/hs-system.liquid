@@ -1,0 +1,53 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: 'how' }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">
+      {%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}
+    </div>
+    <div class="hs-sys">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- if b.kind == 'in' -%}{%- assign col = '#F2A93B' -%}{%- assign tone = 'gold' -%}{%- assign ic = 'sun' -%}{%- else -%}{%- assign col = '#9DB3A0' -%}{%- assign tone = 'sage' -%}{%- assign ic = 'moon' -%}{%- endif -%}
+        <article class="hs-sys__c hs-rv" {{ block.shopify_attributes }}>
+          <div class="hs-sys__band" style="background:{{ col }}"></div>
+          <div class="hs-sys__m">{%- render 'hs-media', image: b.image, alt: b.title, ratio: '16/11', tone: tone, pack: b.kind, label: b.title, class: 'hs-sys__img' -%}</div>
+          <div class="hs-sys__b">
+            <span class="hs-sys__time" style="color:var(--berry)">{% render 'hs-icon', name: ic %}{{ b.time }}</span>
+            <h3 class="hs-h3">{{ b.title }}</h3>
+            <p>{{ b.text }}</p>
+            {%- if b.points != blank -%}<ul class="hs-checks" style="margin:6px 0 14px">{%- assign pts = b.points | split: '|' -%}{%- for p in pts -%}<li>{{ p | strip }}</li>{%- endfor -%}</ul>{%- endif -%}
+            <a class="hs-btn {% if b.kind == 'in' %}hs-btn--gold{% else %}hs-btn--line{% endif %}" href="{{ b.url | default: '#' }}">{{ b.cta }}</a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if s.better != blank -%}
+    <div class="hs-better hs-rv"><p>{{ s.better }}</p><a class="hs-btn hs-btn--primary" href="{{ s.better_url | default: '/products/the-12-hour-stack' }}">{{ s.better_cta }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+<style>.hs-sys__m .hs-media{width:100%;border-radius:0}</style>
+{% schema %}
+{"name":"HS System","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"white","label":"White"},{"value":"rose","label":"Rose"}],"default":"cream"},
+{"type":"text","id":"anchor","label":"Anchor ID","default":"how"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"How it works"},
+{"type":"text","id":"title","label":"Headline","default":"Two steps. One for each end of your shift."},
+{"type":"text","id":"text","label":"Text"},
+{"type":"text","id":"better","label":"Bottom line","default":"Better together: The 12-Hour Stack"},
+{"type":"text","id":"better_cta","label":"Button","default":"Get the Stack"},
+{"type":"url","id":"better_url","label":"Link"}],
+"blocks":[{"type":"step","name":"Product card","settings":[
+{"type":"select","id":"kind","label":"Product","options":[{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"}],"default":"in"},
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"time","label":"Timing","default":"Before your shift"},
+{"type":"text","id":"title","label":"Title","default":"Clock-In"},
+{"type":"textarea","id":"text","label":"Text","default":"Made to start your shift with steady energy.*"},
+{"type":"text","id":"points","label":"Points (separate with |)"},
+{"type":"text","id":"cta","label":"Button","default":"Shop Clock-In"},
+{"type":"url","id":"url","label":"Link"}]}],
+"presets":[{"name":"HS System"}]}
+{% endschema %}
+

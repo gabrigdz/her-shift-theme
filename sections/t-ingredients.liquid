@@ -1,0 +1,31 @@
+{%- assign s = section.settings -%}
+<section class="t-dark t-bfi" id="ingredients">
+  <div class="t-bfi__wrap">
+    <h2 class="t-bfi__title">{{ s.title }} <strong class="t-hl">{{ s.title_hl }}</strong></h2>
+    <p class="t-bfi__sub">{{ s.sub }}</p>
+    {%- assign groups = '' -%}
+    {%- for block in section.blocks -%}{%- unless groups contains block.settings.group -%}{%- assign groups = groups | append: block.settings.group | append: '||' -%}{%- endunless -%}{%- endfor -%}
+    {%- assign gl = groups | split: '||' -%}
+    {%- for g in gl -%}
+    <div class="t-bfi__group">
+      <h3 class="t-bfi__gtitle">{{ g }}</h3>
+      <div class="t-bfi__grid">
+        {%- for block in section.blocks -%}{%- if block.settings.group == g -%}
+        <article class="t-bfi__card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}<span class="t-bfi__img">{{ block.settings.image | image_url: width: 200 | image_tag: alt: block.settings.name, loading: 'lazy' }}</span>{%- endif -%}
+          <span class="t-bfi__dose">{{ block.settings.dose }}</span>
+          <h4 class="t-bfi__name">{{ block.settings.name }}</h4>
+          <p class="t-bfi__text">{{ block.settings.text }}</p>
+        </article>
+        {%- endif -%}{%- endfor -%}
+      </div>
+    </div>
+    {%- endfor -%}
+    {%- if s.note != blank -%}<p class="t-note" style="color:var(--p80)">{{ s.note }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"T Ingredients","settings":[{"type":"text","id":"title","label":"Title","default":"The 8 ingredients that"},{"type":"text","id":"title_hl","label":"Highlight","default":"do the heavy lifting"},{"type":"text","id":"sub","label":"Subline","default":"Every dose shown. Nothing hidden."},{"type":"text","id":"note","label":"Footnote"}],
+"blocks":[{"type":"i","name":"Ingredient","settings":[{"type":"text","id":"group","label":"Group","default":"Boosts Metabolism"},{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"dose","label":"Dose","default":"500mg"},{"type":"text","id":"name","label":"Name","default":"Ingredient"},{"type":"text","id":"text","label":"Text","default":"What it does"}]}],"presets":[{"name":"T Ingredients"}]}
+{% endschema %}
+

@@ -1,0 +1,18 @@
+{%- assign s = section.settings -%}
+<section class="h-sec h-pain"><div class="t-pw">
+  <h2 class="h-h2 h-center">{{ s.title }}</h2>
+  <div class="h-pain__g">
+    <div class="h-pain__c h-pain__c--no">
+      <p class="h-pain__h">{{ s.no_title }}</p>
+      <ul>{%- assign xs = s.no | split: '|' -%}{%- for x in xs -%}<li><span class="h-pain__i">{% render 'hs-icon', name: 'x' %}</span>{{ x | strip }}</li>{%- endfor -%}</ul>
+    </div>
+    <div class="h-pain__c h-pain__c--yes">
+      <p class="h-pain__h">{{ s.yes_title }}</p>
+      <ul>{%- assign ys = s.yes | split: '|' -%}{%- for y in ys -%}<li><span class="h-pain__i">{% render 'hs-icon', name: 'check' %}</span>{{ y | strip }}</li>{%- endfor -%}</ul>
+    </div>
+  </div>
+  {%- if s.cta != blank -%}<div class="h-center" style="margin-top:40px"><a class="h-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a></div>{%- endif -%}
+</div></section>
+{% schema %}
+{"name":"H Pain checklist","settings":[{"type":"text","id":"title","label":"Headline","default":"Sound familiar?"},{"type":"text","id":"no_title","label":"Left title","default":"Your shift right now"},{"type":"textarea","id":"no","label":"Left points (separate with |)","default":"The 3am vending machine | The break room goodies, again | The healthy lunch you packed and never ate | The hour-10 crash | Scrubs that fit last year"},{"type":"text","id":"yes_title","label":"Right title","default":"Your shift with Her Shift"},{"type":"textarea","id":"yes","label":"Right points (separate with |)","default":"Steady energy from the start of your shift* | Fewer after-shift snack runs* | One plan for days, nights or both | 60 days to see it for yourself"},{"type":"text","id":"cta","label":"Button","default":"Get My 12-Hour Stack"},{"type":"url","id":"cta_url","label":"Button link"}],"presets":[{"name":"H Pain checklist"}]}
+{% endschema %}

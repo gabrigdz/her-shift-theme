@@ -1,0 +1,7 @@
+<section class="t-ibar"><div class="t-ibar__row"><div class="t-ibar__track">
+{%- assign items = section.settings.items | split: '|' -%}{%- for i in (1..1) -%}{%- for it in items -%}<span>{{ it | strip }}</span>{%- endfor -%}{%- endfor -%}
+</div></div></section>
+{% schema %}
+{"name":"T Ticker","settings":[{"type":"textarea","id":"items","label":"Items (separate with |)","default":"Made for hardworking women | Clock in. Feel like you. | Clean, steady energy | Supplements that fit your shift"}],"presets":[{"name":"T Ticker"}]}
+{% endschema %}
+

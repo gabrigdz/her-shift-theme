@@ -1,0 +1,17 @@
+{%- assign s = section.settings -%}
+<section class="t-why"><div class="t-pw">
+  <div class="t-why__hd"><h2>{{ s.title }}</h2><p>{{ s.text }}</p></div>
+  <div class="t-why__g">
+    {%- for block in section.blocks -%}
+    <div class="t-why__c" {{ block.shopify_attributes }}>
+      <div class="t-why__img">{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 700 | image_tag: alt: block.settings.title, loading: 'lazy' }}{%- else -%}<span class="t-slot"></span>{%- endif -%}</div>
+      <h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p>
+    </div>
+    {%- endfor -%}
+  </div>
+</div></section>
+{% schema %}
+{"name":"T Why","settings":[{"type":"text","id":"title","label":"Title","default":"Why Use Clock-In?"},{"type":"textarea","id":"text","label":"Text"}],
+"blocks":[{"type":"c","name":"Card","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"ph","label":"Placeholder","default":"Photo"},{"type":"text","id":"title","label":"Title","default":"Title"},{"type":"textarea","id":"text","label":"Text","default":"Text"}]}],"presets":[{"name":"T Why"}]}
+{% endschema %}
+

@@ -1,0 +1,24 @@
+{%- assign s = section.settings -%}
+<section class="hs-split bg-{{ s.bg }}">
+  <div class="hs-split__m">{%- render 'hs-media', image: s.image, alt: s.title, tone: 'rose', label: s.ph, icon: 'heart', sizes: '(min-width: 900px) 50vw, 100vw' -%}{%- if s.tag != blank -%}<span class="hs-split__tag">{{ s.tag }}</span>{%- endif -%}</div>
+  <div class="hs-split__b hs-rv">
+    {%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+    <h2 class="hs-h2">{{ s.title }}</h2>
+    <div class="hs-lead">{{ s.text }}</div>
+    {%- if s.cta != blank -%}<a class="hs-btn hs-btn--primary" href="{{ s.cta_url | default: '#' }}">{{ s.cta }}</a>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"HS Story","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"sage","label":"Sage"},{"value":"rose","label":"Rose"},{"value":"cream","label":"Cream"},{"value":"gold","label":"Light gold"}],"default":"sage"},
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"ph","label":"Placeholder text","default":"Photo: real woman after her shift"},
+{"type":"text","id":"tag","label":"Image tag"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Our story"},
+{"type":"text","id":"title","label":"Headline","default":"Made for the women who keep everything running"},
+{"type":"richtext","id":"text","label":"Text","default":"<p>Nurses, aides, cashiers, servers, moms. You give everyone your best hours. Her Shift started with one simple idea: the women who hold it all together deserve a plan built around their real day, not a gym schedule.</p>"},
+{"type":"text","id":"cta","label":"Button","default":"Our story"},
+{"type":"url","id":"cta_url","label":"Link"}],
+"presets":[{"name":"HS Story"}]}
+{% endschema %}
+

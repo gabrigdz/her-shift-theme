@@ -1,0 +1,24 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}">
+  <div class="hs-wrap">
+    <div class="hs-why__hd"><h2 class="hs-h2">{{ s.title }}</h2><p class="hs-lead">{{ s.text }}</p></div>
+    <div class="hs-why">
+      {%- assign tones = 'gold,rose,sage,rose' | split: ',' -%}
+      {%- for block in section.blocks -%}
+      <article class="hs-why__c" {{ block.shopify_attributes }}>
+        {%- render 'hs-media', image: block.settings.image, tone: tones[forloop.index0], icon: block.settings.icon, label: block.settings.ph, ratio: '4/3' -%}
+        <div class="hs-why__b"><h3 class="hs-h4">{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+      </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Why","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"white","label":"White"}],"default":"white"},
+{"type":"text","id":"title","label":"Headline","default":"Why the 12-Hour Stack?"},
+{"type":"textarea","id":"text","label":"Text"}],
+"blocks":[{"type":"c","name":"Card","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"ph","label":"Placeholder text","default":"Photo"},{"type":"select","id":"icon","label":"Placeholder icon","options":[{"value":"scale","label":"Scale"},{"value":"bolt","label":"Bolt"},{"value":"cookie","label":"Cookie"},{"value":"flame","label":"Flame"},{"value":"heart","label":"Heart"}],"default":"scale"},{"type":"text","id":"title","label":"Title","default":"Title"},{"type":"textarea","id":"text","label":"Text","default":"Text"}]}],
+"presets":[{"name":"HS Why"}]}
+{% endschema %}
+

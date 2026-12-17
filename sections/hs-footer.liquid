@@ -1,0 +1,53 @@
+<footer class="hs-ft">
+  <div class="hs-wrap">
+    <div class="hs-ft__top">
+      <div>
+        <a href="{{ routes.root_url }}" class="hs-logo hs-logo--rev">{{ settings.hs_logo_text }}<i></i></a>
+        <p class="hs-ft__story">{{ section.settings.story }}</p>
+        <div class="hs-news">
+          <b>{{ section.settings.news_title }}</b>
+          <p>{{ section.settings.news_text }}</p>
+          {%- form 'customer', id: 'HsNews' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter,her-shift">
+            {%- if form.posted_successfully? -%}<p style="color:#fff;font-weight:700;margin:0">You're on the list. Welcome to the shift.</p>{%- else -%}
+            <label class="hs-skip" for="HsNewsEmail">Email</label>
+            <input id="HsNewsEmail" type="email" name="contact[email]" placeholder="Your email" required autocomplete="email">
+            <button class="hs-btn hs-btn--gold" type="submit">{{ section.settings.news_btn }}</button>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+      <div class="hs-ft__cols">
+        {%- for block in section.blocks -%}
+          {%- assign m = linklists[block.settings.menu] -%}
+          <div {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.title }}</h3>
+            <ul>
+              {%- if m.links.size > 0 -%}{%- for l in m.links -%}<li><a href="{{ l.url }}">{{ l.title }}</a></li>{%- endfor -%}
+              {%- else -%}{%- assign items = block.settings.fallback | split: ',' -%}{%- for it in items -%}<li><a href="#">{{ it | strip }}</a></li>{%- endfor -%}{%- endif -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="hs-ft__legal">
+      <p>* {{ settings.hs_fda }}</p>
+      <p>{{ section.settings.legal }}</p>
+      <div class="hs-ft__bot">
+        <span>&copy; {{ 'now' | date: '%Y' }} Her Shift. All rights reserved.</span>
+        <span class="hs-pay">{%- for type in shop.enabled_payment_types limit: 7 -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</span>
+      </div>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{"name":"HS Footer","settings":[
+{"type":"textarea","id":"story","label":"Story line","default":"Made for the women who keep everything running."},
+{"type":"text","id":"news_title","label":"Newsletter title","default":"Join the shift."},
+{"type":"text","id":"news_text","label":"Newsletter Text","default":"Shift-friendly tips, early access and 10% off your first order."},
+{"type":"text","id":"news_btn","label":"Button","default":"Get 10% off"},
+{"type":"textarea","id":"legal","label":"Note (results/guarantee)","default":"Results vary. The Shift Promise is subject to full terms. [OFFEN: Rechtstext vom Anwalt]"}],
+"blocks":[{"type":"col","name":"Column","settings":[{"type":"text","id":"title","label":"Title","default":"Shop"},{"type":"link_list","id":"menu","label":"Menu"},{"type":"text","id":"fallback","label":"Placeholder links (comma separated)","default":"The 12-Hour Stack, Clock-In, Clock-Out"}]}],
+"default":{"blocks":[{"type":"col","settings":{"title":"Shop","fallback":"The 12-Hour Stack, Clock-In, Clock-Out, Subscribe & Save"}},{"type":"col","settings":{"title":"Her Shift","fallback":"Our Story, For Nurses, The Label, Reviews"}},{"type":"col","settings":{"title":"Help","fallback":"FAQ, Shift Promise, Shipping, Contact, Refund Policy, Terms"}}]}}
+{% endschema %}
+

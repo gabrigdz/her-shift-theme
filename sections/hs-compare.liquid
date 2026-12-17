@@ -1,0 +1,27 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">{%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}<h2 class="hs-h2">{{ s.title }}</h2></div>
+    <div class="hs-cmp hs-rv" role="table">
+      <div class="hs-cmp__r hs-cmp__hd" role="row"><div role="columnheader"></div><div role="columnheader">{{ s.us }}</div><div role="columnheader">{{ s.them }}</div></div>
+      {%- for block in section.blocks -%}
+      <div class="hs-cmp__r" role="row" {{ block.shopify_attributes }}>
+        <div role="cell">{{ block.settings.row }}</div>
+        <div role="cell">{%- if block.settings.us -%}<span class="hs-yes" aria-label="Yes">{% render 'hs-icon', name: 'check' %}</span>{%- else -%}<span class="hs-no" aria-label="No">{% render 'hs-icon', name: 'x' %}</span>{%- endif -%}</div>
+        <div role="cell">{%- if block.settings.them -%}<span class="hs-yes" aria-label="Yes">{% render 'hs-icon', name: 'check' %}</span>{%- else -%}<span class="hs-no" aria-label="No">{% render 'hs-icon', name: 'x' %}</span>{%- endif -%}</div>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Comparison","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"rose","label":"Rose"},{"value":"sage","label":"Sage"}],"default":"cream"},
+{"type":"text","id":"eyebrow","label":"Eyebrow"},
+{"type":"text","id":"title","label":"Headline","default":"We do things differently"},
+{"type":"text","id":"us","label":"Column 1","default":"Her Shift"},
+{"type":"text","id":"them","label":"Column 2","default":"Typical diets"}],
+"blocks":[{"type":"row","name":"Row","settings":[{"type":"text","id":"row","label":"Row","default":"Fits a 12-hour shift"},{"type":"checkbox","id":"us","label":"Her Shift","default":true},{"type":"checkbox","id":"them","label":"Other","default":false}]}],
+"presets":[{"name":"HS Comparison"}]}
+{% endschema %}
+

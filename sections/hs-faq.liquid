@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: 'faq' }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv"><h2 class="hs-h2">{{ s.title }}</h2>{%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}</div>
+    <div class="hs-faq">
+      {%- for block in section.blocks -%}
+        <details class="hs-acc" {{ block.shopify_attributes }} {% if forloop.first and s.open_first %}open{% endif %}><summary>{{ block.settings.q }}</summary><div class="hs-acc__b">{{ block.settings.a }}</div></details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS FAQ","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"white","label":"White"},{"value":"rose","label":"Rose"}],"default":"cream"},
+{"type":"text","id":"anchor","label":"Anchor ID","default":"faq"},
+{"type":"text","id":"title","label":"Headline","default":"Questions from the break room"},
+{"type":"text","id":"text","label":"Text"},
+{"type":"checkbox","id":"open_first","label":"First open","default":true}],
+"blocks":[{"type":"q","name":"Question","settings":[{"type":"text","id":"q","label":"Question","default":"Question"},{"type":"richtext","id":"a","label":"Answer","default":"<p>Answer</p>"}]}],
+"presets":[{"name":"HS FAQ"}]}
+{% endschema %}
+

@@ -1,0 +1,18 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">{%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}<h2 class="hs-h2">{{ s.title }}</h2></div>
+    <div class="hs-steps">
+      {%- for block in section.blocks -%}<div class="hs-step hs-rv" {{ block.shopify_attributes }}><span class="hs-step__n">{{ forloop.index }}</span><h3 class="hs-h4">{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>{%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Steps","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"rose","label":"Rose"},{"value":"white","label":"White"},{"value":"sage","label":"Sage"}],"default":"cream"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"How to use"},
+{"type":"text","id":"title","label":"Headline","default":"Three steps. Zero extra work."}],
+"blocks":[{"type":"st","name":"Step","settings":[{"type":"text","id":"title","label":"Title","default":"Step"},{"type":"textarea","id":"text","label":"Text","default":"Text"}]}],
+"presets":[{"name":"HS Steps"}]}
+{% endschema %}
+

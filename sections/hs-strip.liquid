@@ -1,0 +1,13 @@
+<div class="hs-strip {% if section.settings.style == 'gold' %}hs-strip--gold{% elsif section.settings.style == 'ink' %}hs-neg{% endif %}" aria-label="{{ section.settings.items | escape }}">
+  <div class="hs-strip__t">
+    {%- assign items = section.settings.items | split: '|' -%}
+    {%- for it in items -%}<span>{{ it | strip }}</span>{%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{"name":"HS Ticker","settings":[
+{"type":"select","id":"style","label":"Style","options":[{"value":"berry","label":"Berry"},{"value":"gold","label":"Gold"},{"value":"ink","label":"Dark (negation)"}],"default":"berry"},
+{"type":"textarea","id":"items","label":"Items (separate with |)","default":"Made for 12s | Before your shift | After your shift | It's not your fault | Nutrition for hardworking women"}],
+"presets":[{"name":"HS Ticker"}]}
+{% endschema %}
+

@@ -1,0 +1,27 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec">
+  <div class="hs-wrap">
+    <div class="hs-sub hs-rv">
+      <div class="hs-sub__b">
+        <h2 class="hs-h2">{{ s.title }}</h2>
+        <ul class="hs-sub__ic">
+          {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><span class="c">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}</span>{{ block.settings.text }}</li>{%- endfor -%}
+        </ul>
+        <a class="hs-btn hs-btn--primary" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a>
+        {%- if s.note != blank -%}<p class="hs-small">{{ s.note }}</p>{%- endif -%}
+      </div>
+      <div class="hs-sub__m">{%- render 'hs-media', image: s.image, alt: s.title, tone: 'rose', pack: 'trio', label: 'Subscribe & Save' -%}</div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Subscription block","settings":[
+{"type":"text","id":"title","label":"Headline","default":"Save 15% with your shift on repeat"},
+{"type":"text","id":"cta","label":"Button","default":"Subscribe & Save"},
+{"type":"url","id":"cta_url","label":"Link"},
+{"type":"text","id":"note","label":"Note","default":"Pause, skip or cancel anytime. Vacation, schedule change, new unit: you're in control."},
+{"type":"image_picker","id":"image","label":"Image"}],
+"blocks":[{"type":"perk","name":"Benefit","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"dollar","label":"Dollar"},{"value":"truck","label":"Shipping"},{"value":"gift","label":"Gift"},{"value":"pause","label":"Pause"},{"value":"repeat","label":"Subscription"},{"value":"heart","label":"Heart"}],"default":"dollar"},{"type":"text","id":"text","label":"Text","default":"15% off every order"}]}],
+"presets":[{"name":"HS Subscription block"}]}
+{% endschema %}
+

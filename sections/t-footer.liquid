@@ -1,0 +1,36 @@
+<footer class="t-ft">
+  <div class="t-pw">
+    <div class="t-ft__top">
+      <div>
+        <p class="t-ft__h">{{ section.settings.title }}</p>
+        <p class="t-ft__sub">{{ section.settings.text }}</p>
+        {%- form 'customer', class: 't-ft__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter,her-shift">
+          {%- if form.posted_successfully? -%}<p>You're on the list.</p>{%- else -%}
+          <label class="t-skip" for="TFtEmail">Email</label><input id="TFtEmail" type="email" name="contact[email]" placeholder="Your email" required autocomplete="email"><button type="submit">{{ section.settings.btn }}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+      <div class="t-ft__cols">
+        {%- for block in section.blocks -%}
+          {%- assign m = linklists[block.settings.menu] -%}
+          <div {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><ul>
+          {%- if m.links.size > 0 -%}{%- for l in m.links -%}<li><a href="{{ l.url }}">{{ l.title }}</a></li>{%- endfor -%}
+          {%- else -%}{%- assign items = block.settings.fallback | split: ',' -%}{%- for it in items -%}<li><a href="#">{{ it | strip }}</a></li>{%- endfor -%}{%- endif -%}
+          </ul></div>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="t-ft__legal">
+      <p>* {{ settings.hs_fda }}</p>
+      <p>Results vary. The Shift Promise is subject to full terms.</p>
+      <div class="t-ft__bot"><span>&copy; {{ 'now' | date: '%Y' }} Her Shift</span><span class="t-ft__pay">{%- for type in shop.enabled_payment_types limit: 7 -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</span></div>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{"name":"T Footer","settings":[{"type":"text","id":"title","label":"Title","default":"Join the shift"},{"type":"text","id":"text","label":"Text","default":"Shift-friendly tips and early access"},{"type":"text","id":"btn","label":"Button","default":"Sign up"}],
+"blocks":[{"type":"c","name":"Column","settings":[{"type":"text","id":"title","label":"Title","default":"Shop"},{"type":"link_list","id":"menu","label":"Menu"},{"type":"text","id":"fallback","label":"Placeholder","default":"Clock-In, Clock-Out, The 12-Hour Stack"}]}],
+"default":{"blocks":[{"type":"c","settings":{"title":"Shop","fallback":"Clock-In, Clock-Out, The 12-Hour Stack"}},{"type":"c","settings":{"title":"Her Shift","fallback":"Our Story, Reviews, For Nurses"}},{"type":"c","settings":{"title":"Help","fallback":"FAQ, Shift Promise, Shipping, Contact"}}]}}
+{% endschema %}
+

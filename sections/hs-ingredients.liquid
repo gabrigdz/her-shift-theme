@@ -1,0 +1,40 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: 'ingredients' }}">
+  <div class="hs-wrap" data-hs-tabs>
+    <div class="hs-head hs-rv">{%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}<h2 class="hs-h2">{{ s.title }}</h2>{%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}</div>
+    {%- assign groups = '' -%}
+    {%- for block in section.blocks -%}{%- unless groups contains block.settings.group -%}{%- assign groups = groups | append: block.settings.group | append: '||' -%}{%- endunless -%}{%- endfor -%}
+    {%- assign gl = groups | split: '||' -%}
+    {%- if s.layout != 'grid' -%}<div class="hs-ing__tabs" role="tablist">
+      {%- for g in gl -%}<button role="tab" data-hs-tab="g{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ g }}</button>{%- endfor -%}
+    </div>
+    {%- endif -%}
+    {%- assign tints = '#FBE9C8,#F6E1DC,#E3EBE3' | split: ',' -%}
+    {%- for g in gl -%}
+      {%- assign gi = forloop.index0 -%}
+      {%- if s.layout == 'grid' -%}<p class="hs-ing__g">{{ g }}</p>{%- endif -%}<div class="hs-ing__grid" data-hs-panel="g{{ forloop.index }}" {% unless s.layout == 'grid' or forloop.first %}hidden{% endunless %}>
+        {%- for block in section.blocks -%}{%- if block.settings.group == g -%}
+          <div class="hs-ing" {{ block.shopify_attributes }}>
+            <span class="hs-ing__b" style="background:{{ tints[gi] | default: '#F6E1DC' }}">{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 160 | image_tag: alt: block.settings.name, style: 'width:100%;height:100%;object-fit:cover;border-radius:50%' }}{%- else -%}{{ block.settings.name | slice: 0 }}{%- endif -%}</span>
+            <span class="hs-ing__n">{{ block.settings.name }}</span>
+            {%- if block.settings.dose != blank -%}<span class="hs-ing__d">{{ block.settings.dose }}</span>{%- endif -%}
+            {%- if block.settings.what != blank -%}<span class="hs-ing__x">{{ block.settings.what }}</span>{%- endif -%}
+          </div>
+        {%- endif -%}{%- endfor -%}
+      </div>
+    {%- endfor -%}
+    {%- if s.note != blank -%}<p class="hs-small hs-center" style="margin-top:22px">{{ s.note }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"HS Ingredients","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"rose","label":"Rose"},{"value":"sage","label":"Sage"},{"value":"white","label":"White"},{"value":"berry","label":"Berry"}],"default":"cream"},
+{"type":"select","id":"layout","label":"Layout","options":[{"value":"tabs","label":"Tabs"},{"value":"grid","label":"All groups stacked"}],"default":"tabs"},{"type":"text","id":"anchor","label":"Anchor ID","default":"ingredients"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Every dose listed"},
+{"type":"text","id":"title","label":"Headline","default":"The 12 ingredients doing the heavy lifting"},
+{"type":"text","id":"text","label":"Text"},
+{"type":"text","id":"note","label":"Footnote","default":"Full Supplement Facts on every pack."}],
+"blocks":[{"type":"ing","name":"Ingredient","settings":[{"type":"text","id":"group","label":"Group (tab)","default":"Kills Cravings"},{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"name","label":"Name","default":"Ingredient"},{"type":"text","id":"dose","label":"Dose"},{"type":"text","id":"what","label":"Short explanation"}]}],
+"presets":[{"name":"HS Ingredients"}]}
+{% endschema %}
+

@@ -1,0 +1,37 @@
+{%- assign s = section.settings -%}
+<section class="t-help"><div class="t-pw t-help__g" data-hs-tabs>
+  <div><h2 class="t-help__h">{{ s.title }}</h2>
+    <div class="t-help__tabs" role="tablist">
+      {%- assign cats = '' -%}
+      {%- for block in section.blocks -%}{%- unless cats contains block.settings.cat -%}{%- assign cats = cats | append: block.settings.cat | append: '||' -%}{%- endunless -%}{%- endfor -%}
+      {%- assign cl = cats | split: '||' -%}
+      {%- for c in cl -%}<button role="tab" data-hs-tab="c{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ c }}</button>{%- endfor -%}
+    </div>
+  </div>
+  <div>
+    {%- for c in cl -%}
+    <div class="t-help__panel" data-hs-panel="c{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
+      {%- for block in section.blocks -%}{%- if block.settings.cat == c -%}{%- assign b = block.settings -%}
+      <div class="t-pc" {{ block.shopify_attributes }}>
+        {%- if b.product != blank -%}
+          <a class="t-pc__m" href="{{ b.product.url }}">{%- if b.tag != blank -%}<span class="t-pc__tag">{{ b.tag }}</span>{%- endif -%}{%- if b.product.featured_image -%}{{ b.product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: b.product.title }}{%- else -%}{%- render 't-pack', kind: b.pack -%}{%- endif -%}</a>
+          <a class="t-pc__t" href="{{ b.product.url }}">{{ b.product.title }}</a><span class="t-pc__s">{{ b.sub }}</span>
+          <span class="t-pc__p">{{ b.product.price | money }}{% if b.product.compare_at_price > b.product.price %}<s>{{ b.product.compare_at_price | money }}</s>{% endif %}</span>
+          <button class="t-atc" data-hs-add="{{ b.product.selected_or_first_available_variant.id }}">Add to cart</button>
+        {%- else -%}
+          <a class="t-pc__m" href="{{ b.url | default: '#' }}">{%- if b.tag != blank -%}<span class="t-pc__tag">{{ b.tag }}</span>{%- endif -%}{%- render 't-pack', kind: b.pack -%}</a>
+          <a class="t-pc__t" href="{{ b.url | default: '#' }}">{{ b.f_title }}</a><span class="t-pc__s">{{ b.sub }}</span>
+          <span class="t-pc__p">{{ b.f_price }}{% if b.f_compare != blank %}<s>{{ b.f_compare }}</s>{% endif %}</span>
+          <a class="t-atc" href="{{ b.url | default: '#' }}">Learn more</a>
+        {%- endif -%}
+      </div>
+      {%- endif -%}{%- endfor -%}
+    </div>
+    {%- endfor -%}
+  </div>
+</div></section>
+{% schema %}
+{"name":"T Help tabs","settings":[{"type":"text","id":"title","label":"Title","default":"What do you need help with?"}],
+"blocks":[{"type":"p","name":"Product","settings":[{"type":"text","id":"cat","label":"Category","default":"Best Sellers"},{"type":"product","id":"product","label":"Product"},{"type":"select","id":"pack","label":"Packshot","options":[{"value":"stack","label":"Stack"},{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"}],"default":"stack"},{"type":"text","id":"tag","label":"Badge"},{"type":"text","id":"sub","label":"Subline"},{"type":"text","id":"f_title","label":"Fallback title","default":"The 12-Hour Stack"},{"type":"text","id":"f_price","label":"Fallback price","default":"$84.00"},{"type":"text","id":"f_compare","label":"Fallback compare price"},{"type":"url","id":"url","label":"Fallback Link"}]}],"presets":[{"name":"T Help tabs"}]}
+{% endschema %}
+

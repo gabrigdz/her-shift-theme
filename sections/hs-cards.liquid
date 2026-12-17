@@ -1,0 +1,40 @@
+{%- assign s = section.settings -%}
+{%- assign n = section.blocks.size -%}{%- if n > 4 -%}{%- assign n = 4 -%}{%- endif -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: section.id }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">
+      {%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}
+    </div>
+    <div class="hs-cards hs-cards--{{ n }}">
+      {%- for block in section.blocks -%}
+        <div class="hs-card hs-rv" {{ block.shopify_attributes }}>
+          <div class="hs-card__i" style="background:{{ block.settings.tint }}">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}</div>
+          {%- if block.settings.title != blank -%}<h3 class="hs-h4">{{ block.settings.title }}</h3>{%- endif -%}
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.note != blank -%}<p class="hs-note hs-rv">{{ s.note }}</p>{%- endif -%}
+    {%- if s.cta != blank -%}<div class="hs-center" style="margin-top:28px"><a class="hs-btn hs-btn--primary" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a></div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"HS Cards","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"rose","label":"Rose"},{"value":"cream","label":"Cream"},{"value":"white","label":"White"},{"value":"sage","label":"Sage"},{"value":"gold","label":"Light gold"}],"default":"rose"},
+{"type":"text","id":"anchor","label":"Anchor ID"},
+{"type":"text","id":"eyebrow","label":"Eyebrow"},
+{"type":"text","id":"title","label":"Headline","default":"It's not you. It's the shift."},
+{"type":"text","id":"text","label":"Text"},
+{"type":"text","id":"note","label":"Closing line","default":"You didn't do anything wrong. You just never had a system built for your life."},
+{"type":"text","id":"cta","label":"Button"},
+{"type":"url","id":"cta_url","label":"Button-Link"}],
+"blocks":[{"type":"card","name":"Card","settings":[
+{"type":"select","id":"icon","label":"Icon","options":[{"value":"heart","label":"Heart"},{"value":"moon","label":"Moon"},{"value":"cookie","label":"Cookie"},{"value":"flame","label":"Flame"},{"value":"bolt","label":"Bolt"},{"value":"muscle","label":"Muscle"},{"value":"coffee","label":"Coffee"},{"value":"clock","label":"Clock"},{"value":"scrubs","label":"Scrubs"},{"value":"brain","label":"Focus"},{"value":"leaf","label":"Leaf"},{"value":"shield","label":"Shield"},{"value":"scale","label":"Scale"}],"default":"heart"},
+{"type":"color","id":"tint","label":"Icon background","default":"#F6E1DC"},
+{"type":"text","id":"title","label":"Title"},
+{"type":"textarea","id":"text","label":"Text","default":"Text"}]}],
+"presets":[{"name":"HS Cards"}]}
+{% endschema %}
+

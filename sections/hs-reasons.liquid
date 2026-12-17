@@ -1,0 +1,37 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">
+      {%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}
+    </div>
+    <div class="hs-reasons">
+      {%- assign tones = 'rose,sage,gold,rose,sage,gold' | split: ',' -%}
+      {%- for block in section.blocks -%}
+        <article class="hs-reason hs-rv" {{ block.shopify_attributes }}>
+          <div class="hs-reason__m">{%- render 'hs-media', image: block.settings.image, alt: block.settings.title, tone: tones[forloop.index0], label: block.settings.ph, icon: block.settings.icon -%}</div>
+          <div class="hs-reason__b">
+            <span class="hs-reason__n">{{ s.label }} {{ forloop.index }}</span>
+            <h3 class="hs-h3">{{ block.settings.title }}</h3>
+            <div>{{ block.settings.text }}</div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if s.cta != blank -%}<div class="hs-center" style="margin-top:32px"><a class="hs-btn hs-btn--primary" href="{{ s.cta_url | default: '#top' }}">{{ s.cta }}</a></div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"HS Reasons","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"rose","label":"Rose"},{"value":"white","label":"White"}],"default":"rose"},
+{"type":"text","id":"eyebrow","label":"Eyebrow"},
+{"type":"text","id":"title","label":"Headline","default":"Why the weight shows up on shift"},
+{"type":"text","id":"text","label":"Text"},
+{"type":"text","id":"label","label":"Label","default":"Reason"},
+{"type":"text","id":"cta","label":"Button"},
+{"type":"url","id":"cta_url","label":"Link"}],
+"blocks":[{"type":"r","name":"Reason","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"ph","label":"Placeholder text","default":"Photo"},{"type":"select","id":"icon","label":"Placeholder icon","options":[{"value":"moon","label":"Moon"},{"value":"cookie","label":"Cookie"},{"value":"coffee","label":"Coffee"},{"value":"clock","label":"Clock"},{"value":"scrubs","label":"Scrubs"},{"value":"heart","label":"Heart"}],"default":"moon"},{"type":"text","id":"title","label":"Title","default":"Reason"},{"type":"richtext","id":"text","label":"Text","default":"<p>Text</p>"}]}],
+"presets":[{"name":"HS Reasons"}]}
+{% endschema %}
+

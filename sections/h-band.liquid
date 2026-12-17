@@ -1,0 +1,10 @@
+{%- assign s = section.settings -%}
+<section class="h-sec h-band"><div class="t-pw h-center">
+  <h2 class="h-h2">{{ s.title }}{% if s.dot %}<i class="h-dot" aria-hidden="true"></i>{% endif %}</h2>
+  {%- if s.text != blank -%}<p class="h-body">{{ s.text }}</p>{%- endif -%}
+  {%- if s.cta != blank -%}<a class="h-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a>{%- endif -%}
+</div></section>
+{% schema %}
+{"name":"H Raspberry band","settings":[{"type":"text","id":"title","label":"Headline","default":"Nobody thanks you for the 12 hours. We do"},{"type":"checkbox","id":"dot","label":"Lime dot at the end","default":true},{"type":"textarea","id":"text","label":"Text"},{"type":"text","id":"cta","label":"Button"},{"type":"url","id":"cta_url","label":"Button-Link"}],"presets":[{"name":"H Raspberry band"}]}
+{% endschema %}
+

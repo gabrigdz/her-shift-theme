@@ -1,0 +1,24 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+<header class="t-hdr">
+  <div class="t-pw t-hdr__in">
+    <div class="t-hdr__l"><nav class="t-hdr__nav" aria-label="Main">{%- for l in menu.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}</nav></div>
+    <a href="{{ routes.root_url }}" class="t-logo" aria-label="Her Shift">{{ settings.hs_logo_text | default: 'her shift' }}<i></i></a>
+    <div class="t-hdr__r">
+      <div class="t-hdr__links"><a href="{{ section.settings.contact_url | default: '/pages/contact' }}">Contact</a></div>
+      <a href="{{ routes.account_url }}" aria-label="Account">{% render 'hs-icon', name: 'user' %}</a>
+      <a href="{{ routes.cart_url }}" data-hs-open="HsCart" aria-label="Cart">{% render 'hs-icon', name: 'bag' %}<span class="t-count" data-hs-count data-n="{{ cart.item_count }}">{{ cart.item_count }}</span></a>
+      <button class="t-burger" data-hs-open="HsMenu" aria-label="Open menu">{% render 'hs-icon', name: 'menu' %}</button>
+    </div>
+  </div>
+</header>
+<aside id="HsMenu" class="hs-drawer hs-drawer--r" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="hs-drawer__hd"><span class="t-logo">{{ settings.hs_logo_text | default: 'her shift' }}<i></i></span><button class="hs-ico" data-hs-close aria-label="Close menu">{% render 'hs-icon', name: 'close' %}</button></div>
+  <div class="hs-drawer__bd">
+    <nav class="hs-mnav">{%- for l in menu.links -%}<a href="{{ l.url }}">{{ l.title }}{% render 'hs-icon', name: 'chev' %}</a>{%- endfor -%}</nav>
+    <div class="hs-mnav__cta"><a class="hs-btn" href="/products/the-12-hour-stack">Shop the 12-Hour Stack</a></div>
+  </div>
+</aside>
+{% schema %}
+{"name":"T Header","settings":[{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},{"type":"url","id":"contact_url","label":"Contact link"}]}
+{% endschema %}
+

@@ -1,0 +1,9 @@
+<section class="hs-stats">
+  <div class="hs-wrap hs-stats__g">
+    {%- for block in section.blocks -%}<div class="hs-stat" {{ block.shopify_attributes }}><b>{{ block.settings.n }}</b><span>{{ block.settings.t }}</span></div>{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{"name":"HS Stats","blocks":[{"type":"s","name":"Number","settings":[{"type":"text","id":"n","label":"Number (verified facts only)","default":"12"},{"type":"text","id":"t","label":"Text","default":"active ingredients"}]}],"presets":[{"name":"HS Stats"}]}
+{% endschema %}
+

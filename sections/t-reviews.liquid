@@ -1,0 +1,37 @@
+{%- assign s = section.settings -%}
+{%- assign real = 0 -%}{%- for block in section.blocks -%}{%- if block.settings.quote != blank -%}{%- assign real = real | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if real > 0 or request.design_mode -%}
+<section class="t-bfr" id="reviews">
+  <div class="t-bfr__wrap">
+    <div class="t-bfr__head">
+      {%- if s.badge != blank -%}<span class="t-bfr__badge"><span class="t-st">★★★★★</span>{{ s.badge }}</span>{%- endif -%}
+      <h2 class="t-bfr__title">{{ s.title }}</h2>
+    </div>
+    <div class="t-bfr__track" id="TBfr-{{ section.id }}">
+      {%- for block in section.blocks -%}{%- assign b = block.settings -%}
+      {%- assign slot = false -%}{%- if b.quote == blank -%}{%- assign slot = true -%}{%- unless request.design_mode -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+      <div class="t-bfr__pair {% if slot %}t-bfr__slot{% endif %}" {{ block.shopify_attributes }}>
+        <div class="t-bfr__media {% if b.wide %}t-bfr__media--wide{% endif %}" data-t-play>
+          {%- if b.video != blank -%}{{ b.video | video_tag: playsinline: true, preload: 'none', image_size: '600x' }}
+          {%- elsif b.image != blank -%}{{ b.image | image_url: width: 900 | image_tag: alt: b.headline, loading: 'lazy' }}
+          {%- else -%}<span class="t-slot"></span>{%- endif -%}
+          {%- if b.result != blank -%}<span class="t-bfr__result">{{ b.result }}</span>{%- endif -%}
+        </div>
+        <div class="t-bfr__card">
+          <div class="t-bfr__cstars">{% unless slot %}★★★★★{% endunless %}</div>
+          <h3 class="t-bfr__ctitle">{{ b.headline }}</h3>
+          <p class="t-bfr__body">{{ b.quote }}</p>
+          <p class="t-bfr__author">{{ b.name }}{% unless slot %}<span class="t-bfr__ver">{% render 'hs-icon', name: 'verified' %}Verified buyer</span>{% endunless %}</p>
+        </div>
+      </div>
+      {%- endfor -%}
+    </div>
+    <div class="t-bfr__nav"><button data-hs-scroll="prev" aria-controls="TBfr-{{ section.id }}" aria-label="Previous reviews">‹</button><button data-hs-scroll="next" aria-controls="TBfr-{{ section.id }}" aria-label="Next reviews">›</button></div>
+    <p class="t-note">Results vary.</p>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{"name":"T Reviews","settings":[{"type":"text","id":"badge","label":"Badge (real number only)"},{"type":"text","id":"title","label":"Title","default":"Trusted by hardworking women who finally feel like themselves again"}],
+"blocks":[{"type":"r","name":"Review","settings":[{"type":"checkbox","id":"wide","label":"Wide image (before/after)","default":false},{"type":"image_picker","id":"image","label":"Image"},{"type":"video","id":"video","label":"Video"},{"type":"text","id":"result","label":"Result badge"},{"type":"text","id":"headline","label":"Heading","default":"6-Week Check-In"},{"type":"textarea","id":"quote","label":"Quote (real only)"},{"type":"text","id":"name","label":"Name, job"}]}],"presets":[{"name":"T Reviews"}]}
+{% endschema %}
+

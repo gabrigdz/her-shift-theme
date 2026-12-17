@@ -1,0 +1,10 @@
+<article class="h-sec"><div class="t-pw p-narrow">
+  <p class="p-post__d">{{ article.published_at | date: '%B %-d, %Y' }}</p>
+  <h1 class="h-h1">{{ article.title }}</h1>
+  {%- if article.image -%}<div class="p-art__img">{{ article.image | image_url: width: 1400 | image_tag: alt: article.title }}</div>{%- endif -%}
+  <div class="p-rte">{{ article.content }}</div>
+  <a class="h-link" href="{{ blog.url }}" style="display:inline-block;margin-top:32px">Back to {{ blog.title }}</a>
+</div></article>
+{% schema %}
+{"name":"T Article","settings":[]}
+{% endschema %}

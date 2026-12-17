@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<section class="h-hero"><div class="t-pw h-hero__g">
+  <div>
+    {%- if s.eyebrow != blank -%}<p class="h-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    <h1 class="h-h1">{{ s.title }}</h1>
+    <p class="h-body h-sub">{{ s.sub }}</p>
+    <div class="h-ctas">
+      <a class="h-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a>
+      {%- if s.link != blank -%}<a class="h-link" href="{{ s.link_url | default: '#how' }}">{{ s.link }}</a>{%- endif -%}
+    </div>
+    <ul class="h-trust">
+      {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}{{ block.settings.text }}</li>{%- endfor -%}
+    </ul>
+  </div>
+  <div class="h-hero__img">
+    {%- if s.image != blank -%}{{ s.image | image_url: width: 1400 | image_tag: alt: s.image.alt, fetchpriority: 'high', sizes: '(min-width: 900px) 50vw, 100vw', widths: '600,900,1200,1400' }}{%- else -%}
+    <div class="h-tc" role="img" aria-label="Example night shift with Her Shift: Clock-In before the shift, Clock-Out for the 3am craving">
+      <div class="h-tc__head"><span class="h-tc__brand">her shift<i></i></span><span>{{ s.tc_shift }}</span></div>
+      <ol class="h-tc__rows">
+        <li><span class="h-tc__punch"></span><span class="h-tc__txt"><b>{{ s.tc1 }}</b><span>Clock-In</span></span><span class="h-tc__time">{{ s.tc1_time }}</span></li>
+        <li><span class="h-tc__punch"></span><span class="h-tc__txt"><b>{{ s.tc2 }}</b><span>Clock-Out</span></span><span class="h-tc__time">{{ s.tc2_time }}</span></li>
+        <li><span class="h-tc__punch h-tc__punch--open"></span><span class="h-tc__txt"><b>{{ s.tc3 }}</b><span>{{ s.tc3_sub }}</span></span><span class="h-tc__time">{{ s.tc3_time }}</span></li>
+      </ol>
+    </div>
+    {%- endif -%}
+  </div>
+</div></section>
+{% schema %}
+{"name":"H Hero","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Nutrition for hardworking women"},
+{"type":"text","id":"title","label":"Headline","default":"Your shift is hard enough."},
+{"type":"textarea","id":"sub","label":"Text","default":"You carry everyone else all day. Her Shift is the system for the part nobody built for you: before your shift, and after."},
+{"type":"text","id":"cta","label":"Button","default":"Get The 12-Hour Stack"},
+{"type":"url","id":"cta_url","label":"Button-Link"},
+{"type":"text","id":"link","label":"Second link","default":"How it works"},
+{"type":"url","id":"link_url","label":"Second link (target)"},
+{"type":"image_picker","id":"image","label":"Image (woman in scrubs in the break room)"},{"type":"header","content":"Time card (without image)"},{"type":"text","id":"tc_shift","label":"Shift","default":"Night shift · 7p–7a"},{"type":"text","id":"tc1","label":"Row 1","default":"Before your shift"},{"type":"text","id":"tc1_time","label":"Time 1","default":"6:45p"},{"type":"text","id":"tc2","label":"Row 2","default":"The 3am craving"},{"type":"text","id":"tc2_time","label":"Time 2","default":"3:00a"},{"type":"text","id":"tc3","label":"Row 3","default":"Home"},{"type":"text","id":"tc3_sub","label":"Row 3 subline","default":"You did it again"},{"type":"text","id":"tc3_time","label":"Time 3","default":"7:15a"}],
+"blocks":[{"type":"t","name":"Trust point","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"shield","label":"Shield"},{"value":"check","label":"Check"},{"value":"clock","label":"Clock"},{"value":"heart","label":"Heart"},{"value":"bolt","label":"Bolt"},{"value":"cookie","label":"Cookie"},{"value":"flame","label":"Flame"}],"default":"shield"},{"type":"text","id":"text","label":"Text","default":"60-day Shift Promise"}]}],
+"presets":[{"name":"H Hero"}]}
+{% endschema %}
+

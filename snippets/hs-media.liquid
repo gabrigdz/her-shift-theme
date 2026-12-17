@@ -1,0 +1,23 @@
+{%- comment -%}
+Image or branded placeholder.
+Params: image, alt, sizes, ratio (css aspect-ratio), class, tone (rose|sage|gold|berry|cream), pack (in|out|stack|trio), label, icon, loading, priority
+{%- endcomment -%}
+<div class="hs-media {{ class }}"{% if ratio != blank %} style="aspect-ratio:{{ ratio }}"{% endif %}>
+{%- if image != blank -%}
+  {%- assign ld = loading | default: 'lazy' -%}
+  {%- if priority -%}
+    {{ image | image_url: width: 1800 | image_tag: alt: alt, sizes: sizes, widths: '400,600,800,1000,1400,1800', fetchpriority: 'high', loading: 'eager' }}
+  {%- else -%}
+    {{ image | image_url: width: 1800 | image_tag: alt: alt, sizes: sizes, widths: '400,600,800,1000,1400,1800', loading: ld }}
+  {%- endif -%}
+{%- else -%}
+  <div class="hs-ph hs-ph--{{ tone | default: 'rose' }}">
+    {%- if pack != blank -%}
+      {%- render 'hs-pack', kind: pack, label: label -%}
+    {%- else -%}
+      {%- assign ic = icon | default: 'camera' -%}<span class="hs-ph__i">{%- render 'hs-icon', name: ic -%}</span>
+      {%- if label != blank -%}<span>{{ label }}</span>{%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+</div>

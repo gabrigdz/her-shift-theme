@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<section class="hs-hero" id="hs-{{ section.id }}">
+  <div class="hs-wrap hs-hero__grid">
+    <div class="hs-rv">
+      {%- if s.rating != blank -%}<div class="hs-rating" style="margin-bottom:14px"><span class="hs-stars" aria-hidden="true">★★★★★</span><span>{{ s.rating }}</span></div>{%- endif -%}
+      <span class="hs-eyebrow">{{ s.eyebrow }}</span>
+      <h1 class="hs-h1">{{ s.title }}</h1>
+      <p class="hs-lead hs-hero__sub">{{ s.sub }}</p>
+      <div class="hs-hero__ctas">
+        <a class="hs-btn hs-btn--primary" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}{% render 'hs-icon', name: 'arrow' %}</a>
+        {%- if s.cta2 != blank -%}<a class="hs-link" href="{{ s.cta2_url | default: '#how' }}">{{ s.cta2 }}</a>{%- endif -%}
+      </div>
+      <ul class="hs-trust">
+        {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}{{ block.settings.text }}</li>{%- endfor -%}
+      </ul>
+    </div>
+    <div class="hs-hero__media hs-rv">
+      {%- render 'hs-media', image: s.image, alt: s.title, sizes: '(min-width: 990px) 50vw, 100vw', priority: true, tone: 'cream', pack: 'stack', label: 'The 12-Hour Stack' -%}
+      {%- if s.sticker_big != blank -%}<div class="hs-sticker hs-sticker--hero"><span><b>{{ s.sticker_big }}</b>{{ s.sticker_small }}</span></div>{%- endif -%}
+      {%- if s.chip != blank -%}<div class="hs-hero__chip">{% render 'hs-icon', name: 'clock' %}<span>{{ s.chip }}</span></div>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Hero","settings":[
+{"type":"text","id":"rating","label":"Line above eyebrow (real numbers only)"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Nutrition for hardworking women"},
+{"type":"text","id":"title","label":"Headline","default":"Your shift is hard enough."},
+{"type":"textarea","id":"sub","label":"Text","default":"You carry everyone else all day. Her Shift is the system for the part nobody built for you: before your shift, and after."},
+{"type":"text","id":"cta","label":"Button","default":"Get The 12-Hour Stack"},
+{"type":"url","id":"cta_url","label":"Button-Link"},
+{"type":"text","id":"cta2","label":"Link-Text","default":"How it works"},
+{"type":"url","id":"cta2_url","label":"Link"},
+{"type":"image_picker","id":"image","label":"Image (woman in scrubs, product in hand)"},
+{"type":"text","id":"sticker_big","label":"Large sticker","default":"B2G1"},
+{"type":"text","id":"sticker_small","label":"Small sticker","default":"Holiday Sale"},
+{"type":"text","id":"chip","label":"Info-Chip","default":"Clock-In before. Clock-Out after."}],
+"blocks":[{"type":"trust","name":"Trust icon","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"shield","label":"Shield"},{"value":"check","label":"Check"},{"value":"clock","label":"Clock"},{"value":"heart","label":"Heart"},{"value":"truck","label":"Shipping"},{"value":"leaf","label":"Leaf"},{"value":"scrubs","label":"Scrubs"}],"default":"shield"},{"type":"text","id":"text","label":"Text","default":"60-day Shift Promise"}]}],
+"presets":[{"name":"HS Hero"}]}
+{% endschema %}
+

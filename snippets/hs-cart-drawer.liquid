@@ -1,0 +1,30 @@
+<div class="hs-ov" aria-hidden="true"></div>
+<aside id="HsCart" class="hs-drawer hs-drawer--r" role="dialog" aria-modal="true" aria-label="Cart" aria-hidden="true">
+  <div class="hs-drawer__hd">
+    <p class="hs-cart__title">Your cart <span class="hs-dot">&bull;</span> <span data-hs-count data-n="{{ cart.item_count }}">{{ cart.item_count }}</span></p>
+    <button class="hs-ico" data-hs-close aria-label="Close cart">{% render 'hs-icon', name: 'close' %}</button>
+  </div>
+  {%- if settings.hs_free_ship > 0 -%}
+  <div class="hs-ship"><p data-hs-shipmsg>Free shipping on orders over {{ settings.hs_free_ship | times: 100 | money_without_trailing_zeros }}</p><div class="hs-bar"><i data-hs-shipbar></i></div></div>
+  {%- endif -%}
+  <div class="hs-drawer__bd">
+    <ul class="hs-items" data-hs-items></ul>
+    <div class="hs-empty" data-hs-empty {% if cart.item_count > 0 %}hidden{% endif %}>
+      <p class="hs-h3">Your cart is empty<span class="hs-dot">.</span></p>
+      <a class="hs-btn hs-btn--primary" href="{{ routes.root_url }}products/the-12-hour-stack">Get The 12-Hour Stack</a>
+    </div>
+    {%- assign ad = settings.hs_addon -%}
+    {%- if ad != blank -%}
+    <div class="hs-addon" data-hs-addon data-product="{{ ad.id }}" data-variant="{{ ad.selected_or_first_available_variant.id }}">
+      <div class="hs-addon__img">{% if ad.featured_image %}{{ ad.featured_image | image_url: width: 160 | image_tag: alt: ad.title, loading: 'lazy' }}{% endif %}</div>
+      <div><p class="hs-addon__t">{{ ad.title }}</p><p class="hs-addon__p">{{ settings.hs_addon_note }} &middot; {{ ad.price | money }}</p></div>
+      <button class="hs-btn hs-btn--gold hs-btn--sm" data-hs-add="{{ ad.selected_or_first_available_variant.id }}">Add</button>
+    </div>
+    {%- endif -%}
+  </div>
+  <div class="hs-cart__ft" data-hs-ft {% if cart.item_count == 0 %}hidden{% endif %}>
+    <div class="hs-cart__row"><span>Subtotal</span><span data-hs-sub>{{ cart.total_price | money }}</span></div>
+    <a class="hs-btn hs-btn--primary hs-btn--block" href="{{ routes.cart_url }}/checkout" data-hs-checkout>Checkout &middot; {{ cart.total_price | money }}</a>
+    <p class="hs-cart__promise">{% render 'hs-icon', name: 'shield' %}<span><b>{{ settings.hs_promise_title }}</b> &middot; Secure checkout</span></p>
+  </div>
+</aside>

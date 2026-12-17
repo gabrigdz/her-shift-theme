@@ -1,0 +1,20 @@
+<section class="h-sec"><div class="t-pw">
+  <h1 class="h-h1">{{ blog.title }}</h1>
+  {%- paginate blog.articles by 12 -%}
+  <div class="p-posts">
+    {%- for a in blog.articles -%}
+    <a class="p-post" href="{{ a.url }}">
+      {%- if a.image -%}<span class="p-post__img">{{ a.image | image_url: width: 800 | image_tag: alt: a.title, loading: 'lazy' }}</span>{%- endif -%}
+      <span class="p-post__d">{{ a.published_at | date: '%B %-d, %Y' }}</span>
+      <b class="p-post__t">{{ a.title }}</b>
+      <span class="p-post__x">{{ a.excerpt_or_content | strip_html | truncatewords: 24 }}</span>
+    </a>
+    {%- else -%}<p class="h-body" style="margin-top:24px">No stories yet.</p>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}<div class="p-pag">{{ paginate | default_pagination: previous: 'Previous', next: 'Next' }}</div>{%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+{% schema %}
+{"name":"T Blog","settings":[]}
+{% endschema %}

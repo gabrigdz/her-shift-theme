@@ -1,0 +1,17 @@
+{%- assign s = section.settings -%}
+<section class="h-sec p-page"><div class="t-pw p-narrow">
+  <h1 class="h-h1">{{ page.title | default: 'Contact' }}</h1>
+  {%- if page.content != blank -%}<div class="p-rte">{{ page.content }}</div>{%- else -%}<p class="h-body p-head__sub">{{ s.text }}</p>{%- endif -%}
+  {%- form 'contact', class: 'p-form' -%}
+    {%- if form.posted_successfully? -%}<p class="p-ok">Thanks. We'll get back to you soon.</p>{%- endif -%}
+    {%- if form.errors -%}<p class="p-err">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <div class="p-form__row"><label for="CName">Name</label><input id="CName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></div>
+    <div class="p-form__row"><label for="CEmail">Email</label><input id="CEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></div>
+    <div class="p-form__row"><label for="COrder">Order number (optional)</label><input id="COrder" type="text" name="contact[order]"></div>
+    <div class="p-form__row"><label for="CMsg">Message</label><textarea id="CMsg" name="contact[body]" rows="6" required>{{ form.body }}</textarea></div>
+    <button type="submit" class="h-btn">Send message</button>
+  {%- endform -%}
+</div></section>
+{% schema %}
+{"name":"T Contact","settings":[{"type":"textarea","id":"text","label":"Text","default":"Questions about your order, the Shift Promise or which product fits your shift? Send us a message."}]}
+{% endschema %}

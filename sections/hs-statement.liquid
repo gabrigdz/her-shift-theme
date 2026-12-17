@@ -1,0 +1,20 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}">
+  <div class="hs-wrap hs-center hs-rv" style="max-width:900px">
+    {%- if s.eyebrow != blank -%}<span class="hs-eyebrow" style="margin-bottom:14px">{{ s.eyebrow }}</span>{%- endif -%}
+    <h2 class="hs-h2">{{ s.title }}</h2>
+    {%- if s.text != blank -%}<p class="hs-lead" style="margin-top:18px;max-width:680px">{{ s.text }}</p>{%- endif -%}
+    {%- if s.cta != blank -%}<div style="margin-top:26px"><a class="hs-btn {% if s.bg == 'berry' %}hs-btn--gold{% else %}hs-btn--primary{% endif %}" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a></div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"HS Statement","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"berry","label":"Berry"},{"value":"cream","label":"Cream"},{"value":"rose","label":"Rose"},{"value":"white","label":"White"}],"default":"berry"},
+{"type":"text","id":"eyebrow","label":"Eyebrow"},
+{"type":"text","id":"title","label":"Headline","default":"Nobody thanks you for the 12 hours. We do."},
+{"type":"textarea","id":"text","label":"Text","default":"You're on your feet for the patients, the shoppers, the tables, the kids, the whole house. No wonder you stopped putting yourself on the list."},
+{"type":"text","id":"cta","label":"Button"},
+{"type":"url","id":"cta_url","label":"Button-Link"}],
+"presets":[{"name":"HS Statement"}]}
+{% endschema %}
+

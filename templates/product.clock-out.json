@@ -1,0 +1,599 @@
+{
+  "layout": "hs-tn",
+  "sections": {
+    "main": {
+      "type": "t-main-product",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "kind": "offer",
+            "pack": "out3",
+            "label": "Clock-Out Buy 2 Get 1 Free"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "kind": "benefits",
+            "pack": "out",
+            "label": "Clock-Out benefits"
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "kind": "promise",
+            "pack": "out",
+            "label": "90-Day Shift Promise"
+          }
+        },
+        "s4": {
+          "type": "slide",
+          "settings": {
+            "kind": "steps",
+            "pack": "out",
+            "label": "How to use Clock-Out"
+          }
+        },
+        "s5": {
+          "type": "slide",
+          "settings": {
+            "kind": "label",
+            "pack": "out",
+            "label": "Clock-Out Supplement Facts"
+          }
+        },
+        "s6": {
+          "type": "slide",
+          "settings": {
+            "kind": "photo",
+            "pack": "out",
+            "label": "Clock-Out after shift"
+          }
+        },
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "cookie",
+            "text": "Blocks the after-shift snack attack*"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "moon",
+            "text": "Take it right after your post-shift meal"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "text": "Protects the progress you made on shift*"
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bolt",
+            "text": "Pairs with Clock-In for the full 12"
+          }
+        },
+        "p1": {
+          "type": "plan",
+          "settings": {
+            "value": "3-Month Supply",
+            "days": 90,
+            "mode": "auto",
+            "badge": "Best value · Buy 2, Get 1 Free",
+            "title": "3 Months",
+            "sub_t": "3 Packs / 90 Servings",
+            "summary": "90-Day Supply | 2 Packs + 1 Pack Free",
+            "renew": "every 3 months",
+            "free_ship": true,
+            "gifts": true,
+            "selected": true,
+            "badge_style": "lime"
+          }
+        },
+        "p2": {
+          "type": "plan",
+          "settings": {
+            "value": "1-Month Supply",
+            "days": 30,
+            "mode": "auto",
+            "hide_no_sub": true,
+            "title": "30-Day Supply",
+            "sub_t": "1 Pack / 30 Servings",
+            "summary": "30-Day Supply | 1 Pack",
+            "renew": "every month"
+          }
+        },
+        "p3": {
+          "type": "plan",
+          "settings": {
+            "value": "1-Month Supply",
+            "days": 30,
+            "mode": "one",
+            "or_before": true,
+            "title": "1 Month · One-Time Purchase",
+            "sub_t": "1 Pack / 30 Servings",
+            "summary": "One-Time Purchase | 1 Pack"
+          }
+        },
+        "g1": {
+          "type": "gift",
+          "settings": {
+            "icon": "gift",
+            "title": "Mystery Gift",
+            "value": ""
+          }
+        },
+        "g2": {
+          "type": "gift",
+          "settings": {
+            "icon": "book",
+            "title": "Shift Meal Guide",
+            "value": ""
+          }
+        },
+        "g3": {
+          "type": "gift",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "value": ""
+          }
+        },
+        "w1": {
+          "type": "win",
+          "settings": {}
+        },
+        "w2": {
+          "type": "win",
+          "settings": {}
+        },
+        "w3": {
+          "type": "win",
+          "settings": {}
+        },
+        "a1": {
+          "type": "acc",
+          "settings": {
+            "q": "What's In This?",
+            "a": "<p>The full ingredient list and every dose will be listed here once the final label is ready.</p>"
+          }
+        },
+        "a2": {
+          "type": "acc",
+          "settings": {
+            "q": "How / Why Does It Work?",
+            "a": "<p>You burned it on shift. Clock-Out is made to shut down the cravings that hit after dinner, so the couch snacks don&#39;t undo your progress.*</p>"
+          }
+        },
+        "a3": {
+          "type": "acc",
+          "settings": {
+            "q": "90-Day Shift Promise",
+            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. Dated scale photo on day 1 and day 90 required. Results vary.</p>"
+          }
+        },
+        "a4": {
+          "type": "acc",
+          "settings": {
+            "q": "When / How To Use?",
+            "a": "<p>Take Clock-Out right after the meal you eat when you get home from your shift. Follow the directions on the label.</p>"
+          }
+        },
+        "a5": {
+          "type": "acc",
+          "settings": {
+            "q": "Shipping & Subscription Info?",
+            "a": "<p>Free shipping on orders over $75. Subscriptions can be paused, skipped or cancelled anytime from your account.</p>"
+          }
+        },
+        "p2m": {
+          "type": "plan",
+          "settings": {
+            "value": "2-Month Supply",
+            "days": 60,
+            "mode": "auto",
+            "badge": "",
+            "badge_style": "raspberry",
+            "title": "2 Months",
+            "sub_t": "2 Packs / 60 Servings",
+            "summary": "60-Day Supply | 2 Packs",
+            "renew": "every 2 months",
+            "free_ship": true,
+            "gifts": false,
+            "selected": false
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "p1",
+        "p2m",
+        "p2",
+        "p3",
+        "g1",
+        "g2",
+        "g3",
+        "w1",
+        "w2",
+        "w3",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "settings": {
+        "short_name": "Clock-Out",
+        "title": "The After-Shift Craving Blocker",
+        "promise_short": "Not down 20 lbs in 90 days? Full refund. Terms apply.",
+        "plan_heading": "Choose your shift plan",
+        "urg_text": "Holiday Sale ends Dec 31 at 11:59 PM ET. Free gifts while supplies last."
+      }
+    },
+    "reviews": {
+      "type": "t-reviews",
+      "blocks": {
+        "r1": {
+          "type": "r",
+          "settings": {
+            "headline": "6-Week Check-In"
+          }
+        },
+        "r2": {
+          "type": "r",
+          "settings": {
+            "wide": true,
+            "headline": "Before / After"
+          }
+        },
+        "r3": {
+          "type": "r",
+          "settings": {
+            "headline": "After 30 Days"
+          }
+        },
+        "r4": {
+          "type": "r",
+          "settings": {
+            "wide": true,
+            "headline": "Before / After"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {}
+    },
+    "videos": {
+      "type": "t-videos",
+      "blocks": {
+        "v1": {
+          "type": "v",
+          "settings": {
+            "label": "TASTE"
+          }
+        },
+        "v2": {
+          "type": "v",
+          "settings": {
+            "label": "BENEFITS"
+          }
+        },
+        "v3": {
+          "type": "v",
+          "settings": {
+            "label": "INGREDIENTS"
+          }
+        },
+        "v4": {
+          "type": "v",
+          "settings": {
+            "label": "RESULTS"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {}
+    },
+    "offer": {
+      "type": "t-offer",
+      "blocks": {
+        "o1": {
+          "type": "g",
+          "settings": {
+            "icon": "gift",
+            "title": "Mystery Gift",
+            "value": ""
+          }
+        },
+        "o2": {
+          "type": "g",
+          "settings": {
+            "icon": "book",
+            "title": "Shift Meal Guide",
+            "value": ""
+          }
+        },
+        "o3": {
+          "type": "g",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "value": ""
+          }
+        },
+        "o4": {
+          "type": "g",
+          "settings": {
+            "icon": "shield",
+            "title": "90-Day Shift Promise",
+            "value": "",
+            "label": "Included"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ],
+      "settings": {
+        "short_name": "Clock-Out",
+        "pack": "out3",
+        "t1": "Clock out.",
+        "t2": "Skip the 3am vending machine."
+      }
+    },
+    "why": {
+      "type": "t-why",
+      "blocks": {
+        "c1": {
+          "type": "c",
+          "settings": {
+            "title": "Made for after the shift",
+            "text": "For the evening at home, right after your post-shift meal."
+          }
+        },
+        "c2": {
+          "type": "c",
+          "settings": {
+            "title": "Quiets the snack spiral",
+            "text": "Made for the moment the goodies in the break room start calling.*"
+          }
+        },
+        "c3": {
+          "type": "c",
+          "settings": {
+            "title": "Takes seconds",
+            "text": "Fits in a locker, a scrub pocket or a lunch bag."
+          }
+        },
+        "c4": {
+          "type": "c",
+          "settings": {
+            "title": "Pairs with Clock-In",
+            "text": "Clock-In for your shift, Clock-Out for after. Made to work together."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "text": "The shift ends. The craving does not. Clock-Out is made for that part.",
+        "title": "Why Use Clock-Out?"
+      }
+    },
+    "howto": {
+      "type": "t-howto",
+      "settings": {
+        "title": "How To Use",
+        "t1": "Step 1 - Clock out",
+        "p1": "Finish your shift and head home.",
+        "t2": "Step 2 - Eat your meal",
+        "p2": "Have your normal after-shift meal.",
+        "t3": "Step 3 - Take Clock-Out",
+        "p3": "Right after you eat. Let the snack cravings pass you by.*"
+      }
+    },
+    "reviewlist": {
+      "type": "t-review-list",
+      "settings": {}
+    },
+    "iconbar": {
+      "type": "t-iconbar",
+      "settings": {
+        "items": "Made for hardworking women | Clock in. Clock out. Feel like you. | Made for the after-shift craving | Built around your shift"
+      }
+    },
+    "help": {
+      "type": "t-help",
+      "blocks": {
+        "h1": {
+          "type": "p",
+          "settings": {
+            "cat": "Best Sellers",
+            "pack": "stack",
+            "tag": "Best value",
+            "sub": "Clock-In + Clock-Out",
+            "f_title": "The 12-Hour Stack",
+            "f_price": "$84.00",
+            "f_compare": "$98.00",
+            "url": "/products/the-12-hour-stack"
+          }
+        },
+        "h2": {
+          "type": "p",
+          "settings": {
+            "cat": "Best Sellers",
+            "pack": "out",
+            "sub": "For after your shift",
+            "f_title": "Clock-Out",
+            "f_price": "$44.00",
+            "f_compare": "$49.00",
+            "url": "/products/clock-out"
+          }
+        },
+        "h3": {
+          "type": "p",
+          "settings": {
+            "cat": "Energy",
+            "pack": "in",
+            "sub": "Before your shift",
+            "f_title": "Clock-In",
+            "f_price": "$44.00",
+            "f_compare": "$49.00",
+            "url": "/products/clock-in"
+          }
+        },
+        "h4": {
+          "type": "p",
+          "settings": {
+            "cat": "Cravings",
+            "pack": "out",
+            "sub": "Evening cravings",
+            "f_title": "Clock-Out",
+            "f_price": "$44.00",
+            "f_compare": "$49.00",
+            "url": "/products/clock-out"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "t-faq",
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "When should I take Clock-Out?",
+            "a": "<p>Right after the meal you eat when you get home from your shift. Go by your shift, not the clock.</p>"
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "Can I take it with Clock-In?",
+            "a": "<p>Yes. Clock-In is for the start of your shift, Clock-Out for after. Together they are The 12-Hour Stack.</p>"
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "What is in it?",
+            "a": "<p>The full ingredient list and every dose will be listed on this page once the final label is ready.</p>"
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "How does the Shift Promise work?",
+            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. If you have not lost at least 20 lbs, we refund your order. Results vary. See full terms.</p>"
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "Can I take it with medications or if I am pregnant?",
+            "a": "<p>Talk to your doctor or pharmacist first.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {}
+    },
+    "shift": {
+      "type": "h-shift",
+      "blocks": {
+        "d": {
+          "type": "s",
+          "settings": {
+            "label": "Days",
+            "in": "Before you clock in, with breakfast or on the drive.",
+            "out": "Right after the meal you eat when you get home from your shift."
+          }
+        },
+        "n": {
+          "type": "s",
+          "settings": {
+            "label": "Nights",
+            "in": "Before your night shift starts. Not close to the sleep you get after.",
+            "out": "Right after the meal you eat when you get home."
+          }
+        },
+        "m": {
+          "type": "s",
+          "settings": {
+            "label": "Mixed",
+            "in": "Before every shift, whenever it starts. Skip it when sleep is close.",
+            "out": "After every shift, right after your meal at home."
+          }
+        }
+      },
+      "block_order": [
+        "d",
+        "n",
+        "m"
+      ],
+      "settings": {
+        "default_tab": 2,
+        "link_url": "#ingredients"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "videos",
+    "offer",
+    "shift",
+    "why",
+    "howto",
+    "reviewlist",
+    "iconbar",
+    "help",
+    "faq"
+  ]
+}

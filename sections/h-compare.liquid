@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}
+{%- capture yes -%}<span class="h-cmp__y" aria-label="Yes">{% render 'hs-icon', name: 'check' %}</span>{%- endcapture -%}
+{%- capture no -%}<span class="h-cmp__n" aria-label="No">{% render 'hs-icon', name: 'x' %}</span>{%- endcapture -%}
+<section class="h-sec"><div class="t-pw">
+  <h2 class="h-h2 h-center">{{ s.title }}</h2>
+  <div class="h-cmp {% if s.c4 != blank %}h-cmp--4{% endif %}" role="table" aria-label="{{ s.title | escape }}">
+    <div class="h-cmp__row h-cmp__head" role="row"><span role="columnheader"></span><span role="columnheader" class="h-cmp__us">{{ s.c1 }}</span><span role="columnheader">{{ s.c2 }}</span><span role="columnheader">{{ s.c3 }}</span>{% if s.c4 != blank %}<span role="columnheader">{{ s.c4 }}</span>{% endif %}</div>
+    {%- for block in section.blocks -%}{%- assign b = block.settings -%}
+    <div class="h-cmp__row" role="row" {{ block.shopify_attributes }}>
+      <span role="rowheader">{{ b.label }}</span>
+      {%- assign cells = b.v1 | append: '|' | append: b.v2 | append: '|' | append: b.v3 -%}{%- if s.c4 != blank -%}{%- assign cells = cells | append: '|' | append: b.v4 -%}{%- endif -%}{%- assign cells = cells | split: '|' -%}
+      {%- for c in cells -%}<span role="cell" class="{% if forloop.first %}h-cmp__us{% endif %}">{%- case c -%}{%- when 'yes' -%}{{ yes }}{%- when 'no' -%}{{ no }}{%- else -%}{{ c }}{%- endcase -%}</span>{%- endfor -%}
+    </div>
+    {%- endfor -%}
+  </div>
+  {%- if s.cta != blank -%}<div class="h-center" style="margin-top:40px"><a class="h-btn" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a></div>{%- endif -%}
+</div></section>
+{% schema %}
+{"name":"H Comparison","settings":[{"type":"text","id":"title","label":"Headline","default":"Clock-In vs. your usual shift fuel"},{"type":"text","id":"c1","label":"Column 1","default":"Clock-In"},{"type":"text","id":"c2","label":"Column 2","default":"Coffee"},{"type":"text","id":"c3","label":"Column 3","default":"Energy drink"},{"type":"text","id":"c4","label":"Column 4 (optional)"},{"type":"text","id":"cta","label":"Button"},{"type":"url","id":"cta_url","label":"Button link"}],
+"blocks":[{"type":"r","name":"Row","settings":[{"type":"text","id":"label","label":"Criterion"},{"type":"text","id":"v1","label":"Column 1 (yes / no / text)","default":"yes"},{"type":"text","id":"v2","label":"Column 2","default":"no"},{"type":"text","id":"v3","label":"Column 3","default":"Varies"},{"type":"text","id":"v4","label":"Column 4"}]}],"presets":[{"name":"H Comparison"}]}
+{% endschema %}
+

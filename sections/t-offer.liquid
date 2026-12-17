@@ -1,0 +1,52 @@
+{%- assign s = section.settings -%}
+{%- assign p = product -%}
+{%- assign v = nil -%}
+{%- for x in p.variants -%}{%- if x.title contains s.variant_match -%}{%- assign v = x -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- unless v -%}{%- assign v = p.selected_or_first_available_variant -%}{%- endunless -%}
+{%- assign price = v.price -%}{%- assign cmp = v.compare_at_price | default: v.price -%}
+{%- if p.selling_plan_groups.size > 0 and v.selling_plan_allocations.size > 0 -%}{%- assign price = v.selling_plan_allocations[0].price -%}{%- if cmp < v.price -%}{%- assign cmp = v.price -%}{%- endif -%}{%- endif -%}
+{%- assign packs = s.packs | at_least: 1 -%}
+{%- assign gifts = 0 -%}
+{%- for block in section.blocks -%}{%- assign gv = block.settings.value | remove: '$' | remove: ',' | times: 100 -%}{%- assign gifts = gifts | plus: gv -%}{%- endfor -%}
+{%- assign normal = cmp | plus: gifts -%}{%- assign saved = normal | minus: price -%}
+<section class="t-bfo" id="offer">
+  <div class="t-bfo__wrap">
+    <h2 class="t-bfo__title">{{ s.t1 }} <strong>{{ s.t2 }}</strong></h2>
+    <p class="t-bfo__sub">{{ s.sub }}</p>
+    <div class="t-bfo__card">
+      <div class="t-bfo__savehead"><span>{{ saved | money_without_trailing_zeros }}</span> in total savings</div>
+      <div class="t-bfo__main">
+        <p class="t-bfo__mainhead">Buy 2 Get 1 <span>Free</span></p>
+        {%- if p.featured_image -%}<div class="t-bfo__thumb t-bfo__thumb--main">{{ p.featured_image | image_url: width: 200 | image_tag: alt: p.title }}</div>{%- endif -%}
+        <div class="t-bfo__mtext">
+          {%- if cmp > price -%}<span class="t-bfo__save">Save {{ cmp | minus: price | money_without_trailing_zeros }}</span>{%- endif -%}
+          <p class="t-bfo__mtitle">{{ s.short_name }}, {{ packs }} Packs</p>
+          <p class="t-bfo__mnote">{{ s.days }} day supply · {{ price | divided_by: s.days | money }} per serve</p>
+        </div>
+        <div class="t-bfo__mprice">{%- if cmp > price -%}<s>{{ cmp | divided_by: packs | money_without_trailing_zeros }}/box</s>{%- endif -%}<strong>{{ price | divided_by: packs | money_without_trailing_zeros }}</strong>/box<small>{{ price | money }} total</small></div>
+      </div>
+      <ul class="t-bfo__list">
+        {%- for block in section.blocks -%}
+        <li class="t-bfo__row" {{ block.shopify_attributes }}><span class="t-bfo__thumb">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}</span><span class="t-bfo__label">{{ block.settings.title }}</span><span class="t-bfo__val">{%- if block.settings.value != blank -%}<s>{{ block.settings.value }}</s>{%- endif -%}<b>{{ block.settings.label | default: 'Free' }}</b></span></li>
+        {%- endfor -%}
+      </ul>
+      <div class="t-bfo__totals">
+        <div class="t-bfo__trow"><span>Normal price</span><span>{{ normal | money_without_trailing_zeros }}</span></div>
+        <div class="t-bfo__trow t-bfo__trow--save"><span>Total savings</span><strong>{{ saved | money_without_trailing_zeros }}</strong></div>
+        <div class="t-bfo__trow t-bfo__trow--pay"><span>You pay</span><strong>{{ price | money }}</strong></div>
+      </div>
+      <button class="t-atc" data-hs-add="{{ v.id }}">{{ s.cta }}</button>
+      <div class="t-urg" data-hs-cd-hide>
+        <p><strong>{{ s.short_name }} Buy 2 Get 1 Free</strong> · Selling out fast</p>
+        <p>Due to high demand, the free gifts are limited.</p>
+        <div class="t-urg__ft"><span></span><span>Ends in <span class="hs-cd" data-hs-cd="{{ settings.hs_sale_end }}"><b>0d</b><b>00</b><b>00</b><b>00</b></span></span></div>
+      </div>
+      <p class="t-bfo__note">{{ s.note }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"T Offer box","settings":[{"type":"text","id":"short_name","label":"Short name","default":"Clock-In"},{"type":"text","id":"variant_match","label":"Variant contains","default":"3-Month"},{"type":"number","id":"packs","label":"Packs","default":3},{"type":"number","id":"days","label":"Days","default":90},{"type":"select","id":"pack","label":"Packshot","options":[{"value":"in3","label":"3x Clock-In"},{"value":"out3","label":"3x Clock-Out"},{"value":"stack","label":"Stack"}],"default":"in3"},{"type":"text","id":"t1","label":"Title","default":"Clock in."},{"type":"text","id":"t2","label":"Highlight","default":"Feel like you again."},{"type":"text","id":"sub","label":"Subline","default":"Now's the time to put yourself back on the list"},{"type":"text","id":"cta","label":"Button","default":"Get Started"},{"type":"text","id":"note","label":"Note","default":"90 day supply. Auto ships every 3 months. Skip or cancel anytime"}],
+"blocks":[{"type":"g","name":"Included","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"gift","label":"Gift"},{"value":"book","label":"Guide"},{"value":"shield","label":"Guarantee"},{"value":"truck","label":"Shipping"},{"value":"heart","label":"Heart"}],"default":"gift"},{"type":"text","id":"title","label":"Title","default":"Mystery Gift"},{"type":"text","id":"value","label":"Value (e.g. $25)","default":"$25"},{"type":"text","id":"label","label":"Label","default":"Free"}]}],"presets":[{"name":"T Offer box"}]}
+{% endschema %}
+

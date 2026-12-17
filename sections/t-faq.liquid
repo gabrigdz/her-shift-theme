@@ -1,0 +1,8 @@
+<section class="t-faq" id="faq"><div class="t-pw t-faq__wrap">
+  <h2 class="t-faq__h">{{ section.settings.title }}</h2>
+  <div class="t-acc">{%- for block in section.blocks -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.q }}</summary><div class="t-acc__b">{{ block.settings.a }}</div></details>{%- endfor -%}</div>
+</div></section>
+{% schema %}
+{"name":"T FAQ","settings":[{"type":"text","id":"title","label":"Title","default":"Frequently Asked Questions"}],"blocks":[{"type":"q","name":"Question","settings":[{"type":"text","id":"q","label":"Question","default":"Question"},{"type":"richtext","id":"a","label":"Answer","default":"<p>Answer</p>"}]}],"presets":[{"name":"T FAQ"}]}
+{% endschema %}
+

@@ -1,0 +1,33 @@
+{%- assign s = section.settings -%}
+<section class="h-sec" id="how"><div class="t-pw">
+  <h2 class="h-h2 h-center">{{ s.title }}</h2>
+  <div class="h-sys__g">
+    {%- for block in section.blocks -%}{%- assign b = block.settings -%}{%- assign pr = b.product -%}
+    <article class="h-prod {% if b.stripe == 'out' %}h-prod--out{% endif %}" {{ block.shopify_attributes }}>
+      <div class="h-prod__stripe"></div>
+      <div class="h-prod__img">{%- if pr.id and pr.featured_image -%}{{ pr.featured_image | image_url: width: 900 | image_tag: alt: pr.title, loading: 'lazy' }}{%- elsif b.image != blank -%}{{ b.image | image_url: width: 900 | image_tag: alt: b.name, loading: 'lazy' }}{%- else -%}<span class="t-slot"></span>{%- endif -%}</div>
+      <div class="h-prod__b">
+        <p class="h-prod__when">{{ b.when }}</p>
+        <h3 class="h-prod__name">{{ pr.title | default: b.name }}</h3>
+        <p class="h-prod__txt">{{ b.text }}</p>
+        <div class="h-prod__ft">
+          <span class="h-price">{%- if pr.id -%}{{ pr.price | money }}{% if pr.compare_at_price > pr.price %}<s>{{ pr.compare_at_price | money }}</s>{% endif %}{%- else -%}{{ b.f_price }}{% if b.f_compare != blank %}<s>{{ b.f_compare }}</s>{% endif %}{%- endif -%}</span>
+          <a class="h-btn h-btn--r" href="{{ pr.url | default: b.url }}">{{ b.cta }}</a>
+        </div>
+      </div>
+    </article>
+    {%- endfor -%}
+  </div>
+  {%- assign st = s.stack -%}
+  <div class="h-stack">
+    <div><p class="h-stack__t">{{ s.stack_title }}</p><p class="h-stack__s">{{ s.stack_text }}</p></div>
+    <span class="h-price">{%- if st.id -%}{{ st.price | money }}{% if st.compare_at_price > st.price %}<s>{{ st.compare_at_price | money }}</s>{% endif %}{%- else -%}{{ s.stack_price }}{% if s.stack_compare != blank %}<s>{{ s.stack_compare }}</s>{% endif %}{%- endif -%}{%- if s.stack_save != blank -%}<span class="h-save">{{ s.stack_save }}</span>{%- endif -%}</span>
+    <a class="h-btn" href="{{ st.url | default: '/products/the-12-hour-stack' }}">{{ s.stack_cta }}</a>
+  </div>
+</div></section>
+{% schema %}
+{"name":"H System","settings":[{"type":"text","id":"title","label":"Headline","default":"Two steps. One for each end of your shift."},
+{"type":"product","id":"stack","label":"Bundle product"},{"type":"text","id":"stack_title","label":"Bundle title","default":"Better together: The 12-Hour Stack"},{"type":"text","id":"stack_text","label":"Bundle Text","default":"Clock-In + Clock-Out. The whole shift, covered."},{"type":"text","id":"stack_price","label":"Fallback price","default":"$84.00"},{"type":"text","id":"stack_compare","label":"Fallback compare price","default":"$98.00"},{"type":"text","id":"stack_save","label":"Savings badge","default":"Save $14"},{"type":"text","id":"stack_cta","label":"Button","default":"Get the Stack"}],
+"blocks":[{"type":"p","name":"Product","settings":[{"type":"product","id":"product","label":"Product"},{"type":"select","id":"stripe","label":"Stripe","options":[{"value":"in","label":"Lime (Clock-In)"},{"value":"out","label":"Raspberry (Clock-Out)"}],"default":"in"},{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"when","label":"Timing","default":"Before your shift."},{"type":"text","id":"name","label":"Fallback name","default":"Clock-In"},{"type":"textarea","id":"text","label":"Text"},{"type":"text","id":"f_price","label":"Fallback price","default":"$44.00"},{"type":"text","id":"f_compare","label":"Fallback compare price"},{"type":"url","id":"url","label":"Fallback Link"},{"type":"text","id":"cta","label":"Button","default":"Shop Clock-In"}]}],"presets":[{"name":"H System"}]}
+{% endschema %}
+

@@ -1,0 +1,45 @@
+{%- assign s = section.settings -%}
+{%- assign p = s.product | default: product -%}
+{%- assign v = nil -%}
+{%- if p -%}{%- for x in p.variants -%}{%- if x.title contains s.variant_match -%}{%- assign v = x -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- unless v -%}{%- assign v = p.selected_or_first_available_variant -%}{%- endunless -%}{%- endif -%}
+<section class="hs-sec bg-{{ s.bg }}" id="offer">
+  <div class="hs-wrap">
+    <div class="hs-head"><h2 class="hs-h2">{{ s.title }}<span class="hs-dot">.</span></h2>{%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}</div>
+    <div class="hs-o2">
+      {%- if s.savings != blank -%}<p class="hs-o2__save">{{ s.savings }}</p>{%- endif -%}
+      <p class="hs-o2__offer">{{ s.offer }}</p>
+      <div class="hs-o2__m">{%- render 'hs-media', image: s.image, tone: 'cream', pack: s.pack, label: s.offer, ratio: '16/10' -%}</div>
+      {%- if v -%}
+      <div class="hs-o2__row"><div><b>{{ p.title }}</b><span>{{ s.line }}</span></div><div class="hs-o2__pr">{%- if v.compare_at_price > v.price -%}<s>{{ v.compare_at_price | money }}</s>{%- endif -%}<b>{{ v.price | money }}</b></div></div>
+      {%- endif -%}
+      <ul class="hs-o2__list">
+        {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><span class="hs-o2__ic">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}</span><span>{{ block.settings.title }}</span><span class="hs-o2__v">{%- if block.settings.value != blank -%}<s>{{ block.settings.value }}</s> {%- endif -%}<em>{{ block.settings.label | default: 'Free' }}</em></span></li>{%- endfor -%}
+      </ul>
+      {%- if v -%}<button class="hs-btn hs-btn--primary hs-btn--block" data-hs-add="{{ v.id }}">{{ s.cta }}</button>{%- else -%}<a class="hs-btn hs-btn--primary hs-btn--block" href="#top">{{ s.cta }}</a>{%- endif -%}
+      <div class="hs-urg hs-urg--flat" data-hs-cd-hide>
+        <p class="hs-urg__t"><span class="hs-urg__dot" aria-hidden="true"></span>{{ s.urg }}</p>
+        <div class="hs-urg__ft"><span>Ends in <span class="hs-cd" data-hs-cd="{{ settings.hs_sale_end }}"><b>0d</b><b>00h</b><b>00m</b><b>00s</b></span></span></div>
+      </div>
+      <p class="hs-small hs-center">{{ s.note }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Offer box","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"rose","label":"Rose"},{"value":"cream","label":"Cream"},{"value":"sage","label":"Sage"}],"default":"rose"},
+{"type":"product","id":"product","label":"Product (empty = current)"},
+{"type":"text","id":"variant_match","label":"Variant contains","default":"3-Month"},
+{"type":"text","id":"title","label":"Headline","default":"Drop the shift weight. Keep the snacks you love"},
+{"type":"text","id":"text","label":"Text"},
+{"type":"text","id":"savings","label":"Savings line","default":"Save more with 3 months"},
+{"type":"text","id":"offer","label":"Offer","default":"Buy 2, get 1 free"},
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"select","id":"pack","label":"Packshot","options":[{"value":"stack","label":"Stack"},{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"},{"value":"trio","label":"Trio"}],"default":"trio"},
+{"type":"text","id":"line","label":"Line under product","default":"3 packs · 90-day supply"},
+{"type":"text","id":"cta","label":"Button","default":"Get started"},
+{"type":"text","id":"urg","label":"Urgency","default":"Holiday Sale · selling out fast"},
+{"type":"text","id":"note","label":"Note","default":"Pause, skip or cancel anytime"}],
+"blocks":[{"type":"i","name":"Included","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"gift","label":"Gift"},{"value":"book","label":"Guide"},{"value":"shield","label":"Guarantee"},{"value":"truck","label":"Shipping"},{"value":"heart","label":"Heart"}],"default":"gift"},{"type":"text","id":"title","label":"Title","default":"Mystery gift"},{"type":"text","id":"value","label":"Value","default":"$25"},{"type":"text","id":"label","label":"Label","default":"Free"}]}],
+"presets":[{"name":"HS Offer box"}]}
+{% endschema %}
+

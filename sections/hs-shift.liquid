@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: 'shift' }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">
+      {%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}
+    </div>
+    <div class="hs-shift hs-rv" data-hs-tabs>
+      <div class="hs-center"><div class="hs-pills" role="tablist">
+        {%- for block in section.blocks -%}
+          {%- assign on = false -%}{%- if block.settings.label == s.default -%}{%- assign on = true -%}{%- elsif s.default == blank and forloop.first -%}{%- assign on = true -%}{%- endif -%}
+          <button role="tab" data-hs-tab="{{ block.id }}" aria-selected="{{ on }}">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}{{ block.settings.label }}</button>
+        {%- endfor -%}
+      </div></div>
+      {%- for block in section.blocks -%}
+        {%- assign on = false -%}{%- if block.settings.label == s.default -%}{%- assign on = true -%}{%- elsif s.default == blank and forloop.first -%}{%- assign on = true -%}{%- endif -%}
+        <div class="hs-shift__panel" data-hs-panel="{{ block.id }}" role="tabpanel" {% unless on %}hidden{% endunless %} {{ block.shopify_attributes }}>
+          <div class="hs-shift__row"><span class="hs-shift__tag hs-tag-in">{% render 'hs-icon', name: 'sun' %}</span><div><b>Clock-In</b>{{ block.settings.in }}</div></div>
+          <div class="hs-shift__row"><span class="hs-shift__tag hs-tag-out">{% render 'hs-icon', name: 'moon' %}</span><div><b>Clock-Out</b>{{ block.settings.out }}</div></div>
+          {%- if block.settings.tip != blank -%}<p class="hs-small" style="padding:4px 6px">{{ block.settings.tip }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+      {%- if s.link != blank -%}<p class="hs-center" style="margin-top:18px"><a class="hs-link" href="{{ s.link_url | default: '#label' }}">{{ s.link }}</a></p>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Shift schedule","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"sage","label":"Sage"},{"value":"cream","label":"Cream"},{"value":"rose","label":"Rose"},{"value":"white","label":"White"}],"default":"sage"},
+{"type":"text","id":"anchor","label":"Anchor ID","default":"shift"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Your shift plan"},
+{"type":"text","id":"title","label":"Headline","default":"Built around your shift, not the clock."},
+{"type":"text","id":"text","label":"Text","default":"Days, nights or a bit of everything. Pick your shift and see when to take what."},
+{"type":"text","id":"default","label":"Preselected (label)","default":"Nights"},
+{"type":"text","id":"link","label":"Link-Text","default":"See the full label"},
+{"type":"url","id":"link_url","label":"Link"}],
+"blocks":[{"type":"shift","name":"Shift","settings":[
+{"type":"text","id":"label","label":"Label","default":"Days"},
+{"type":"select","id":"icon","label":"Icon","options":[{"value":"sun","label":"Sun"},{"value":"moon","label":"Moon"},{"value":"mixed","label":"Mixed"}],"default":"sun"},
+{"type":"textarea","id":"in","label":"Clock-In","default":"Take one before you clock in, with water or your morning coffee replaced."},
+{"type":"textarea","id":"out","label":"Clock-Out","default":"Take one when the after-shift craving hits or when you get home."},
+{"type":"text","id":"tip","label":"Note"}]}],
+"presets":[{"name":"HS Shift schedule"}]}
+{% endschema %}
+

@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+{%- assign fs = settings.hs_free_ship | default: 0 | times: 100 -%}
+<section class="h-sec p-cart"><div class="t-pw">
+  <h1 class="h-h1">Your cart</h1>
+  {%- if cart.item_count == 0 -%}
+    <div class="p-empty">
+      <p class="h-body">Your cart is empty. Your shift isn't.</p>
+      <a class="h-btn" href="{{ s.empty_url | default: '/collections/all' }}">Shop Her Shift</a>
+    </div>
+  {%- else -%}
+  <form action="{{ routes.cart_url }}" method="post" class="p-cart__g">
+    <div class="p-cart__items">
+      {%- for item in cart.items -%}
+      <div class="p-line">
+        <a class="p-line__img" href="{{ item.url }}">{%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: alt: item.product.title, loading: 'lazy' }}{%- else -%}<span class="t-slot"></span>{%- endif -%}</a>
+        <div class="p-line__info">
+          <a class="p-line__t" href="{{ item.url }}">{{ item.product.title }}</a>
+          {%- unless item.product.has_only_default_variant -%}<p class="p-line__v">{{ item.variant.title }}</p>{%- endunless -%}
+          {%- if item.selling_plan_allocation -%}<p class="p-line__v">{{ item.selling_plan_allocation.selling_plan.name }}</p>{%- endif -%}
+          <div class="p-qty">
+            <label class="t-skip" for="Q-{{ forloop.index }}">Quantity</label>
+            <input id="Q-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" onchange="this.form.submit()">
+            <a class="p-line__rm" href="{{ item.url_to_remove }}">Remove</a>
+          </div>
+        </div>
+        <span class="h-price">{{ item.final_line_price | money }}{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}</span>
+      </div>
+      {%- endfor -%}
+    </div>
+    <aside class="p-sum">
+      {%- if fs > 0 -%}
+        {%- if cart.total_price >= fs -%}<p class="p-ship">Free shipping unlocked</p>{%- else -%}{%- assign left = fs | minus: cart.total_price -%}<p class="p-ship">You're {{ left | money }} away from free shipping</p>{%- endif -%}
+        {%- assign pct = cart.total_price | times: 100 | divided_by: fs | at_most: 100 -%}<div class="p-bar"><i style="width:{{ pct }}%"></i></div>
+      {%- endif -%}
+      <div class="p-sum__row"><span>Subtotal</span><b class="h-price">{{ cart.total_price | money }}</b></div>
+      <p class="p-sum__note">Taxes and shipping calculated at checkout.</p>
+      <button type="submit" name="checkout" class="h-btn p-sum__btn">Checkout</button>
+      <p class="p-sum__promise">{% render 'hs-icon', name: 'shield' %}{{ settings.hs_promise_title | default: 'The Shift Promise' }}: 60 days, or your money back. Results vary. See full terms.</p>
+      <noscript><button type="submit" name="update" class="h-link">Update cart</button></noscript>
+    </aside>
+  </form>
+  {%- endif -%}
+</div></section>
+{% schema %}
+{"name":"T Cart","settings":[{"type":"url","id":"empty_url","label":"Empty cart button link"}]}
+{% endschema %}

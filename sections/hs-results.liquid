@@ -1,0 +1,43 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: 'results' }}">
+  <div class="hs-wrap">
+    <div class="hs-head">
+      {%- if s.rating != blank -%}<p class="hs-rating hs-rating--c"><span class="hs-stars" aria-hidden="true">★★★★★</span>{{ s.rating }}</p>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+    </div>
+    <div class="hs-res" id="Res-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign slot = false -%}{%- if b.quote == blank -%}{%- assign slot = true -%}{%- endif -%}
+        <article class="hs-res__c {% if slot %}hs-slot{% endif %}" {{ block.shopify_attributes }}>
+          <div class="hs-res__m">
+            {%- if b.result != blank -%}<span class="hs-res__tag">{{ b.result }}</span>{%- endif -%}
+            {%- if b.before != blank and b.after != blank -%}
+              <div class="hs-res__ba"><div>{{ b.before | image_url: width: 500 | image_tag: alt: 'Before', loading: 'lazy' }}<span>Before</span></div><div>{{ b.after | image_url: width: 500 | image_tag: alt: 'After', loading: 'lazy' }}<span>After</span></div></div>
+            {%- else -%}
+              {%- render 'hs-media', image: b.after, alt: b.name, ratio: '4/3', tone: 'rose', label: 'Customer photo', icon: 'camera' -%}
+            {%- endif -%}
+          </div>
+          <div class="hs-res__b">
+            {%- unless slot -%}<span class="hs-stars" aria-label="5 out of 5">★★★★★</span>{%- endunless -%}
+            <h3 class="hs-res__h">{{ b.headline }}</h3>
+            <p class="hs-res__q">{%- if slot -%}Space for a real, approved customer review{%- else -%}{{ b.quote }}{%- endif -%}</p>
+            <p class="hs-res__n">{%- if slot -%}Name, role, shift{%- else -%}{{ b.name }}{%- endif -%}{%- if b.verified and slot == false -%}<span>{% render 'hs-icon', name: 'verified' %}Verified buyer</span>{%- endif -%}</p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    <div class="hs-arrows"><button class="hs-arrow" data-hs-scroll="prev" aria-controls="Res-{{ section.id }}" aria-label="Previous">{% render 'hs-icon', name: 'arrow-l' %}</button><button class="hs-arrow" data-hs-scroll="next" aria-controls="Res-{{ section.id }}" aria-label="Next">{% render 'hs-icon', name: 'arrow' %}</button></div>
+    <p class="hs-small hs-center" style="margin-top:16px">Results vary</p>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Results","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"white","label":"White"},{"value":"rose","label":"Rose"}],"default":"white"},
+{"type":"text","id":"anchor","label":"Anchor ID","default":"results"},
+{"type":"text","id":"rating","label":"Rating line (real numbers only)"},
+{"type":"text","id":"title","label":"Headline","default":"Trusted by the women who keep everything running"}],
+"blocks":[{"type":"res","name":"Result","settings":[{"type":"image_picker","id":"before","label":"Before (optional)"},{"type":"image_picker","id":"after","label":"After / photo"},{"type":"text","id":"result","label":"Result tag (e.g. Down 12 lbs)"},{"type":"text","id":"headline","label":"Heading","default":"8-week check-in"},{"type":"textarea","id":"quote","label":"Quote (real only)"},{"type":"text","id":"name","label":"Name, job"},{"type":"checkbox","id":"verified","label":"Verified buyer","default":true}]}],
+"presets":[{"name":"HS Results"}]}
+{% endschema %}
+

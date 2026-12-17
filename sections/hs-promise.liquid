@@ -1,0 +1,34 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-berry" id="{{ s.anchor | default: 'promise' }}">
+  <div class="hs-wrap hs-promise">
+    <div class="hs-seal hs-rv"><b>{{ s.badge | default: settings.hs_promise_badge }}</b><span>{{ s.badge_sub }}</span></div>
+    <div class="hs-rv">
+      <span class="hs-eyebrow" style="margin-bottom:12px">{{ s.eyebrow }}</span>
+      <h2 class="hs-h2">{{ s.title | default: settings.hs_promise_title }}<span class="hs-dot">.</span></h2>
+      <p class="hs-lead">{{ s.text }}</p>
+      {%- if section.blocks.size > 0 -%}
+      <ol class="hs-promise__steps">{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><b>{{ block.settings.k }}</b>{{ block.settings.t }}</li>{%- endfor -%}</ol>
+      {%- endif -%}
+      <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
+        {%- if s.cta != blank -%}<a class="hs-btn hs-btn--gold" href="{{ s.cta_url | default: '/products/the-12-hour-stack' }}">{{ s.cta }}</a>{%- endif -%}
+        <a class="hs-link" href="{{ settings.hs_promise_url | default: '#' }}">{{ s.link }}</a>
+      </div>
+      <p class="hs-small" style="margin-top:16px">Results vary. See full terms.</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Guarantee","settings":[
+{"type":"text","id":"anchor","label":"Anchor ID","default":"promise"},
+{"type":"text","id":"badge","label":"Badge number"},
+{"type":"text","id":"badge_sub","label":"Badge-Text","default":"Day promise"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Zero risk"},
+{"type":"text","id":"title","label":"Headline (empty = global)"},
+{"type":"textarea","id":"text","label":"Text","default":"Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. No hassle."},
+{"type":"text","id":"cta","label":"Button","default":"Start risk-free"},
+{"type":"url","id":"cta_url","label":"Button-Link"},
+{"type":"text","id":"link","label":"Link-Text","default":"Read the full terms"}],
+"blocks":[{"type":"step","name":"Step","settings":[{"type":"text","id":"k","label":"Label","default":"Day 1"},{"type":"text","id":"t","label":"Text","default":"Snap a photo of your scale."}]}],
+"presets":[{"name":"HS Guarantee"}]}
+{% endschema %}
+

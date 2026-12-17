@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: section.id }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">
+      {%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}
+    </div>
+    <div class="hs-pgrid {% if section.blocks.size == 3 %}hs-pgrid--3{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <div class="hs-rv" {{ block.shopify_attributes }}>{%- render 'hs-product-card', product: b.product, tag: b.tag, sub: b.sub, pack: b.pack, f_title: b.f_title, f_price: b.f_price, f_compare: b.f_compare, f_url: b.f_url -%}</div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Products","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"cream","label":"Cream"},{"value":"white","label":"White"},{"value":"rose","label":"Rose"},{"value":"sage","label":"Sage"}],"default":"white"},
+{"type":"text","id":"anchor","label":"Anchor ID"},
+{"type":"text","id":"eyebrow","label":"Eyebrow"},
+{"type":"text","id":"title","label":"Title","default":"Shop best sellers"},
+{"type":"text","id":"text","label":"Text"}],
+"blocks":[{"type":"product","name":"Product","settings":[
+{"type":"product","id":"product","label":"Product"},
+{"type":"select","id":"pack","label":"Placeholder packshot","options":[{"value":"stack","label":"Stack"},{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"}],"default":"stack"},
+{"type":"text","id":"tag","label":"Badge","default":"Best seller"},
+{"type":"text","id":"sub","label":"Subline"},
+{"type":"header","content":"Fallback without online store channel"},
+{"type":"text","id":"f_title","label":"Title","default":"The 12-Hour Stack"},
+{"type":"text","id":"f_price","label":"Price","default":"$84.00"},
+{"type":"text","id":"f_compare","label":"Compare-at price","default":"$98.00"},
+{"type":"url","id":"f_url","label":"Link"}]}],
+"presets":[{"name":"HS Products"}]}
+{% endschema %}
+

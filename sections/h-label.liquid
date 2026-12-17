@@ -1,0 +1,20 @@
+{%- assign s = section.settings -%}
+<section class="h-sec h-label" id="label"><div class="t-pw h-label__g">
+  <div>
+    <h2 class="h-h2">{{ s.title }}</h2>
+    {%- if s.text != blank -%}<p class="h-body" style="margin-top:16px">{{ s.text }}</p>{%- endif -%}
+    <ul class="h-checks">{%- assign pts = s.points | split: '|' -%}{%- for x in pts -%}<li>{% render 'hs-icon', name: 'check' %}{{ x | strip }}</li>{%- endfor -%}</ul>
+    <a class="h-btn h-btn--r" href="{{ s.cta_url | default: '/products/clock-in#ingredients' }}">{{ s.cta }}</a>
+  </div>
+  <div class="h-facts" aria-label="{{ s.facts_title }} label">
+    <p class="h-facts__t">{{ s.facts_title }}</p>
+    <p class="h-facts__s"><span>{{ s.facts_sub }}</span><span>Amount</span></p>
+    {%- for block in section.blocks -%}<div class="h-facts__row" {{ block.shopify_attributes }}><span>{{ block.settings.name }}</span><b>{{ block.settings.dose }}</b></div>{%- endfor -%}
+    {%- if s.facts_note != blank -%}<p class="h-facts__note">{{ s.facts_note }}</p>{%- endif -%}
+  </div>
+</div></section>
+{% schema %}
+{"name":"H Label","settings":[{"type":"text","id":"title","label":"Headline","default":"Read the label. We want you to."},{"type":"textarea","id":"text","label":"Text"},{"type":"text","id":"points","label":"Points (separate with |)","default":"Every dose listed | No proprietary blends | Caffeine listed in mg"},{"type":"text","id":"cta","label":"Button","default":"See the label"},{"type":"url","id":"cta_url","label":"Button-Link"},{"type":"text","id":"facts_title","label":"Label title","default":"Clock-In"},{"type":"text","id":"facts_sub","label":"Label subline","default":"Per serving (1 stick)"},{"type":"text","id":"facts_note","label":"Footnote","default":"Doses pending final supplier label."}],
+"blocks":[{"type":"r","name":"Row","settings":[{"type":"text","id":"name","label":"Ingredient"},{"type":"text","id":"dose","label":"Amount"}]}],"presets":[{"name":"H Label"}]}
+{% endschema %}
+

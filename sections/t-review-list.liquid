@@ -1,0 +1,17 @@
+{%- assign s = section.settings -%}
+{%- if s.app_html != blank or request.design_mode -%}
+<section class="t-rl"><div class="t-pw t-rl__wrap">
+  {%- if s.app_html != blank -%}{{ s.app_html }}{%- else -%}
+  <div class="t-rl__sum">
+    <div class="t-rl__score"><b>–</b><span style="letter-spacing:2px">☆☆☆☆☆</span><small>No reviews yet</small></div>
+    <ul class="t-rl__bars">{%- for i in (1..5) -%}{%- assign st = 6 | minus: i -%}<li><span>{{ st }}★</span><i></i><span>0</span></li>{%- endfor -%}</ul>
+    <a class="t-rl__btn" href="{{ s.write_url | default: '#' }}">Write a Review</a>
+  </div>
+  <p class="t-rl__empty">{{ s.empty }}</p>
+  {%- endif -%}
+</div></section>
+{%- endif -%}
+{% schema %}
+{"name":"T Review list","settings":[{"type":"liquid","id":"app_html","label":"Review app widget (Judge.me / Okendo / Loox)"},{"type":"text","id":"empty","label":"Empty text","default":"Real reviews appear here after the first orders. Connect a review app in the field above."},{"type":"url","id":"write_url","label":"Link"}],"presets":[{"name":"T Review list"}]}
+{% endschema %}
+

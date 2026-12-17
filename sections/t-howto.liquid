@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+{%- capture img1 -%}{%- if s.img1 != blank -%}{{ s.img1 | image_url: width: 800 | image_tag: loading: 'lazy', alt: s.t1 }}{%- else -%}<span class="t-slot"></span>{%- endif -%}{%- endcapture -%}
+{%- capture img2 -%}{%- if s.img2 != blank -%}{{ s.img2 | image_url: width: 800 | image_tag: loading: 'lazy', alt: s.t2 }}{%- else -%}<span class="t-slot"></span>{%- endif -%}{%- endcapture -%}
+{%- capture img3 -%}{%- if s.img3 != blank -%}{{ s.img3 | image_url: width: 800 | image_tag: loading: 'lazy', alt: s.t3 }}{%- else -%}<span class="t-slot"></span>{%- endif -%}{%- endcapture -%}
+<section class="t-how"><div class="t-pw">
+  <h2 class="t-how__h">{{ s.title }}</h2>
+  <div class="t-how__d">
+    <div class="t-how__row t-how__row--top">
+      <div class="t-how__step"><h3 class="t-how__t">{{ s.t1 }}</h3><p class="t-how__p">{{ s.p1 }}</p></div>
+      <div class="t-how__step"><div class="t-how__img">{{ img2 }}</div></div>
+      <div class="t-how__step"><h3 class="t-how__t">{{ s.t3 }}</h3><p class="t-how__p">{{ s.p3 }}</p></div>
+    </div>
+    <div class="t-how__line"><button class="t-how__node" style="left:16.66%" data-t-node="0">1</button><button class="t-how__node" style="left:50%" data-t-node="1">2</button><button class="t-how__node" style="left:83.33%" data-t-node="2">3</button></div>
+    <div class="t-how__row t-how__row--bot">
+      <div class="t-how__step"><div class="t-how__img">{{ img1 }}</div></div>
+      <div class="t-how__step"><h3 class="t-how__t">{{ s.t2 }}</h3><p class="t-how__p">{{ s.p2 }}</p></div>
+      <div class="t-how__step"><div class="t-how__img">{{ img3 }}</div></div>
+    </div>
+  </div>
+  <div class="t-how__m">
+    <div class="t-mstep"><div class="t-mstep__n">1</div><div class="t-mstep__c"><h3 class="t-how__t">{{ s.t1 }}</h3><p class="t-how__p">{{ s.p1 }}</p><div class="t-how__img">{{ img1 }}</div></div></div>
+    <div class="t-mstep"><div class="t-mstep__n">2</div><div class="t-mstep__c"><h3 class="t-how__t">{{ s.t2 }}</h3><p class="t-how__p">{{ s.p2 }}</p><div class="t-how__img">{{ img2 }}</div></div></div>
+    <div class="t-mstep"><div class="t-mstep__n">3</div><div class="t-mstep__c"><h3 class="t-how__t">{{ s.t3 }}</h3><p class="t-how__p">{{ s.p3 }}</p><div class="t-how__img">{{ img3 }}</div></div></div>
+  </div>
+</div></section>
+{% schema %}
+{"name":"T How to use","settings":[{"type":"text","id":"title","label":"Title","default":"How To Use"},
+{"type":"text","id":"t1","label":"Step 1","default":"Step 1 - Add Powder"},{"type":"textarea","id":"p1","label":"Text 1"},{"type":"image_picker","id":"img1","label":"Image 1"},{"type":"text","id":"ph1","label":"Placeholder 1","default":"Photo: stick pack into water bottle"},
+{"type":"text","id":"t2","label":"Step 2","default":"Step 2 - Shake It Up"},{"type":"textarea","id":"p2","label":"Text 2"},{"type":"image_picker","id":"img2","label":"Image 2"},{"type":"text","id":"ph2","label":"Placeholder 2","default":"Photo: shaking the bottle"},
+{"type":"text","id":"t3","label":"Step 3","default":"Step 3 - Clock In"},{"type":"textarea","id":"p3","label":"Text 3"},{"type":"image_picker","id":"img3","label":"Image 3"},{"type":"text","id":"ph3","label":"Placeholder 3","default":"Photo: drinking it before the shift"}],"presets":[{"name":"T How to use"}]}
+{% endschema %}
+

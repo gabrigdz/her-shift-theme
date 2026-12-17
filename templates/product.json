@@ -1,0 +1,747 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "hs-tn",
+  "sections": {
+    "main": {
+      "type": "t-main-product",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "kind": "offer",
+            "pack": "stack",
+            "label": "The 12-Hour Stack"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "kind": "benefits",
+            "pack": "in",
+            "label": "Clock-In benefits"
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "kind": "promise",
+            "pack": "in",
+            "label": "90-Day Shift Promise"
+          }
+        },
+        "s4": {
+          "type": "slide",
+          "settings": {
+            "kind": "steps",
+            "pack": "in",
+            "label": "How to use Clock-In"
+          }
+        },
+        "s5": {
+          "type": "slide",
+          "settings": {
+            "kind": "label",
+            "pack": "in",
+            "label": "Clock-In Supplement Facts"
+          }
+        },
+        "s6": {
+          "type": "slide",
+          "settings": {
+            "kind": "photo",
+            "pack": "in",
+            "label": "Clock-In on shift"
+          }
+        },
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bolt",
+            "text": "Energy before your shift*"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "cookie",
+            "text": "Craving support after*"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "moon",
+            "text": "Built for 12s, days or nights"
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "text": "Covered by the 90-Day Shift Promise"
+          }
+        },
+        "p1": {
+          "type": "plan",
+          "settings": {
+            "value": "3-Month Supply",
+            "days": 90,
+            "mode": "auto",
+            "badge": "Best value · Buy 2, Get 1 Free",
+            "badge_style": "lime",
+            "title": "3 Months",
+            "sub_t": "3 Packs / 90 Servings",
+            "summary": "90-Day Supply | 2 Packs + 1 Pack Free",
+            "renew": "every 3 months",
+            "free_ship": true,
+            "gifts": true,
+            "selected": true
+          }
+        },
+        "p2": {
+          "type": "plan",
+          "settings": {
+            "value": "1-Month Supply",
+            "days": 30,
+            "mode": "auto",
+            "hide_no_sub": true,
+            "title": "30-Day Supply",
+            "sub_t": "1 Pack / 30 Servings",
+            "summary": "30-Day Supply | 1 Pack",
+            "renew": "every month"
+          }
+        },
+        "p3": {
+          "type": "plan",
+          "settings": {
+            "value": "1-Month Supply",
+            "days": 30,
+            "mode": "one",
+            "or_before": true,
+            "title": "1 Month · One-Time Purchase",
+            "sub_t": "1 Pack / 30 Servings",
+            "summary": "One-Time Purchase | 1 Pack"
+          }
+        },
+        "g1": {
+          "type": "gift",
+          "settings": {
+            "icon": "gift",
+            "title": "Mystery Gift",
+            "value": ""
+          }
+        },
+        "g2": {
+          "type": "gift",
+          "settings": {
+            "icon": "book",
+            "title": "Shift Meal Guide",
+            "value": ""
+          }
+        },
+        "g3": {
+          "type": "gift",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "value": ""
+          }
+        },
+        "w1": {
+          "type": "win",
+          "settings": {}
+        },
+        "w2": {
+          "type": "win",
+          "settings": {}
+        },
+        "w3": {
+          "type": "win",
+          "settings": {}
+        },
+        "a1": {
+          "type": "acc",
+          "settings": {
+            "q": "What's In This?",
+            "a": "<p>8 active ingredients per serving: Green Tea Extract 500mg, L-Ornithine 500mg, Caffeine 100mg, L-Theanine 100mg, Dandelion Root 50mg, Grains of Paradise 40mg, Synephrine 30mg and Piperine 5mg. Full label coming from the supplier.</p>"
+          }
+        },
+        "a2": {
+          "type": "acc",
+          "settings": {
+            "q": "How / Why Does It Work?",
+            "a": "<p>Clock-In starts your shift with steady energy. Clock-Out is made for the craving after. One system for both ends of your shift.*</p>"
+          }
+        },
+        "a3": {
+          "type": "acc",
+          "settings": {
+            "q": "90-Day Shift Promise",
+            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. Dated scale photo on day 1 and day 90 required. Results vary.</p>"
+          }
+        },
+        "a4": {
+          "type": "acc",
+          "settings": {
+            "q": "When / How To Use?",
+            "a": "<p>Clock-In before your shift. Clock-Out after your shift or when the craving hits. Follow the directions on each label.</p>"
+          }
+        },
+        "a5": {
+          "type": "acc",
+          "settings": {
+            "q": "Shipping & Subscription Info?",
+            "a": "<p>Free shipping on orders over $75. Subscriptions can be paused, skipped or cancelled anytime from your account.</p>"
+          }
+        },
+        "p2m": {
+          "type": "plan",
+          "settings": {
+            "value": "2-Month Supply",
+            "days": 60,
+            "mode": "auto",
+            "badge": "",
+            "badge_style": "raspberry",
+            "title": "2 Months",
+            "sub_t": "2 Packs / 60 Servings",
+            "summary": "60-Day Supply | 2 Packs",
+            "renew": "every 2 months",
+            "free_ship": true,
+            "gifts": false,
+            "selected": false
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "p1",
+        "p2m",
+        "p2",
+        "p3",
+        "g1",
+        "g2",
+        "g3",
+        "w1",
+        "w2",
+        "w3",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "settings": {
+        "short_name": "The 12-Hour Stack",
+        "title": "Clock-In + Clock-Out",
+        "plan_heading": "Choose your shift plan",
+        "urg_text": "Holiday Sale ends Dec 31 at 11:59 PM ET. Free gifts while supplies last."
+      }
+    },
+    "reviews": {
+      "type": "t-reviews",
+      "blocks": {
+        "r1": {
+          "type": "r",
+          "settings": {
+            "headline": "6-Week Check-In"
+          }
+        },
+        "r2": {
+          "type": "r",
+          "settings": {
+            "wide": true,
+            "headline": "Before / After"
+          }
+        },
+        "r3": {
+          "type": "r",
+          "settings": {
+            "headline": "After 30 Days"
+          }
+        },
+        "r4": {
+          "type": "r",
+          "settings": {
+            "wide": true,
+            "headline": "Before / After"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {}
+    },
+    "ingredients": {
+      "type": "t-ingredients",
+      "blocks": {
+        "i1": {
+          "type": "i",
+          "settings": {
+            "group": "Boosts Metabolism",
+            "dose": "500mg",
+            "name": "Green Tea Extract",
+            "text": "Supports fat metabolism"
+          }
+        },
+        "i2": {
+          "type": "i",
+          "settings": {
+            "group": "Boosts Metabolism",
+            "dose": "40mg",
+            "name": "Grains of Paradise",
+            "text": "Supports calorie burn"
+          }
+        },
+        "i3": {
+          "type": "i",
+          "settings": {
+            "group": "Boosts Metabolism",
+            "dose": "30mg",
+            "name": "Synephrine",
+            "text": "Supports metabolic rate"
+          }
+        },
+        "i4": {
+          "type": "i",
+          "settings": {
+            "group": "Boosts Metabolism",
+            "dose": "50mg",
+            "name": "Dandelion Root",
+            "text": "Helps with water retention"
+          }
+        },
+        "i5": {
+          "type": "i",
+          "settings": {
+            "group": "Boosts Metabolism",
+            "dose": "5mg",
+            "name": "Piperine",
+            "text": "Helps absorption"
+          }
+        },
+        "i6": {
+          "type": "i",
+          "settings": {
+            "group": "Clean Energy",
+            "dose": "100mg",
+            "name": "Caffeine",
+            "text": "Energy for the shift"
+          }
+        },
+        "i7": {
+          "type": "i",
+          "settings": {
+            "group": "Clean Energy",
+            "dose": "100mg",
+            "name": "L-Theanine",
+            "text": "Calm focus, no jitters"
+          }
+        },
+        "i8": {
+          "type": "i",
+          "settings": {
+            "group": "Clean Energy",
+            "dose": "500mg",
+            "name": "L-Ornithine",
+            "text": "Supports recovery"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8"
+      ],
+      "settings": {
+        "title": "What is inside",
+        "title_hl": "Clock-In",
+        "note": "Clock-Out label coming from our supplier. Doses pending final supplier label."
+      }
+    },
+    "videos": {
+      "type": "t-videos",
+      "blocks": {
+        "v1": {
+          "type": "v",
+          "settings": {
+            "label": "TASTE"
+          }
+        },
+        "v2": {
+          "type": "v",
+          "settings": {
+            "label": "BENEFITS"
+          }
+        },
+        "v3": {
+          "type": "v",
+          "settings": {
+            "label": "INGREDIENTS"
+          }
+        },
+        "v4": {
+          "type": "v",
+          "settings": {
+            "label": "RESULTS"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {}
+    },
+    "offer": {
+      "type": "t-offer",
+      "blocks": {
+        "o1": {
+          "type": "g",
+          "settings": {
+            "icon": "gift",
+            "title": "Mystery Gift",
+            "value": ""
+          }
+        },
+        "o2": {
+          "type": "g",
+          "settings": {
+            "icon": "book",
+            "title": "Shift Meal Guide",
+            "value": ""
+          }
+        },
+        "o3": {
+          "type": "g",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "value": ""
+          }
+        },
+        "o4": {
+          "type": "g",
+          "settings": {
+            "icon": "shield",
+            "title": "90-Day Shift Promise",
+            "value": "",
+            "label": "Included"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ],
+      "settings": {
+        "short_name": "The 12-Hour Stack",
+        "pack": "stack",
+        "t1": "Clock in. Clock out.",
+        "t2": "Feel like you again."
+      }
+    },
+    "why": {
+      "type": "t-why",
+      "blocks": {
+        "c1": {
+          "type": "c",
+          "settings": {
+            "ph": "Photo: nurse on a 12",
+            "title": "Built for 12-hour shifts",
+            "text": "One stick before you clock in. Steady energy that lasts the shift, not a spike and crash."
+          }
+        },
+        "c2": {
+          "type": "c",
+          "settings": {
+            "ph": "Photo: break room",
+            "title": "Quiets break-room cravings",
+            "text": "Fewer donuts at the nurses' station, fewer drive-thrus on the way home."
+          }
+        },
+        "c3": {
+          "type": "c",
+          "settings": {
+            "ph": "Photo: shaking bottle",
+            "title": "Takes 10 seconds",
+            "text": "Tear, pour, shake. Fits in a locker, a scrub pocket or a lunch bag."
+          }
+        },
+        "c4": {
+          "type": "c",
+          "settings": {
+            "ph": "Photo: after shift",
+            "title": "Pairs with Clock-Out",
+            "text": "Clock-In for your shift, Clock-Out for the evening. Made to work together."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "title": "Why The 12-Hour Stack?",
+        "text": "You give 12 hours to everyone else. Clock-In gives some of that energy back to you."
+      }
+    },
+    "stats": {
+      "type": "t-stats",
+      "blocks": {
+        "n1": {
+          "type": "s",
+          "settings": {
+            "n": "8",
+            "t": "active ingredients"
+          }
+        },
+        "n2": {
+          "type": "s",
+          "settings": {
+            "n": "100 mg",
+            "t": "caffeine per serving"
+          }
+        },
+        "n3": {
+          "type": "s",
+          "settings": {
+            "n": "1",
+            "t": "stick before each shift"
+          }
+        },
+        "n4": {
+          "type": "s",
+          "settings": {
+            "n": "90",
+            "t": "day Shift Promise"
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "settings": {}
+    },
+    "howto": {
+      "type": "t-howto",
+      "settings": {
+        "p1": "Tear open one stick and pour it into 12–16 oz of cold water.",
+        "p2": "Shake for 10 seconds until it's fully mixed.",
+        "p3": "Drink it before your shift starts. Not close to the sleep you get after."
+      }
+    },
+    "reviewlist": {
+      "type": "t-review-list",
+      "settings": {}
+    },
+    "iconbar": {
+      "type": "t-iconbar",
+      "settings": {}
+    },
+    "help": {
+      "type": "t-help",
+      "blocks": {
+        "h1": {
+          "type": "p",
+          "settings": {
+            "cat": "Best Sellers",
+            "pack": "stack",
+            "tag": "Best value",
+            "sub": "Clock-In + Clock-Out",
+            "f_title": "The 12-Hour Stack",
+            "f_price": "$84.00",
+            "f_compare": "$98.00",
+            "url": "/products/the-12-hour-stack"
+          }
+        },
+        "h2": {
+          "type": "p",
+          "settings": {
+            "cat": "Best Sellers",
+            "pack": "out",
+            "sub": "For after your shift",
+            "f_title": "Clock-Out",
+            "f_price": "$44.00",
+            "f_compare": "$49.00",
+            "url": "/products/clock-out"
+          }
+        },
+        "h3": {
+          "type": "p",
+          "settings": {
+            "cat": "Energy",
+            "pack": "in",
+            "sub": "Before your shift",
+            "f_title": "Clock-In",
+            "f_price": "$44.00",
+            "f_compare": "$49.00",
+            "url": "/products/clock-in"
+          }
+        },
+        "h4": {
+          "type": "p",
+          "settings": {
+            "cat": "Cravings",
+            "pack": "out",
+            "sub": "Evening cravings",
+            "f_title": "Clock-Out",
+            "f_price": "$44.00",
+            "f_compare": "$49.00",
+            "url": "/products/clock-out"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "t-faq",
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "Who is Clock-In for?",
+            "a": "<p>Women who work long, physical shifts: nurses, CNAs, retail, servers, warehouse. Anyone who's on her feet and running on fumes.</p>"
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "When should I take it?",
+            "a": "<p>One stick before your shift. If you work nights, take it at the start of your shift, not before sleep.</p>"
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "How much caffeine is in it?",
+            "a": "<p>100mg per serving, about one cup of coffee, paired with 100mg L-Theanine.</p>"
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "Can I take it with Clock-Out?",
+            "a": "<p>Yes. Clock-In is for your shift, Clock-Out for the evening. Together they're The 12-Hour Stack.</p>"
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "How does the Shift Promise work?",
+            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we refund your order. Dated scale photos on day 1 and day 90 required.</p>"
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "q": "Can I cancel my subscription?",
+            "a": "<p>Yes, pause, skip or cancel anytime from your account.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {}
+    },
+    "shift": {
+      "type": "h-shift",
+      "blocks": {
+        "d": {
+          "type": "s",
+          "settings": {
+            "label": "Days",
+            "in": "Before you clock in, with breakfast or on the drive.",
+            "out": "Right after the meal you eat when you get home from your shift."
+          }
+        },
+        "n": {
+          "type": "s",
+          "settings": {
+            "label": "Nights",
+            "in": "Before your night shift starts. Not close to the sleep you get after.",
+            "out": "Right after the meal you eat when you get home."
+          }
+        },
+        "m": {
+          "type": "s",
+          "settings": {
+            "label": "Mixed",
+            "in": "Before every shift, whenever it starts. Skip it when sleep is close.",
+            "out": "After every shift, right after your meal at home."
+          }
+        }
+      },
+      "block_order": [
+        "d",
+        "n",
+        "m"
+      ],
+      "settings": {
+        "default_tab": 2,
+        "link_url": "#ingredients"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "ingredients",
+    "videos",
+    "offer",
+    "shift",
+    "why",
+    "stats",
+    "howto",
+    "reviewlist",
+    "iconbar",
+    "help",
+    "faq"
+  ]
+}

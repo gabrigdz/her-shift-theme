@@ -1,0 +1,538 @@
+{
+  "layout": "hs-tn",
+  "sections": {
+    "hero": {
+      "type": "h-hero",
+      "blocks": {
+        "t1": {
+          "type": "t",
+          "settings": {
+            "icon": "bolt",
+            "text": "Energy without the crash*"
+          }
+        },
+        "t2": {
+          "type": "t",
+          "settings": {
+            "icon": "cookie",
+            "text": "Stops after-shift cravings*"
+          }
+        },
+        "t3": {
+          "type": "t",
+          "settings": {
+            "icon": "flame",
+            "text": "Supports fat burning*"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "eyebrow": "Nutrition for hardworking women",
+        "title": "OUR BIGGEST SALE EVER!",
+        "sub": "Clock-In before your shift. Clock-Out after. Lose the weight you gained taking care of everyone else.*",
+        "cta": "Get My 12-Hour Stack",
+        "cta_url": "",
+        "link": "How it works",
+        "link_url": "",
+        "tc_shift": "Night shift · 7p–7a",
+        "tc1": "Before your shift",
+        "tc1_time": "6:45p",
+        "tc2": "After your meal",
+        "tc2_time": "7:45a",
+        "tc3": "Bed, no snack run",
+        "tc3_sub": "You did it again",
+        "tc3_time": "8:15a"
+      }
+    },
+    "thanks": {
+      "type": "h-band",
+      "settings": {
+        "title": "Nobody thanks you for the 12 hours. We do",
+        "dot": true,
+        "text": "You're on your feet for the patients, the shoppers, the tables, the kids, the whole house. No wonder you stopped putting yourself on the list.",
+        "cta": "",
+        "cta_url": ""
+      }
+    },
+    "pain": {
+      "type": "h-pain",
+      "settings": {
+        "title": "Sound familiar?",
+        "no_title": "Your shift right now",
+        "no": "The 3am vending machine | The break room goodies, again | The healthy lunch you packed and never ate | The hour-10 crash | Scrubs that fit last year",
+        "yes_title": "Your shift with Her Shift",
+        "yes": "Steady energy from the start of your shift* | Fewer after-shift snack runs* | One plan for days, nights or both | 90 days to see it for yourself",
+        "cta": "Get My 12-Hour Stack",
+        "cta_url": ""
+      }
+    },
+    "fault": {
+      "type": "h-cards",
+      "blocks": {
+        "c1": {
+          "type": "c",
+          "settings": {
+            "icon": "heart",
+            "text": "Pregnancy, kids, caring for everyone else. Your body carried a lot."
+          }
+        },
+        "c2": {
+          "type": "c",
+          "settings": {
+            "icon": "moon",
+            "text": "Night shifts and no real breaks make you eat when you're tired, not hungry."
+          }
+        },
+        "c3": {
+          "type": "c",
+          "settings": {
+            "icon": "cookie",
+            "text": "The break room is full of goodies, and it's been a long night."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "title": "It's not you. It's the shift.",
+        "close": "You didn't \"let yourself go.\" You gave yourself away, to patients, customers, kids and double shifts.",
+        "cta": "Get My 12-Hour Stack",
+        "cta_url": ""
+      }
+    },
+    "system": {
+      "type": "h-system",
+      "blocks": {
+        "p1": {
+          "type": "p",
+          "settings": {
+            "product": "clock-in",
+            "stripe": "in",
+            "when": "Before your shift.",
+            "name": "Clock-In",
+            "text": "Made to start your shift with steady energy.*",
+            "f_price": "$44.00",
+            "f_compare": "$49.00",
+            "url": "/products/clock-in",
+            "cta": "Shop Clock-In"
+          }
+        },
+        "p2": {
+          "type": "p",
+          "settings": {
+            "product": "clock-out",
+            "stripe": "out",
+            "when": "After your shift.",
+            "name": "Clock-Out",
+            "text": "Made for the moment the snack craving shows up.*",
+            "f_price": "$44.00",
+            "f_compare": "$49.00",
+            "url": "/products/clock-out",
+            "cta": "Shop Clock-Out"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2"
+      ],
+      "settings": {
+        "title": "Two steps. One for each end of your shift.",
+        "stack": "the-12-hour-stack",
+        "stack_title": "Better together: The 12-Hour Stack",
+        "stack_text": "Clock-In + Clock-Out. The whole shift, covered.",
+        "stack_price": "$84.00",
+        "stack_compare": "$98.00",
+        "stack_save": "Save $14",
+        "stack_cta": "Get the Stack"
+      }
+    },
+    "shift": {
+      "type": "h-shift",
+      "blocks": {
+        "d": {
+          "type": "s",
+          "settings": {
+            "label": "Days",
+            "in": "Before you clock in, with breakfast or on the drive.",
+            "out": "Right after the meal you eat when you get home from your shift.",
+            "rec": "Day shift? Start with The 12-Hour Stack.",
+            "rec_cta": "Get the Stack",
+            "rec_url": ""
+          }
+        },
+        "n": {
+          "type": "s",
+          "settings": {
+            "label": "Nights",
+            "in": "Before your night shift starts. Not close to the sleep you get after.",
+            "out": "Right after the meal you eat when you get home.",
+            "rec": "Night shift? The 12-Hour Stack covers both ends.",
+            "rec_cta": "Get the Stack",
+            "rec_url": ""
+          }
+        },
+        "m": {
+          "type": "s",
+          "settings": {
+            "label": "Mixed",
+            "in": "Before every shift, whenever it starts. Skip it when sleep is close.",
+            "out": "After every shift, right after your meal at home.",
+            "rec": "Rotating? The 12-Hour Stack follows your schedule.",
+            "rec_cta": "Get the Stack",
+            "rec_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "d",
+        "n",
+        "m"
+      ],
+      "settings": {
+        "title": "What's your shift?",
+        "text": "Days, nights or a schedule that changes every week. Pick yours.",
+        "default_tab": 2,
+        "note": "Timing and caffeine details are on the label.",
+        "link": "See the full label",
+        "link_url": ""
+      }
+    },
+    "compare": {
+      "type": "h-compare",
+      "blocks": {
+        "r1": {
+          "type": "r",
+          "settings": {
+            "label": "Made for 12-hour shifts",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "no",
+            "v4": "no"
+          }
+        },
+        "r2": {
+          "type": "r",
+          "settings": {
+            "label": "Energy without the crash*",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "no",
+            "v4": "no"
+          }
+        },
+        "r3": {
+          "type": "r",
+          "settings": {
+            "label": "Help with after-shift cravings*",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "yes",
+            "v4": "Varies"
+          }
+        },
+        "r4": {
+          "type": "r",
+          "settings": {
+            "label": "No needles, no prescription",
+            "v1": "yes",
+            "v2": "yes",
+            "v3": "no",
+            "v4": "yes"
+          }
+        },
+        "r5": {
+          "type": "r",
+          "settings": {
+            "label": "90-day money-back promise",
+            "v1": "yes",
+            "v2": "no",
+            "v3": "no",
+            "v4": "no"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "settings": {
+        "title": "Her Shift vs. the usual fixes",
+        "c1": "Her Shift",
+        "c2": "Energy drinks",
+        "c3": "Prescription shots",
+        "c4": "Willpower",
+        "cta": "Get My 12-Hour Stack",
+        "cta_url": ""
+      }
+    },
+    "label": {
+      "type": "h-label",
+      "blocks": {
+        "r1": {
+          "type": "r",
+          "settings": {
+            "name": "Green Tea Extract",
+            "dose": "500 mg"
+          }
+        },
+        "r2": {
+          "type": "r",
+          "settings": {
+            "name": "L-Ornithine",
+            "dose": "500 mg"
+          }
+        },
+        "r3": {
+          "type": "r",
+          "settings": {
+            "name": "Caffeine",
+            "dose": "100 mg"
+          }
+        },
+        "r4": {
+          "type": "r",
+          "settings": {
+            "name": "L-Theanine",
+            "dose": "100 mg"
+          }
+        },
+        "r5": {
+          "type": "r",
+          "settings": {
+            "name": "Dandelion Root",
+            "dose": "50 mg"
+          }
+        },
+        "r6": {
+          "type": "r",
+          "settings": {
+            "name": "Grains of Paradise",
+            "dose": "40 mg"
+          }
+        },
+        "r7": {
+          "type": "r",
+          "settings": {
+            "name": "Synephrine",
+            "dose": "30 mg"
+          }
+        },
+        "r8": {
+          "type": "r",
+          "settings": {
+            "name": "Piperine",
+            "dose": "5 mg"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8"
+      ],
+      "settings": {
+        "title": "Read the label. We want you to.",
+        "text": "No mystery blends. Every ingredient and every dose, right on the label, so you can decide for yourself.",
+        "points": "Every dose listed | No proprietary blends | Caffeine listed in mg",
+        "cta": "See the label",
+        "cta_url": "",
+        "facts_title": "Clock-In",
+        "facts_sub": "Per serving (1 stick)",
+        "facts_note": "Doses pending final supplier label."
+      }
+    },
+    "voices": {
+      "type": "t-reviews",
+      "blocks": {
+        "r1": {
+          "type": "r",
+          "settings": {
+            "wide": false,
+            "result": "",
+            "headline": "Review",
+            "quote": "",
+            "name": ""
+          }
+        },
+        "r2": {
+          "type": "r",
+          "settings": {
+            "wide": false,
+            "result": "",
+            "headline": "Review",
+            "quote": "",
+            "name": ""
+          }
+        },
+        "r3": {
+          "type": "r",
+          "settings": {
+            "wide": false,
+            "result": "",
+            "headline": "Review",
+            "quote": "",
+            "name": ""
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "badge": "",
+        "title": "From women on the floor."
+      }
+    },
+    "promise": {
+      "type": "h-promise",
+      "settings": {
+        "title": "The Shift Promise.",
+        "text": "Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. No hassle.",
+        "s1": "Take both daily for 90 days",
+        "s2": "Not down 20 lbs?",
+        "s3": "Email us for a full refund",
+        "link": "Read the full terms",
+        "link_url": ""
+      }
+    },
+    "faq": {
+      "type": "t-faq",
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "When do I take Clock-In and Clock-Out?",
+            "a": "<p>Clock-In before your shift starts. Clock-Out after your shift, or when the craving shows up. Go by your shift, not the clock.</p>"
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "Will it keep me up after a night shift?",
+            "a": "<p>Clock-In has 100 mg of caffeine, about a cup of coffee. Take it at the start of your shift, not close to the sleep you get after. Clock-Out is for after your shift.</p>"
+          }
+        },
+        "q10": {
+          "type": "q",
+          "settings": {
+            "q": "Can I take it with coffee?",
+            "a": "<p>Clock-In already has 100 mg of caffeine. If you drink coffee too, count it toward your daily total and ask your doctor what is right for you.</p>"
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "How much caffeine is in Clock-In?",
+            "a": "<p>100 mg per serving, paired with 100 mg of L-Theanine.</p>"
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "What's in it? Is there a proprietary blend?",
+            "a": "<p>No proprietary blend. Every ingredient and dose is listed on the label.</p>"
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "q": "How does the Shift Promise work?",
+            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. Dated scale photos on day 1 and day 90. Results vary. See full terms.</p>"
+          }
+        },
+        "q7": {
+          "type": "q",
+          "settings": {
+            "q": "Can I cancel my subscription?",
+            "a": "<p>Yes. Pause, skip or cancel anytime from your account.</p>"
+          }
+        },
+        "q8": {
+          "type": "q",
+          "settings": {
+            "q": "How long does shipping take?",
+            "a": "<p>Free shipping on orders over $75. Delivery dates are shown at checkout.</p>"
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "Can I take it with other medications or supplements?",
+            "a": "<p>Ask your doctor or pharmacist before you combine it with medications or other supplements.</p>"
+          }
+        },
+        "q11": {
+          "type": "q",
+          "settings": {
+            "q": "Who should NOT take it?",
+            "a": "<p>Do not take it if you are pregnant or nursing, under 18, sensitive to caffeine, or taking medication, unless your doctor says it is okay.</p>"
+          }
+        },
+        "q9": {
+          "type": "q",
+          "settings": {
+            "q": "Is it safe if I'm pregnant, nursing or have a health condition?",
+            "a": "<p>Talk to your doctor first. Don't use it if you're pregnant or nursing without your doctor's okay.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q10",
+        "q3",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q4",
+        "q11",
+        "q9"
+      ],
+      "settings": {
+        "title": "Frequently Asked Questions"
+      }
+    },
+    "close": {
+      "type": "h-close",
+      "settings": {
+        "title": "You carry everyone. Let us carry the plan",
+        "cta": "Get The 12-Hour Stack",
+        "cta_url": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "thanks",
+    "pain",
+    "fault",
+    "system",
+    "shift",
+    "compare",
+    "label",
+    "voices",
+    "promise",
+    "faq",
+    "close"
+  ]
+}

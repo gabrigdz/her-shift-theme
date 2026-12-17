@@ -1,0 +1,50 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-{{ s.bg }}" id="{{ s.anchor | default: 'reviews' }}">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">
+      {%- if s.rating != blank -%}<div class="hs-rating" style="justify-content:center;margin-bottom:10px"><span class="hs-stars">★★★★★</span><span>{{ s.rating }}</span></div>{%- endif -%}
+      <h2 class="hs-h2">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}
+    </div>
+    {%- if s.app_html != blank -%}{{ s.app_html }}{%- else -%}
+    <div class="hs-rev" id="Rev-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign slot = false -%}{%- if b.quote == blank or b.quote contains '[' -%}{%- assign slot = true -%}{%- endif -%}
+        <article class="hs-rev__c {% if slot %}hs-slot{% endif %}" {{ block.shopify_attributes }}>
+          <div class="hs-rev__m">
+            {%- if b.badge != blank -%}<span class="hs-rev__badge">{{ b.badge }}</span>{%- endif -%}
+            {%- render 'hs-media', image: b.image, alt: b.name, ratio: '1/1', tone: 'rose', label: 'Customer photo', icon: 'camera' -%}
+          </div>
+          <div class="hs-rev__b">
+            <span class="hs-stars" aria-label="5 stars">★★★★★</span>
+            <h3 class="hs-rev__h">{{ b.headline }}</h3>
+            <p class="hs-rev__q">{{ b.quote }}</p>
+            <p class="hs-rev__n">{{ b.name | default: '[Name, Beruf, Schicht]' }}{% if b.verified %} <span style="display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-weight:500">{% render 'hs-icon', name: 'verified' %}Verified buyer</span>{% endif %}</p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    <div class="hs-arrows"><button class="hs-arrow" data-hs-scroll="prev" aria-controls="Rev-{{ section.id }}" aria-label="Previous">{% render 'hs-icon', name: 'arrow-l' %}</button><button class="hs-arrow" data-hs-scroll="next" aria-controls="Rev-{{ section.id }}" aria-label="Next">{% render 'hs-icon', name: 'arrow' %}</button></div>
+    {%- endif -%}
+    <p class="hs-small hs-center" style="margin-top:18px">Results vary.</p>
+  </div>
+</section>
+{% schema %}
+{"name":"HS Reviews","settings":[
+{"type":"select","id":"bg","label":"Background","options":[{"value":"rose","label":"Rose"},{"value":"cream","label":"Cream"},{"value":"white","label":"White"}],"default":"rose"},
+{"type":"text","id":"anchor","label":"Anchor ID","default":"reviews"},
+{"type":"text","id":"rating","label":"Rating line (real numbers only)"},
+{"type":"text","id":"title","label":"Headline","default":"From women on the floor."},
+{"type":"text","id":"text","label":"Text"},
+{"type":"liquid","id":"app_html","label":"Review app widget (e.g. Judge.me)"}],
+"blocks":[{"type":"review","name":"Review","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"text","id":"badge","label":"Badge (e.g. 8 weeks in)"},
+{"type":"text","id":"headline","label":"Heading","default":"Finally something for nights"},
+{"type":"textarea","id":"quote","label":"Quote (real, approved review only)"},
+{"type":"text","id":"name","label":"Name, job, shift"},
+{"type":"checkbox","id":"verified","label":"Verified buyer","default":true}]}],
+"presets":[{"name":"HS Reviews"}]}
+{% endschema %}
+

@@ -1,0 +1,28 @@
+{%- comment -%} Params: product, tag, sub, pack, f_title, f_price, f_compare, f_url (fallbacks while product is not on the Online Store) {%- endcomment -%}
+<div class="hs-pc">
+{%- if product != blank -%}
+  {%- assign v = product.selected_or_first_available_variant -%}
+  <a class="hs-pc__m" href="{{ product.url }}">
+    {%- if product.compare_at_price > product.price -%}{%- assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}<span class="hs-pc__tag">{{ off }}% off</span>{%- endif -%}
+    {%- if tag != blank -%}<span class="hs-pc__tag hs-pc__tag--gold">{{ tag }}</span>{%- endif -%}
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 900 | image_tag: alt: product.title, loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300,450,600,900' }}
+    {%- else -%}
+      {%- render 'hs-pack', kind: pack, label: product.title -%}
+    {%- endif -%}
+  </a>
+  <a class="hs-pc__t" href="{{ product.url }}">{{ product.title }}</a>
+  {%- if sub != blank -%}<p class="hs-pc__sub">{{ sub }}</p>{%- endif -%}
+  <p class="hs-pc__p">{% if product.price_varies %}From {% endif %}<em>{{ product.price_min | money }}</em>{% if product.compare_at_price_max > product.price_min %}<s>{{ product.compare_at_price_max | money }}</s>{% endif %}</p>
+  <button class="hs-btn hs-btn--primary" data-hs-add="{{ v.id }}" {% unless v.available %}disabled{% endunless %}>{% if v.available %}Add to cart{% else %}Sold out{% endif %}</button>
+{%- else -%}
+  <a class="hs-pc__m" href="{{ f_url }}">
+    {%- if tag != blank -%}<span class="hs-pc__tag hs-pc__tag--gold">{{ tag }}</span>{%- endif -%}
+    {%- render 'hs-pack', kind: pack, label: f_title -%}
+  </a>
+  <a class="hs-pc__t" href="{{ f_url }}">{{ f_title }}</a>
+  {%- if sub != blank -%}<p class="hs-pc__sub">{{ sub }}</p>{%- endif -%}
+  <p class="hs-pc__p"><em>{{ f_price }}</em>{% if f_compare != blank %}<s>{{ f_compare }}</s>{% endif %}</p>
+  <a class="hs-btn hs-btn--primary" href="{{ f_url }}">Shop now</a>
+{%- endif -%}
+</div>

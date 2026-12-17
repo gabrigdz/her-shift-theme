@@ -1,0 +1,24 @@
+{%- assign s = section.settings -%}
+<section class="hs-sec bg-berry">
+  <div class="hs-wrap">
+    <div class="hs-head hs-rv">{%- if s.eyebrow != blank -%}<span class="hs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}<h2 class="hs-h2">{{ s.title }}</h2>{%- if s.text != blank -%}<p class="hs-lead">{{ s.text }}</p>{%- endif -%}</div>
+    <ol class="hs-tl">
+      {%- for block in section.blocks -%}
+      <li class="hs-rv" {{ block.shopify_attributes }}><span class="hs-tl__dot">{%- assign ic = block.settings.icon -%}{% render 'hs-icon', name: ic %}</span><div><b>{{ block.settings.when }}</b><p>{{ block.settings.text }}</p></div></li>
+      {%- endfor -%}
+    </ol>
+    <p class="hs-small hs-center" style="margin-top:22px">Results vary. Individual experiences differ.</p>
+    {%- if s.cta != blank -%}<div class="hs-center" style="margin-top:22px"><a class="hs-btn hs-btn--gold" href="{{ s.cta_url | default: '#top' }}">{{ s.cta }}</a></div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"HS Timeline","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"What to expect"},
+{"type":"text","id":"title","label":"Headline","default":"What women on shift notice"},
+{"type":"text","id":"text","label":"Text"},
+{"type":"text","id":"cta","label":"Button"},
+{"type":"url","id":"cta_url","label":"Link"}],
+"blocks":[{"type":"w","name":"Phase","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"bolt","label":"Bolt"},{"value":"cookie","label":"Cookie"},{"value":"scale","label":"Scale"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"bolt"},{"type":"text","id":"when","label":"Period","default":"Week 1"},{"type":"textarea","id":"text","label":"Text","default":"Text"}]}],
+"presets":[{"name":"HS Timeline"}]}
+{% endschema %}
+

@@ -1,0 +1,7 @@
+<section class="t-stats"><div class="t-pw t-stats__g">
+{%- for block in section.blocks -%}<div class="t-stat" {{ block.shopify_attributes }}><b>{{ block.settings.n }}</b><span>{{ block.settings.t }}</span></div>{%- endfor -%}
+</div></section>
+{% schema %}
+{"name":"T Stats","blocks":[{"type":"s","name":"Number","settings":[{"type":"text","id":"n","label":"Number (verified facts only)","default":"8"},{"type":"text","id":"t","label":"Text","default":"active ingredients"}]}],"presets":[{"name":"T Stats"}]}
+{% endschema %}
+

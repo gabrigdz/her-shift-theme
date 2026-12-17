@@ -1,0 +1,33 @@
+{%- assign s = section.settings -%}
+<section class="h-sec p-col"><div class="t-pw">
+  <div class="p-head">
+    <h1 class="h-h1">{{ s.title }}</h1>
+    {%- if s.text != blank -%}<p class="h-body p-head__sub">{{ s.text }}</p>{%- endif -%}
+  </div>
+  <div class="p-grid">
+    {%- for block in section.blocks -%}{%- assign b = block.settings -%}
+      {%- assign pr = all_products[b.handle] -%}
+      {%- assign real = false -%}{%- if pr.title != blank and pr.price > 0 -%}{%- assign real = true -%}{%- endif -%}
+      {%- if real -%}{%- assign url = pr.url -%}{%- assign title = pr.title -%}{%- else -%}{%- assign url = '/products/' | append: b.handle -%}{%- assign title = b.f_title -%}{%- endif -%}
+      <article class="h-prod p-card {% if b.stripe == 'out' %}h-prod--out{% endif %} {% if b.stripe == 'stack' %}p-card--stack{% endif %}" {{ block.shopify_attributes }}>
+        <div class="h-prod__stripe"></div>
+        {%- if real and pr.featured_image.src != blank -%}<a class="h-prod__img" href="{{ url }}">{{ pr.featured_image | image_url: width: 800 | image_tag: alt: title, loading: 'lazy' }}</a>{%- endif -%}
+        <div class="h-prod__b">
+          {%- if b.tag != blank -%}<span class="p-tag">{{ b.tag }}</span>{%- endif -%}
+          <p class="h-prod__when">{{ b.when }}</p>
+          <h2 class="h-prod__name"><a href="{{ url }}">{{ title }}</a></h2>
+          <p class="h-prod__txt">{{ b.text }}</p>
+          <div class="h-prod__ft">
+            <span class="h-price">{%- if real -%}{{ pr.price | money }}{% if pr.compare_at_price > pr.price %}<s>{{ pr.compare_at_price | money }}</s>{% endif %}{%- else -%}{{ b.f_price }}{% if b.f_compare != blank %}<s>{{ b.f_compare }}</s>{% endif %}{%- endif -%}</span>
+            {%- if real and pr.available -%}<button class="h-btn" data-hs-add="{{ pr.selected_or_first_available_variant.id }}">Add to cart</button>{%- else -%}<a class="h-btn" href="{{ url }}">Shop now</a>{%- endif -%}
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+  {%- if s.note != blank -%}<p class="p-note">{{ s.note }}</p>{%- endif -%}
+</div></section>
+{% schema %}
+{"name":"T Product grid","settings":[{"type":"text","id":"title","label":"Heading","default":"Shop all"},{"type":"textarea","id":"text","label":"Text","default":"Two steps for the two ends of your shift. Start with one, or get both and save."},{"type":"text","id":"note","label":"Note","default":"Free shipping on orders over $75. Covered by the 60-day Shift Promise."}],
+"blocks":[{"type":"p","name":"Product","settings":[{"type":"text","id":"handle","label":"Product handle","default":"clock-in"},{"type":"select","id":"stripe","label":"Stripe","options":[{"value":"in","label":"Lime (Clock-In)"},{"value":"out","label":"Raspberry (Clock-Out)"},{"value":"stack","label":"Raspberry card (bundle)"}],"default":"in"},{"type":"text","id":"tag","label":"Tag"},{"type":"text","id":"when","label":"Timing","default":"Before your shift."},{"type":"textarea","id":"text","label":"Text"},{"type":"text","id":"f_title","label":"Fallback title","default":"Clock-In"},{"type":"text","id":"f_price","label":"Fallback price","default":"$44.00"},{"type":"text","id":"f_compare","label":"Fallback compare price"}]}],"presets":[{"name":"T Product grid"}]}
+{% endschema %}
