@@ -252,6 +252,18 @@
         "link": "Read our story",
         "link_url": "/pages/our-story"
       }
+    },
+    "band": {
+      "type": "v-band",
+      "settings": {
+        "image": "shopify://shop_images/hs-band-team.png",
+        "alt": "A nurse, a server and a retail worker walk together outside at sunrise",
+        "title": "Made for the women who run the shift",
+        "text": "Nurses, servers, retail. Long days on your feet, and a plan that finally fits them.",
+        "btn": "Pick your shift",
+        "url": "#shop",
+        "align": "left"
+      }
     }
   },
   "order": [
@@ -259,6 +271,7 @@
     "shop",
     "night",
     "who",
+    "band",
     "promise",
     "founder",
     "faq"

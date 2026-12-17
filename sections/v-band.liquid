@@ -1,0 +1,42 @@
+{%- liquid
+  assign s = section.settings
+  assign img = s.image
+  if img == blank and s.file != blank
+    assign img = images[s.file]
+  endif
+-%}
+<section class="v-band v-band--{{ s.align }}" aria-label="{{ s.title | escape }}">
+  {%- if img != blank -%}
+    {{ img | image_url: width: 2000 | image_tag: loading: 'lazy', class: 'v-band__img', sizes: '100vw', widths: '600,900,1200,1600,2000', alt: s.alt }}
+  {%- endif -%}
+  <div class="v-band__in t-pw">
+    <div class="v-band__box">
+      <h2 class="v-band__t">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="v-band__p">{{ s.text }}</p>{%- endif -%}
+      {%- if s.btn != blank -%}<a class="hs-btn v-band__b" href="{{ s.url }}">{{ s.btn }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% stylesheet %}
+.v-band{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden;background:#FFEAF2}
+.v-band__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+.v-band__in{position:relative;z-index:1;width:100%;padding-top:48px;padding-bottom:48px}
+.v-band__box{max-width:560px;color:#fff}
+.v-band--right .v-band__box{margin-left:auto}
+.v-band__t{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:clamp(28px,6vw,48px);line-height:1.05;color:#fff;margin:0}
+.v-band__p{font-size:18px;line-height:1.5;margin:12px 0 0;color:#fff}
+.v-band__b{margin-top:20px}
+{% endstylesheet %}
+{% schema %}
+{"name":"V Image band","settings":[
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"file","label":"File name fallback","default":"hs-band-team.png"},
+{"type":"text","id":"alt","label":"Alt text","default":"Women walking together after a shift"},
+{"type":"select","id":"align","label":"Text side","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"}],"default":"left"},
+{"type":"text","id":"title","label":"Title","default":"Made for the women who run the shift"},
+{"type":"textarea","id":"text","label":"Text"},
+{"type":"text","id":"btn","label":"Button"},
+{"type":"url","id":"url","label":"Button link"}
+],"presets":[{"name":"V Image band"}]}
+{% endschema %}

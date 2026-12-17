@@ -739,11 +739,22 @@
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
       }
+    },
+    "band": {
+      "type": "v-band",
+      "settings": {
+        "image": "shopify://shop_images/hs-goal-energy.png",
+        "alt": "A server laughing behind a diner counter with a coffee in the morning",
+        "title": "Before the shift, not after",
+        "text": "Take Clock-In before you head out and let the shift do the work.*",
+        "align": "left"
+      }
     }
   },
   "order": [
     "main",
     "reviews",
+    "band",
     "feature",
     "howto",
     "shift",

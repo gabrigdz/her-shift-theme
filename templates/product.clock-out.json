@@ -554,11 +554,22 @@
         "cta": "Choose your plan",
         "cta_url": "#MainContent"
       }
+    },
+    "band": {
+      "type": "v-band",
+      "settings": {
+        "image": "shopify://shop_images/hs-meal.png",
+        "alt": "A simple dinner plate on a kitchen table in the evening, work clogs on the floor",
+        "title": "Eat your meal. Then Clock-Out",
+        "text": "Take it right after your post-shift meal, so the late snack run never starts.*",
+        "align": "left"
+      }
     }
   },
   "order": [
     "main",
     "reviews",
+    "band",
     "feature",
     "howto",
     "shift",
