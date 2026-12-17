@@ -6,12 +6,13 @@ Built from: taste-skill (product kind), hallmark floor, ui-ux-pro-max, unslop. A
 Editorial and warm. Real-looking women at work lead every screen. One idea per screen, big serif type, quiet chrome.
 
 ## Color (tokens in assets/her-shift-v.css)
-Palette "Strawberry Pop + Sunshine" (Gabi's pick, 17.12.2026, from the moodboards):
-- White `--pg` page, Milk `--p` #FFF0F3 and `--p2` #FFE1EB section bands
-- Text black #111 (`--ink`). No dark bands: former dark bands are light pink `--p2` or hot pink `--hp` with black text (Gabi 17.12)
-- Button pink `--r` #E0006A (white text passes 4.5:1), prices, links
-- Hot Pink `--hp` #FF2D87 decorative only: dots, numbers, ticks, packs (fails as small text on white)
-- Sunshine `--y` #FFD400: only the offer chip and cart count (Gabi wants very little yellow). `--l` now maps to hot pink.
+Palette v4 (Gabi 17.12.2026, 21:04):
+- ONE pink #FF2D87 (`--r`, same as the ticker) for headlines, logo, buttons, bands. No second dark pink.
+- ONE light pink #FFE6EF (`--p`) for section backgrounds. White page otherwise.
+- Body text black #111. Headlines always pink.
+- On hot-pink bands (ticker, stack bar, closing panel, footer, cart head) text is light pink #FFF0F5.
+- Butter yellow #FFE38A (`--y`) as a small detail in every section: bar under each h2, step numbers, offer chip, highlighter in hero, cart count. Never a big area.
+- Buttons: pink with light-pink text, 19px/800 (large-text contrast); on pink bands buttons are butter yellow with black text.
 
 ## Type
 - Bowlby One (400 only, font-synthesis off) for headings and logo, no negative tracking.

@@ -293,3 +293,91 @@ html.lenis,html.lenis body{height:auto}
 .t-plan__badge--lime{background:var(--hp)}
 .t-ft__cols h3{color:#111}
 .v-hero__trust svg{color:var(--r)}
+
+/* =========================================================
+   v4 (Gabi 17.12 21:04): ONE pink #FF2D87 + one light pink,
+   headlines pink, body black, butter yellow as a tiny detail
+   in every section, hot-pink bands carry light-pink text.
+   ========================================================= */
+:root{--r:#FF2D87;--rd:#E81E77;--hp:#FF2D87;--l:#FF2D87;--ld:#E81E77;--p:#FFE6EF;--p2:#FFE6EF;--pt:#FFF0F5;--y:#FFE38A;--ink:#111111;--ink2:#3F3F3F}
+/* headlines pink, text black */
+.t main :where(h1,h2,h3),.t .v-h2,.t .h-h2,.t .t-faq__h,.v-step__name a,.v-night__t,.v-who__f figcaption strong{color:var(--r)}
+.t{color:var(--ink)}
+.v-lead,.v-step__txt,.v-night__x,.v-who__f figcaption{color:var(--ink2)}
+/* butter yellow detail under every section headline */
+.t main h2::after{content:"";display:block;width:56px;height:6px;border-radius:3px;background:var(--y);margin:16px 0 0}
+.t main h2.v-c::after{margin-left:auto;margin-right:auto}
+.v-who__f figcaption strong{box-shadow:inset 0 -.35em 0 var(--y)}
+.v-step__n,.v-step--in .v-step__n{background:var(--y);color:#111}
+.v-night__dot{border-color:var(--r)}
+.v-night__stop.is-on .v-night__dot{background:var(--y);border-color:var(--r)}
+.v-vs__c--yes li::before{background-color:var(--r)}
+.v-promise__steps span{background:var(--y);color:#111}
+.v-feature__list svg{background:var(--y);color:#111}
+.v-story__card{border-top:6px solid var(--y)}
+.t-faq details[open] summary{box-shadow:inset 4px 0 0 var(--y);padding-left:12px}
+.t-stats .t-stat b{color:var(--r)}
+.t-stats .t-stat::after{content:"";display:block;width:32px;height:5px;border-radius:3px;background:var(--y);margin:10px auto 0}
+.t-plan.is-on{box-shadow:0 0 0 3px var(--y)}
+/* buttons: knall pink, bold, light-pink text (large-text size for contrast) */
+.v-btn,.t .h-btn,.t-atc,.hs-empty .hs-btn,.hs-cart__ft .hs-btn,.hs-mnav__cta .hs-btn{background:var(--r);color:var(--pt);font-size:19px;font-weight:800}
+.v-btn:hover,.t .h-btn:hover,.t-atc:hover{background:var(--rd);color:#fff}
+.v-btn--ink{background:var(--r);color:var(--pt)}
+.v-step__ft .v-btn{font-size:18px}
+/* hot pink bands: light pink text */
+.t-ann{background:var(--r);color:var(--pt)}
+.t-ann__track span{font-weight:700}
+.v-stack{background:var(--r);color:var(--pt)}
+.v-stack__s,.v-stack__t,.v-price--light,.v-price--light s{color:var(--pt)}
+.v-stack .v-btn{background:var(--y);color:#111}
+.v-stack .v-btn:hover{background:#fff;color:#111}
+.t-ft{--p:var(--pt);--p80:rgba(255,240,245,.92);--p14:rgba(255,240,245,.3);--l:var(--pt);background:var(--r);color:var(--pt)}
+.t-ft .t-logo,.t-ft .t-ft__h,.t-ft__cols h3,.t-ft__cols a{color:var(--pt)}
+.t-ft__cols h3::after{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--y);margin-top:8px}
+.t-ft__form input{background:#fff;color:#111}
+.t-ft__form button{background:var(--y);color:#111}
+.hs-drawer__hd,.hs-sticky{background:var(--r);color:var(--pt)}
+.hs-drawer__hd .hs-ico,.hs-drawer__hd svg{color:var(--pt)}
+.hs-sticky .t-atc{background:var(--y);color:#111}
+.t-dark{--l:var(--r)}
+.t-dark :where(h2,h3){color:var(--r)}
+.v-chip{background:var(--y);border-color:var(--y);color:#111}
+.v-chip__dot{background:var(--r)}
+.t-count{background:var(--y);color:#111}
+.t-hdr__nav a::after,.t-hdr__links a::after{background:var(--y);height:3px}
+/* ---------- hero: split layout, text on solid light pink ---------- */
+.v-hero{display:grid;grid-template-columns:1fr;min-height:0;align-items:stretch;background:var(--p);isolation:auto}
+.v-hero::before{display:none}
+.v-hero__media{position:relative;inset:auto;z-index:0;aspect-ratio:4/3.4;overflow:hidden}
+.v-hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 35%}
+.v-hero__in{padding-top:var(--s5);padding-bottom:var(--s6)}
+.v-hero__copy{color:var(--ink);max-width:640px}
+.v-hero__h,.v-hero__h span{color:var(--r)}
+.v-hero__h em{color:#111;background:linear-gradient(transparent 62%,var(--y) 62%,var(--y) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.v-hero__sub{color:var(--ink2);opacity:1}
+.v-hero .v-link--light{color:#111}
+.v-hero__trust svg{color:var(--r)}
+@media(min-width:990px){
+ .v-hero{grid-template-columns:1fr 1fr;min-height:min(86svh,820px)}
+ .v-hero__media{grid-column:2;grid-row:1;aspect-ratio:auto;border-radius:0 0 0 40px}
+ .v-hero__in{grid-column:1;grid-row:1;align-self:center;max-width:none;margin:0;padding:var(--s6) var(--s6) var(--s6) max(40px,calc((100vw - 1280px) / 2 + 40px))}
+ .v-hero__img{object-position:62% 40%}
+}
+/* ---------- closing: photo + hot pink panel ---------- */
+.v-close{display:grid;grid-template-columns:1fr;min-height:0;align-items:stretch;color:var(--pt);background:var(--r)}
+.v-close::before{display:none}
+.v-close__media{position:relative;inset:auto;z-index:0;aspect-ratio:4/3;overflow:hidden}
+.v-close__media img{position:absolute;inset:0}
+.v-close__in{align-self:center;padding-top:var(--s6);padding-bottom:var(--s6)}
+.t main .v-close__h{color:var(--pt)}
+.v-close__t{color:var(--pt);opacity:1}
+.v-close .v-btn{background:var(--y);color:#111}
+.v-close .v-btn:hover{background:#fff;color:#111}
+@media(min-width:990px){
+ .v-close{grid-template-columns:1fr 1fr;min-height:560px}
+ .v-close__media{aspect-ratio:auto}
+ .v-close__in{max-width:none;margin:0;padding:var(--s7) max(40px,calc((100vw - 1280px) / 2 + 40px)) var(--s7) var(--s6)}
+}
+/* word reveal for section headlines (JS wraps words) */
+.v-w{display:inline-block}
+.v-hero__h em{display:inline}
