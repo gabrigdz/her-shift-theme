@@ -1,6 +1,7 @@
 {%- comment -%}
   Her Shift before/after block. Render: {% render 'hs-ba', s: section.settings, product: product %}
   Uses REAL customer photos only (s.ba_b1..3 / s.ba_a1..3). Empty pairs show a placeholder frame.
+  s.ba_demo (PREVIEW ONLY): adds a small "Sample photo" tag to each card while the photos are demo images.
 {%- endcomment -%}
 {%- liquid
   assign ba_title = s.ba_title | default: 'Real women, real shifts'
@@ -33,6 +34,7 @@
             {%- endif -%}
           </span>
           <span class="hs-ba__tag" data-b="Before" data-a="After">Before</span>
+          {%- if s.ba_demo -%}<span class="hs-ba__demo">Sample photo</span>{%- endif -%}
           <span class="hs-ba__hint" data-b="Tap to see after" data-a="Tap to see before">Tap to see after</span>
         </button>
       </div>

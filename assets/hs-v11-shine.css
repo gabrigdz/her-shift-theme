@@ -98,6 +98,6 @@
 .t-pc:nth-child(3n+2) .t-atc{--hs-shine-d:1.6s}
 .t-pc:nth-child(3n+3) .t-atc{--hs-shine-d:2.4s}
 .hs-shine.pd-b,.hs-shine.pd-plan{--hs-shine-d:2s}
-.hs-shine.pd-promise{--hs-shine-d:3.2s;--hs-shine-a:.16}
+.hs-shine.pd-promise{--hs-shine-d:3.2s;--hs-shine-a:.9}
 .hs-sticky .t-atc,[data-hs-sticky-btn]{--hs-shine-d:1.2s}
 .hs-cart__ft .hs-btn{--hs-shine-d:.4s}

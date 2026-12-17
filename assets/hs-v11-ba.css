@@ -39,3 +39,6 @@
 .hs-faq__a a{color:#C8005F;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hs-faq__fine{font-size:13px;line-height:20px;color:#4D4D4D}
 @media (prefers-reduced-motion:reduce){.hs-faq__chev{transition:none}}
+
+/* PREVIEW ONLY: "Sample photo" tag while before/after are demo images (section setting ba_demo) */
+.hs-ba__demo{position:absolute;top:12px;right:12px;z-index:1;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.82);color:#5A5A5A;font-size:11px;line-height:12px;font-weight:700;pointer-events:none}

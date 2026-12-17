@@ -25,25 +25,29 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "text": "Kills cravings & appetite*"
+            "text": "Kills cravings & appetite",
+            "icon": "nofood"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
-            "text": "Stops the after-shift snack attack*"
+            "text": "Stops the after-shift snack attack",
+            "icon": "shield"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "text": "Helps you stay on track*"
+            "text": "Helps you stay on track",
+            "icon": "target"
           }
         },
         "b4": {
           "type": "benefit",
           "settings": {
-            "text": "Fits right after your post-shift meal"
+            "text": "Fits right after your post-shift meal",
+            "icon": "utensils"
           }
         },
         "p1m": {
@@ -65,7 +69,8 @@
             "title": "2 months",
             "sub_t": "2 packs",
             "gifts": false,
-            "selected": false
+            "selected": false,
+            "badge": "Most popular"
           }
         },
         "p3m": {
@@ -100,9 +105,9 @@
         "b2",
         "b3",
         "b4",
-        "p1m",
-        "p2m",
         "p3m",
+        "p2m",
+        "p1m",
         "g1",
         "g2"
       ],

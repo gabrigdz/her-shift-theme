@@ -1,6 +1,6 @@
 {%- comment -%}
-  v11 buy box, mobile first. Order: rating (real Judge.me metafields only), name, headline, from $x/mo,
-  benefits, plan cards (1/2/3 months, 3 preselected), purchase type (subscription only if selling plans exist),
+  v11 buy box, mobile first. Order: rating (real Judge.me metafields; else the PREVIEW ONLY demo row), name, headline,
+  benefits, batch bar, plan cards (3/2/1 months, 3 preselected), purchase type (subscription only if selling plans exist),
   add to cart, 90-Day Shift Promise, before/after, mini FAQ. All logic for this box lives in the inline script
   below (root [data-pd]); her-shift.js still runs the gallery and the cart drawer (window.HS.add).
 {%- endcomment -%}
@@ -11,17 +11,18 @@
 {%- for o in p.options_with_values -%}{%- assign on = o.name | downcase -%}{%- if on == want -%}{%- assign plan_idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
 {%- assign has_sp = false -%}{%- if p.selling_plan_groups.size > 0 -%}{%- assign has_sp = true -%}{%- endif -%}
 {%- assign ship_min = settings.hs_free_ship | default: 0 | times: 100 -%}
-{%- comment -%} lowest price per month across the supply variants: "3-Month Supply" = 3 months {%- endcomment -%}
-{%- assign from_mo = 0 -%}
-{%- for v in p.variants -%}
-  {%- if plan_idx > -1 -%}{%- assign vt = v.options[plan_idx] -%}{%- else -%}{%- assign vt = v.title -%}{%- endif -%}
-  {%- assign vm = vt | split: '-' | first | plus: 0 | at_least: 1 -%}
-  {%- assign vp = v.price -%}{%- if has_sp and v.selling_plan_allocations.size > 0 -%}{%- assign vp = v.selling_plan_allocations[0].price -%}{%- endif -%}
-  {%- assign vpm = vp | divided_by: vm -%}
-  {%- if from_mo == 0 or vpm < from_mo -%}{%- assign from_mo = vpm -%}{%- endif -%}
-{%- endfor -%}
 {%- capture check -%}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4l2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
-{%- capture seal -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.3 1.7 2.8-.4 1.1 2.6 2.6 1.1-.4 2.8 1.7 2.3-1.7 2.3.4 2.8-2.6 1.1-1.1 2.6-2.8-.4L12 22.5l-2.3-1.7-2.8.4-1.1-2.6-2.6-1.1.4-2.8L1.9 12l1.7-2.3-.4-2.8 2.6-1.1 1.1-2.6 2.8.4z" fill="currentColor"/><path d="M7.8 12.2l2.8 2.8 5.6-5.8" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture ico_flame -%}<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>{%- endcapture -%}
+{%- capture ico_gauge -%}<path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>{%- endcapture -%}
+{%- capture ico_bolt -%}<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>{%- endcapture -%}
+{%- capture ico_cookie -%}<path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/>{%- endcapture -%}
+{%- capture ico_nofood -%}<path d="M12 3a9 9 0 1 0 9 9 3.6 3.6 0 0 1-4.5-4.5A3.6 3.6 0 0 1 12 3"/><path d="M9 9v.01"/><path d="M13 14v.01"/><path d="M8.5 14.5v.01"/><path d="M3 3l18 18"/>{%- endcapture -%}
+{%- capture ico_shield -%}<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/>{%- endcapture -%}
+{%- capture ico_target -%}<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>{%- endcapture -%}
+{%- capture ico_utensils -%}<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>{%- endcapture -%}
+{%- capture ico_heart -%}<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/>{%- endcapture -%}
+{%- capture ico_check -%}<path d="M20 6L9 17l-5-5"/>{%- endcapture -%}
+{%- capture seal -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.3 1.7 2.8-.4 1.1 2.6 2.6 1.1-.4 2.8 1.7 2.3-1.7 2.3.4 2.8-2.6 1.1-1.1 2.6-2.8-.4L12 22.5l-2.3-1.7-2.8.4-1.1-2.6-2.6-1.1.4-2.8L1.9 12l1.7-2.3-.4-2.8 2.6-1.1 1.1-2.6 2.8.4z" fill="currentColor"/><path d="M7.8 12.2l2.8 2.8 5.6-5.8" fill="none" stroke="#FFE38A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 <section class="t-pdp pd" id="top" data-pd>
 <div class="t-pw t-pdp__grid">
   {%- comment -%} GALLERY: product images first, then the lifestyle photos from the slide blocks {%- endcomment -%}
@@ -65,16 +66,21 @@
         {%- assign r_pct = r | times: 100.0 | divided_by: r_max | round -%}
         <p class="pd-rate"><span class="pd-stars" aria-hidden="true"><i style="width:{{ r_pct }}%"></i></span><b>{{ r | round: 1 }}</b><span class="pd-rate__n">{{ r_count }} {% if r_count == 1 %}review{% else %}reviews{% endif %}</span><span class="visually-hidden">Rated {{ r | round: 1 }} out of {{ r_max }}</span></p>
         {%- endif -%}
+      {%- elsif s.demo_rating != blank -%}
+        <!-- PREVIEW ONLY: demo rating, remove before launch -->
+        {%- assign dr = s.demo_rating | plus: 0 -%}
+        {%- assign dr_pct = dr | times: 20 | at_most: 100 | at_least: 0 -%}
+        <p class="pd-rate pd-rate--demo"><span class="pd-stars" aria-hidden="true"><i style="width:{{ dr_pct }}%"></i></span><b>{{ s.demo_rating }}</b><span class="pd-rate__sep" aria-hidden="true">|</span><span class="pd-rate__n">{{ s.demo_reviews }}</span></p>
       {%- endif -%}
       <p class="pd-name">{{ s.short_name | default: p.title }}</p>
       <h1 class="pd-title">{{ s.headline | default: p.title }}</h1>
-      {%- if from_mo > 0 -%}<p class="pd-from">From <b>{{ from_mo | money_without_trailing_zeros }}</b>/mo</p>{%- endif -%}
     </div>
 
     {%- assign n_bens = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'benefit' -%}{%- assign n_bens = n_bens | plus: 1 -%}{%- endif -%}{%- endfor -%}
     {%- if n_bens > 0 -%}
     <ul class="pd-bens">
-      {%- for block in section.blocks -%}{%- if block.type == 'benefit' -%}<li {{ block.shopify_attributes }}><span class="pd-bens__i">{{ check }}</span><span>{{ block.settings.text }}</span></li>{%- endif -%}{%- endfor -%}
+      {%- for block in section.blocks -%}{%- if block.type == 'benefit' -%}{%- assign bi = block.settings.icon | default: 'check' -%}{%- case bi -%}{%- when 'flame' -%}{%- assign bsvg = ico_flame -%}{%- when 'gauge' -%}{%- assign bsvg = ico_gauge -%}{%- when 'bolt' -%}{%- assign bsvg = ico_bolt -%}{%- when 'cookie' -%}{%- assign bsvg = ico_cookie -%}{%- when 'nofood' -%}{%- assign bsvg = ico_nofood -%}{%- when 'shield' -%}{%- assign bsvg = ico_shield -%}{%- when 'target' -%}{%- assign bsvg = ico_target -%}{%- when 'utensils' -%}{%- assign bsvg = ico_utensils -%}{%- when 'heart' -%}{%- assign bsvg = ico_heart -%}{%- else -%}{%- assign bsvg = ico_check -%}{%- endcase -%}
+      <li {{ block.shopify_attributes }}><span class="pd-bens__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ bsvg }}</svg></span><span>{{ block.settings.text }}</span></li>{%- endif -%}{%- endfor -%}
     </ul>
     {%- endif -%}
 
@@ -82,6 +88,13 @@
       <input type="hidden" name="id" value="{{ cur.id }}" data-pd-id>
       <input type="hidden" name="selling_plan" value="" data-pd-sp>
       <p class="pd-div" id="PdPlans-{{ section.id }}"><span>{{ s.plan_heading }}</span></p>
+      {%- assign bp = s.batch_pct | default: 0 | at_most: 100 -%}
+      {%- if bp > 0 and s.batch_text != blank -%}
+      <div class="pd-stock">
+        <p class="pd-stock__t">{{ s.batch_text | replace: '[pct]', bp }}</p>
+        <span class="pd-stock__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ bp }}" aria-label="{{ s.batch_text | replace: '[pct]', bp | escape }}"><i style="width:{{ bp }}%"></i></span>
+      </div>
+      {%- endif -%}
       <div class="pd-bundles" role="radiogroup" aria-labelledby="PdPlans-{{ section.id }}">
         {%- for block in section.blocks -%}{%- if block.type == 'plan' -%}
           {%- assign b = block.settings -%}
@@ -169,12 +182,6 @@
           <span class="pd-promise__t">{{ s.promise_short }} <a href="{{ settings.hs_promise_url | default: '/pages/shift-promise' }}">See the terms</a></span>
         </span>
       </aside>
-      {%- assign st = s.stack -%}
-      {%- if st != blank and st.id != p.id -%}
-        {%- assign st_mo = 0 -%}
-        {%- for v in st.variants -%}{%- assign vm = v.title | split: '-' | first | plus: 0 | at_least: 1 -%}{%- assign vpm = v.price | divided_by: vm -%}{%- if st_mo == 0 or vpm < st_mo -%}{%- assign st_mo = vpm -%}{%- endif -%}{%- endfor -%}
-        <p class="pd-up">{{ s.stack_text }} <a href="{{ st.url }}">{{ s.stack_cta }}{% if st_mo > 0 %}, from {{ st_mo | money_without_trailing_zeros }}/mo{% endif %}</a></p>
-      {%- endif -%}
       <div class="t-installments pd-terms">{{ form | payment_terms }}</div>
     {%- endform -%}
 
@@ -242,7 +249,7 @@
   modes.forEach(function(x){var r=x.querySelector('input');r&&r.addEventListener('change',function(){pick(modes,x);update()})});
   /* deep link ?variant= preselects that plan */
   try{var qv=new URL(location.href).searchParams.get('variant');var hit=qv&&plans.filter(function(x){return x.dataset.v===qv})[0];hit&&pick(plans,hit)}catch(e){}
-  if(!on(plans)&&plans.length)pick(plans,plans[plans.length-1]);
+  if(!on(plans)&&plans.length)pick(plans,plans.slice().sort(function(a,b){return (b.dataset.mo|0)-(a.dataset.mo|0)})[0]);
   update();
   function submit(e){
     if(!(window.HS&&HS.add))return;/* no cart drawer: let the native form post */
@@ -259,5 +266,5 @@
 })();
 </script>
 {% schema %}
-{"name": "T Product (buy box)", "settings": [{"type": "text", "id": "short_name", "label": "Product name (small, above the headline)", "default": "Clock-In"}, {"type": "text", "id": "headline", "label": "Headline", "default": "Fat burner for hardworking women"}, {"type": "text", "id": "plan_option", "label": "Variant option for plans", "default": "Supply"}, {"type": "text", "id": "plan_heading", "label": "Plan divider label", "default": "Choose your plan"}, {"type": "text", "id": "gifts_line", "label": "Gifts area label", "default": "Your free gifts"}, {"type": "text", "id": "mode_heading", "label": "Purchase type divider label (only with a subscription app)", "default": "Subscribe or buy once"}, {"type": "text", "id": "sub_note", "label": "Subscription note", "default": "Delivered on your plan's schedule. Skip, pause or cancel anytime."}, {"type": "text", "id": "promise_name", "label": "Guarantee name", "default": "90-Day Shift Promise"}, {"type": "text", "id": "promise_short", "label": "Guarantee line", "default": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund."}, {"type": "product", "id": "stack", "label": "Stack product (shown on single products)"}, {"type": "text", "id": "stack_text", "label": "Stack note", "default": "The Promise covers Clock-In and Clock-Out taken together."}, {"type": "text", "id": "stack_cta", "label": "Stack link", "default": "Get both in The 12-Hour Stack"}, {"type": "text", "id": "wins_title", "label": "Result videos title", "default": "Transformation Winners"}, {"type": "header", "content": "Before and after"}, {"type": "text", "id": "ba_title", "label": "Title", "default": "Real women, real shifts"}, {"type": "paragraph", "content": "Real customer photos only, with their written permission."}, {"type": "image_picker", "id": "ba_b1", "label": "Customer 1: before"}, {"type": "image_picker", "id": "ba_a1", "label": "Customer 1: after"}, {"type": "image_picker", "id": "ba_b2", "label": "Customer 2: before"}, {"type": "image_picker", "id": "ba_a2", "label": "Customer 2: after"}, {"type": "image_picker", "id": "ba_b3", "label": "Customer 3: before"}, {"type": "image_picker", "id": "ba_a3", "label": "Customer 3: after"}], "blocks": [{"type": "slide", "name": "Gallery slide", "settings": [{"type": "image_picker", "id": "image", "label": "Image"}, {"type": "select", "id": "kind", "label": "Graphic", "options": [{"value": "offer", "label": "Offer"}, {"value": "benefits", "label": "Benefits"}, {"value": "promise", "label": "Guarantee"}, {"value": "steps", "label": "How to use"}, {"value": "label", "label": "Label"}, {"value": "photo", "label": "Photo placeholder"}], "default": "offer"}, {"type": "select", "id": "pack", "label": "Packshot", "options": [{"value": "in3", "label": "3x Clock-In"}, {"value": "out3", "label": "3x Clock-Out"}, {"value": "in", "label": "Clock-In"}, {"value": "out", "label": "Clock-Out"}, {"value": "stack", "label": "Stack"}], "default": "in3"}, {"type": "text", "id": "label", "label": "Description", "default": "Clock-In"}]}, {"type": "benefit", "name": "Benefit", "settings": [{"type": "text", "id": "text", "label": "Text", "default": "Boosts metabolism*"}]}, {"type": "plan", "name": "Plan", "settings": [{"type": "text", "id": "value", "label": "Variant value", "default": "3-Month Supply"}, {"type": "number", "id": "days", "label": "Days", "default": 90}, {"type": "text", "id": "title", "label": "Title", "default": "3 months"}, {"type": "text", "id": "sub_t", "label": "Subline", "default": "3 packs"}, {"type": "text", "id": "badge", "label": "Badge (3 months only)"}, {"type": "text", "id": "note", "label": "Extra checklist line"}, {"type": "checkbox", "id": "gifts", "label": "Free gifts", "default": false}, {"type": "checkbox", "id": "selected", "label": "Preselected", "default": false}]}, {"type": "gift", "name": "Gift", "settings": [{"type": "text", "id": "title", "label": "Title", "default": "Mystery gift"}]}, {"type": "win", "name": "Result video", "settings": [{"type": "video", "id": "video", "label": "Video"}, {"type": "text", "id": "name", "label": "Name"}, {"type": "text", "id": "result", "label": "Result"}]}]}
+{"name": "T Product (buy box)", "settings": [{"type": "text", "id": "short_name", "label": "Product name (small, above the headline)", "default": "Clock-In"}, {"type": "text", "id": "headline", "label": "Headline", "default": "Fat burner for hardworking women"}, {"type": "text", "id": "plan_option", "label": "Variant option for plans", "default": "Supply"}, {"type": "text", "id": "plan_heading", "label": "Plan divider label", "default": "Choose your plan"}, {"type": "text", "id": "gifts_line", "label": "Gifts area label", "default": "Your free gifts"}, {"type": "text", "id": "mode_heading", "label": "Purchase type divider label (only with a subscription app)", "default": "Subscribe or buy once"}, {"type": "text", "id": "sub_note", "label": "Subscription note", "default": "Delivered on your plan's schedule. Skip, pause or cancel anytime."}, {"type": "text", "id": "promise_name", "label": "Guarantee name", "default": "90-Day Shift Promise"}, {"type": "text", "id": "promise_short", "label": "Guarantee line", "default": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund."}, {"type": "product", "id": "stack", "label": "Stack product (shown on single products)"}, {"type": "text", "id": "stack_text", "label": "Stack note", "default": "The Promise covers Clock-In and Clock-Out taken together."}, {"type": "text", "id": "stack_cta", "label": "Stack link", "default": "Get both in The 12-Hour Stack"}, {"type": "header", "content": "Stock bar"}, {"type": "range", "id": "batch_pct", "label": "Current batch sold", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 89}, {"type": "text", "id": "batch_text", "label": "Stock bar text ([pct] = percent)", "default": "Current batch: [pct]% sold"}, {"type": "header", "content": "Demo rating"}, {"type": "text", "id": "demo_rating", "label": "PREVIEW ONLY – remove before launch", "info": "Demo star rating, only shown while no real Judge.me rating exists. Clear before launch.", "default": "4.7"}, {"type": "text", "id": "demo_reviews", "label": "PREVIEW ONLY – remove before launch", "info": "Demo review count text. Clear before launch.", "default": "10,000+ reviews"}, {"type": "text", "id": "wins_title", "label": "Result videos title", "default": "Transformation Winners"}, {"type": "header", "content": "Before and after"}, {"type": "text", "id": "ba_title", "label": "Title", "default": "Real women, real shifts"}, {"type": "paragraph", "content": "Real customer photos only, with their written permission."}, {"type": "checkbox", "id": "ba_demo", "label": "Before/after are demo images – PREVIEW ONLY", "info": "Shows a small Sample photo tag on each card. Turn off before launch with real photos.", "default": true}, {"type": "image_picker", "id": "ba_b1", "label": "Customer 1: before"}, {"type": "image_picker", "id": "ba_a1", "label": "Customer 1: after"}, {"type": "image_picker", "id": "ba_b2", "label": "Customer 2: before"}, {"type": "image_picker", "id": "ba_a2", "label": "Customer 2: after"}, {"type": "image_picker", "id": "ba_b3", "label": "Customer 3: before"}, {"type": "image_picker", "id": "ba_a3", "label": "Customer 3: after"}], "blocks": [{"type": "slide", "name": "Gallery slide", "settings": [{"type": "image_picker", "id": "image", "label": "Image"}, {"type": "select", "id": "kind", "label": "Graphic", "options": [{"value": "offer", "label": "Offer"}, {"value": "benefits", "label": "Benefits"}, {"value": "promise", "label": "Guarantee"}, {"value": "steps", "label": "How to use"}, {"value": "label", "label": "Label"}, {"value": "photo", "label": "Photo placeholder"}], "default": "offer"}, {"type": "select", "id": "pack", "label": "Packshot", "options": [{"value": "in3", "label": "3x Clock-In"}, {"value": "out3", "label": "3x Clock-Out"}, {"value": "in", "label": "Clock-In"}, {"value": "out", "label": "Clock-Out"}, {"value": "stack", "label": "Stack"}], "default": "in3"}, {"type": "text", "id": "label", "label": "Description", "default": "Clock-In"}]}, {"type": "benefit", "name": "Benefit", "settings": [{"type": "text", "id": "text", "label": "Text", "default": "Boosts metabolism"}, {"type": "select", "id": "icon", "label": "Icon", "options": [{"value": "check", "label": "Check"}, {"value": "flame", "label": "Flame"}, {"value": "gauge", "label": "Gauge"}, {"value": "nofood", "label": "No snacks"}, {"value": "bolt", "label": "Bolt"}, {"value": "cookie", "label": "Cookie"}, {"value": "shield", "label": "Shield"}, {"value": "target", "label": "Target"}, {"value": "utensils", "label": "Meal"}, {"value": "heart", "label": "Heart"}], "default": "check"}]}, {"type": "plan", "name": "Plan", "settings": [{"type": "text", "id": "value", "label": "Variant value", "default": "3-Month Supply"}, {"type": "number", "id": "days", "label": "Days", "default": 90}, {"type": "text", "id": "title", "label": "Title", "default": "3 months"}, {"type": "text", "id": "sub_t", "label": "Subline", "default": "3 packs"}, {"type": "text", "id": "badge", "label": "Badge"}, {"type": "text", "id": "note", "label": "Extra checklist line"}, {"type": "checkbox", "id": "gifts", "label": "Free gifts", "default": false}, {"type": "checkbox", "id": "selected", "label": "Preselected", "default": false}]}, {"type": "gift", "name": "Gift", "settings": [{"type": "text", "id": "title", "label": "Title", "default": "Mystery gift"}]}, {"type": "win", "name": "Result video", "settings": [{"type": "video", "id": "video", "label": "Video"}, {"type": "text", "id": "name", "label": "Name"}, {"type": "text", "id": "result", "label": "Result"}]}]}
 {% endschema %}

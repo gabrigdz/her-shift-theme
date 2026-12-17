@@ -34,25 +34,29 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "text": "Reduces body fat*"
+            "text": "Reduces body fat",
+            "icon": "flame"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
-            "text": "Boosts metabolism*"
+            "text": "Boosts metabolism",
+            "icon": "gauge"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "text": "Kills cravings & appetite*"
+            "text": "Kills cravings & appetite",
+            "icon": "nofood"
           }
         },
         "b4": {
           "type": "benefit",
           "settings": {
-            "text": "Increases energy & focus*"
+            "text": "Increases energy & focus",
+            "icon": "bolt"
           }
         },
         "p1m": {
@@ -74,7 +78,8 @@
             "title": "2 months",
             "sub_t": "2 packs",
             "gifts": false,
-            "selected": false
+            "selected": false,
+            "badge": "Most popular"
           }
         },
         "p3m": {
@@ -109,9 +114,9 @@
         "b2",
         "b3",
         "b4",
-        "p1m",
-        "p2m",
         "p3m",
+        "p2m",
+        "p1m",
         "g1",
         "g2"
       ],
