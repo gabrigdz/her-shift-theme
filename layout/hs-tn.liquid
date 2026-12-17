@@ -12,6 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 {{ 'her-shift-tn.css' | asset_url | stylesheet_tag }}
 {{ 'her-shift-v.css' | asset_url | stylesheet_tag }}
+{{ 'hs-v10-pdp.css' | asset_url | stylesheet_tag }}
+{{ 'hs-v10-home.css' | asset_url | stylesheet_tag }}
+{{ 'hs-v10-goal.css' | asset_url | stylesheet_tag }}
 <script>document.documentElement.className+=' v-js';</script>
 <script>window.HS_CFG={moneyFormat:{{ shop.money_format | json }},freeShip:{{ settings.hs_free_ship | default: 0 | json }},routes:{add:"{{ routes.cart_add_url }}.js",change:"{{ routes.cart_change_url }}.js",cart:"{{ routes.cart_url }}.js"},t:{add:"Add to cart",added:"Added",soldout:"Sold out",unavailable:"Unavailable",remove:"Remove",checkout:"Checkout",perDay:"/day",save:"Total savings [x] ([p]%)",shipAway:"You're [x] away from free shipping",shipDone:"Free shipping unlocked"}};</script>
 <script src="{{ 'her-shift.js' | asset_url }}" defer></script>
