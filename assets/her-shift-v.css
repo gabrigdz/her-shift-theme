@@ -5,7 +5,7 @@
 --fh:"Bowlby One","Arial Black",sans-serif;--fb:"Karla",system-ui,-apple-system,sans-serif;
 --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
 --rad:20px;--rad-s:12px;--ease:cubic-bezier(.22,1,.36,1);
---h-xl:clamp(38px,5.2vw,78px);--h-l:clamp(30px,3.6vw,52px);--h-m:clamp(22px,2vw,28px)}
+--h-xl:clamp(36px,4.4vw,66px);--h-l:clamp(30px,3.6vw,52px);--h-m:clamp(22px,2vw,28px)}
 html{font-synthesis:none}
 .t :where(h1,h2,h3,h4,.t-logo,[class*='__h'],[class*='h2']){font-weight:400!important;letter-spacing:0!important}
 html{overflow-x:clip}
@@ -49,7 +49,7 @@ html{overflow-x:clip}
 .v-hero__img{width:100%;height:100%;object-fit:cover;object-position:72% 40%;animation:v-zoom 1.6s var(--ease) both}
 .v-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(43,13,28,0) 25%,rgba(43,13,28,.55) 55%,rgba(43,13,28,.92) 100%)}
 .v-hero__in{position:relative;z-index:1;width:100%;padding-top:var(--s7);padding-bottom:var(--s5)}
-.v-hero__copy{max-width:640px;color:#fff}
+.v-hero__copy{max-width:760px;color:#fff}
 .v-hero__h{font-family:var(--fh);font-weight:600;font-size:var(--h-xl);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
 .v-hero__h span,.v-hero__h em{display:block}
 .v-hero__h em{font-style:normal;color:var(--l)}
