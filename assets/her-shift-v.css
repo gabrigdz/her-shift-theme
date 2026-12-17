@@ -1,7 +1,7 @@
 /* Her Shift v2: photo-led editorial layer. Loads after her-shift-tn.css. Tokens only. */
-:root{--pg:#FFFFFF;--ink:#4A0E26;--ink2:#6E3A50;--au:#4A0E26;
---r:#E0006A;--rd:#B80057;--hp:#FF2D87;--p:#FFF0F3;--p2:#FFE1EB;--l:#FFD400;--ld:#F2C400;
---line:rgba(74,14,38,.12);--r16:rgba(74,14,38,.12);--r24:rgba(74,14,38,.2);--r70:rgba(74,14,38,.72);
+:root{--pg:#FFFFFF;--ink:#111111;--ink2:#4D4D4D;--au:#111111;
+--r:#E0006A;--rd:#B80057;--hp:#FF2D87;--p:#FFF0F3;--p2:#FFE1EB;--l:#FF2D87;--ld:#F21A79;--y:#FFD400;
+--line:rgba(17,17,17,.1);--r16:rgba(17,17,17,.1);--r24:rgba(17,17,17,.18);--r70:rgba(17,17,17,.7);
 --fh:"Bowlby One","Arial Black",sans-serif;--fb:"Karla",system-ui,-apple-system,sans-serif;
 --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
 --rad:20px;--rad-s:12px;--ease:cubic-bezier(.22,1,.36,1);
@@ -238,3 +238,58 @@ html.lenis,html.lenis body{height:auto}
 .v-feature__list svg{background:var(--hp)}
 .v-promise__steps span{color:var(--r)}
 .v-step__pack{box-shadow:0 20px 40px -20px rgba(74,14,38,.4)}
+
+/* ---------- v3: light pink + pink, black text, yellow only as a tiny spark ---------- */
+.v-btn{background:var(--r);color:#fff}
+.v-btn:hover{background:var(--rd);box-shadow:0 10px 24px -12px rgba(224,0,106,.55)}
+.v-btn--ink{background:#111;color:#fff}.v-btn--ink:hover{background:var(--r)}
+.t .h-btn{background:var(--r);color:#fff}
+/* hero + close: light pink wash, black text */
+.v-hero{background:var(--p)}
+.v-hero::before{background:linear-gradient(180deg,rgba(255,240,243,0) 30%,rgba(255,240,243,.85) 58%,rgba(255,240,243,.98) 100%)}
+.v-hero__copy{color:#111}
+.v-hero__h em{color:var(--r)}
+.v-hero .v-link--light{color:#111}
+.v-hero__trust svg{color:var(--r)}
+.v-chip{background:var(--y);border-color:var(--y);color:#111}
+.v-chip__dot{background:var(--r)}
+@media(min-width:990px){.v-hero::before{background:linear-gradient(90deg,rgba(255,240,243,.97) 0%,rgba(255,240,243,.88) 36%,rgba(255,240,243,0) 64%)}}
+.v-close{color:#111}
+.v-close::before{background:linear-gradient(180deg,rgba(255,240,243,0) 25%,rgba(255,240,243,.9) 70%,rgba(255,240,243,.98) 100%)}
+/* bands that were dark */
+.t-ann{background:var(--hp);color:#111}
+.v-stack{background:var(--hp);color:#111}
+.v-stack__s{color:#111;opacity:.85}
+.v-price--light{color:#111}.v-price--light s{color:#111;opacity:.6}
+.v-stack .v-btn{background:#111;color:#fff}.v-stack .v-btn:hover{background:#fff;color:#111}
+.v-night{background:var(--p2);color:#111}
+.v-night .v-h2{color:#111}
+.v-night .v-tag{color:var(--r)}
+.v-night__track{background:rgba(17,17,17,.12)}
+.v-night__track i{background:var(--hp)}
+.v-night__dot{background:var(--p2);border-color:var(--hp)}
+.v-night__stop.is-on .v-night__dot{background:var(--hp)}
+.v-night__time{color:var(--r)}
+.v-night__x{color:var(--ink2);opacity:1}
+.t-dark{--p:#111;--p80:rgba(17,17,17,.72);--p14:rgba(17,17,17,.1);--p06:rgba(255,255,255,.6);--l:#E0006A;background:var(--p2);color:#111}
+.t-dark :where(h2,h3){color:#111}
+.t-ft{--p:#111;--p80:rgba(17,17,17,.78);--p14:rgba(17,17,17,.16);--l:#111;background:var(--hp);color:#111}
+.t-ft .t-logo{color:#111}
+.t-ft__form input{background:#fff;color:#111}
+.t-ft__form button{background:#111;color:#fff}
+.hs-drawer__hd{background:var(--hp);color:#111}.hs-drawer__hd .hs-ico,.hs-drawer__hd svg{color:#111}
+.hs-sticky{background:var(--hp);color:#111}
+.t-count{background:var(--y);color:#111}
+.v-step--in .v-step__n{background:var(--hp);color:#fff}
+
+/* former lime slots: hot pink accent, readable pairs */
+.t-atc{background:var(--r);color:#fff}
+.t-atc:hover{background:var(--rd)}
+.hs-sticky .t-atc{background:#111;color:#fff}
+.hs-empty .hs-btn,.hs-cart__ft .hs-btn,.hs-mnav__cta .hs-btn{background:var(--r);color:#fff}
+.t-plan__badge,.t-addon__band,.t-gift__img,.t-bfo__row .t-bfo__thumb{color:#fff}
+.t-bfr__badge .t-st,.t-bfo__savehead span{color:#fff}
+.h-stack .h-save,.h-seal,.p-tag,.t-plan__badge--lime,.t-urg2 .hs-cd b,.h-pain__c--yes .h-pain__i,.h-steps b{color:#111}
+.t-plan__badge--lime{background:var(--hp)}
+.t-ft__cols h3{color:#111}
+.v-hero__trust svg{color:var(--r)}

@@ -8,10 +8,10 @@ Editorial and warm. Real-looking women at work lead every screen. One idea per s
 ## Color (tokens in assets/her-shift-v.css)
 Palette "Strawberry Pop + Sunshine" (Gabi's pick, 17.12.2026, from the moodboards):
 - White `--pg` page, Milk `--p` #FFF0F3 and `--p2` #FFE1EB section bands
-- Wine `--ink`/`--au` #4A0E26 text and dark bands (night timeline, footer, stack bar)
+- Text black #111 (`--ink`). No dark bands: former dark bands are light pink `--p2` or hot pink `--hp` with black text (Gabi 17.12)
 - Button pink `--r` #E0006A (white text passes 4.5:1), prices, links
 - Hot Pink `--hp` #FF2D87 decorative only: dots, numbers, ticks, packs (fails as small text on white)
-- Sunshine `--l` #FFD400 accent: primary CTA, offer chip, badges, hero accent line. Never as a band.
+- Sunshine `--y` #FFD400: only the offer chip and cart count (Gabi wants very little yellow). `--l` now maps to hot pink.
 
 ## Type
 - Bowlby One (400 only, font-synthesis off) for headings and logo, no negative tracking.
