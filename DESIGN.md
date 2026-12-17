@@ -1,44 +1,39 @@
-# Her Shift – Design contract
+# Her Shift design contract (v2, photo-led)
 
-## Brand overview
-Supplements for hardworking US women (nurses, CNAs, retail, servers, moms on their feet all day). Clock-In before the shift (fat burn + steady energy), Clock-Out right after the post-shift meal (craving blocker), The 12-Hour Stack (both). Feeling: recognition and relief. "It's not your fault, it's the shift." Warm, direct, never shaming.
+Built from: taste-skill (product kind), hallmark floor, ui-ux-pro-max, unslop. Applies to every page of this theme.
 
-## Design thesis
-A time card for her day: bold raspberry blocks, soft pink breathing room and one lime punch per screen, set in a confident serif.
+## Direction
+Editorial and warm. Real-looking women at work lead every screen. One idea per screen, big serif type, quiet chrome.
 
-## Colors (tokens in assets/her-shift-tn.css)
-| Name | Value | Token | Role |
-|---|---|---|---|
-| Raspberry | #B5174F | --r | Headlines, buttons, prices, dark bands |
-| Raspberry dark | #9C1443 | --rd | Hover on raspberry |
-| Soft Pink | #FCE4EC | --p | Section backgrounds, text on raspberry |
-| Lime | #C6F135 | --l | Accent only: primary CTA on raspberry, badges, the logo dot (max ~10% of a page) |
-| Lime dark | #B3DE2E | --ld | Hover on lime |
-| Ink | #2A0E17 | --ink | Body text on white |
-| White | #FFFFFF | --pg | Page background |
-Lime is never text and never sits alone on pink. Shades only as transparency of these colors.
+## Color (tokens in assets/her-shift-v.css)
+- White `--pg` page, Aubergine `--au` #2B0D1C text and dark bands (night timeline, footer, stack bar, closing scrims)
+- Raspberry `--r` #B5174F headings accents, prices, secondary buttons, numbers
+- Soft Pink `--p` #FCE4EC section bands (steps, promise, feature pink)
+- Lime `--l` #C6F135 only for the primary CTA, timeline fill and tiny dots. Never as a band.
+- Raspberry is no longer used as a full section background.
 
-## Typography
-Fraunces 600/700 for headlines (sentence case, no all caps), DM Sans 400/500/700 for body, UI and buttons. Fallbacks: Georgia / system-ui.
-H1 36/40 mobile, 56/60 desktop. H2 28/34, 40/46. Body 17/26, 18/28.
+## Type
+- Fraunces 600 for headings, tight leading (0.98 to 1.05), negative tracking. Fraunces italic 500 for one accent line (hero).
+- DM Sans 400/500/600/700 for body, 17px base.
+- No eyebrows in tracked caps, no middle-dot meta strings. Small labels are sentence case, 15px, raspberry.
 
-## Spacing and composition
-8 px grid. Container 1280 px, 20 px side padding mobile, 40 px desktop. Section spacing 64 mobile / 112 desktop. Radius: cards and images 20 px, buttons pill, inputs 14 px. Shadow only `0 8px 24px rgba(91,31,63,.08)`.
+## Photos
+- AI stand-ins from Higgsfield in Shopify Files (`hs-*.png`). They are mood images, never presented as customers or results.
+- 4:5 for cards, full-bleed for hero, story and closing. Radius 20px on cards.
+- Replace with real photography when available. The story photo is not Gabi's mother.
 
 ## Components
-- Primary button: lime pill, raspberry text, 56 px high, full width on mobile.
-- Secondary button: raspberry pill, pink text.
-- Plan cards (t-main-product): radio cards for 3/2/1 months, 3 months preselected with "Buy 2, Get 1 Free" badge.
-- Time card (h-hero): shift timeline with Clock-In / Clock-Out punches.
-- Promise block (h-promise): raspberry band, lime 90-day seal.
-- Header t-header, footer t-footer, cart drawer hs-cart-drawer.
-
-## Dos and don'ts
-- Do write by shift, not clock ("before your shift", "after your meal at home").
-- Do mark effect claims with * and keep the FDA disclaimer in footer and PDP.
-- Don't invent reviews, numbers, values, seals, stock levels or delivery times.
-- Don't use drug names. Don't use before/after imagery or shaming words.
-- Review UI stays hidden until real reviews exist (Judge.me).
+- `.v-btn` lime pill (primary), `.v-btn--r` raspberry, `.v-btn--ink` aubergine. Hover lifts 2px, arrow nudges, press scales .98.
+- `.v-link` underline that draws out on hover.
+- Sections: v-hero, v-who, v-steps, v-night, v-truth, v-feature, v-promise, v-story, v-close.
 
 ## Motion
-Calm and functional: fades and short slides (200–300 ms, ease-out), no looping attention-grabbers, respect prefers-reduced-motion.
+- Hero entrance in CSS (staggered rise, photo settles from 1.08 scale).
+- Lenis smooth scroll; drawers stop it.
+- GSAP ScrollTrigger: photo parallax, night-shift line fill, promise counter to 90.
+- Scroll reveal via IntersectionObserver; content is visible without JS.
+- `prefers-reduced-motion`: everything static.
+
+## Rules
+- No invented reviews, numbers or seals. No drug names. Claims with * point to the FDA footnote.
+- Never `transition: all`. `overflow-x: clip` on html. Focus-visible outline in raspberry.
