@@ -368,7 +368,8 @@
         "pack": "out3",
         "t1": "Clock out.",
         "t2": "Skip the couch snacks."
-      }
+      },
+      "disabled": true
     },
     "why": {
       "type": "t-why",

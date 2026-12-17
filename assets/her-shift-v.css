@@ -429,11 +429,11 @@ html.lenis,html.lenis body{height:auto}
 .t--index main>[id$="__night"],.t--index main>[id$="__founder"]{background:var(--hp)}
 /* product: main W · feature P · howto W · shift H · ingredients P · timeline W · offer P · compare W · faq P · help W · closer P · footer H */
 .t--product main>[id$="__feature"]{background:var(--p)}
-.t--sfx-clock-in main>[id$="__ingredients"],.t--sfx-clock-in main>[id$="__offer"],.t--sfx-clock-in main>[id$="__faq"],.t--sfx-clock-in main>[id$="__closer"]{background:var(--p)}
+.t--sfx-clock-in main>[id$="__ingredients"],.t--sfx-clock-in main>[id$="__faq"],.t--sfx-clock-in main>[id$="__closer"]{background:var(--p)}
 /* clock-out: main W, feature P, howto W, shift H, offer P, faq W, help P, closer W */
 .t--sfx-clock-out main>[id$="__offer"],.t--sfx-clock-out main>[id$="__help"]{background:var(--p)}
 /* stack: main W, feature P, howto W, shift H, ingredients P, offer W, faq P, help W, closer P */
-.t--sfx-none.t--product main>[id$="__ingredients"],.t--sfx-none.t--product main>[id$="__faq"],.t--sfx-none.t--product main>[id$="__closer"]{background:var(--p)}
+.t--sfx-none.t--product main>[id$="__ingredients"],.t--sfx-none.t--product main>[id$="__help"]{background:var(--p)}
 .t--product main>[id$="__shift"]{background:var(--hp)}
 
 /* promise is light pink now: pink headline and number, black text */

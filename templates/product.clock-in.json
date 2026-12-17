@@ -503,7 +503,8 @@
         "o3",
         "o4"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "why": {
       "type": "t-why",
@@ -783,7 +784,8 @@
         "r4",
         "r5"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "shift": {
       "type": "h-shift",

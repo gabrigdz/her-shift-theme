@@ -468,7 +468,8 @@
         "pack": "stack",
         "t1": "Clock in. Clock out.",
         "t2": "Feel like you again."
-      }
+      },
+      "disabled": true
     },
     "why": {
       "type": "t-why",
