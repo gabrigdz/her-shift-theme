@@ -2198,7 +2198,7 @@
         "type": "text",
         "id": "hs_promise_short",
         "label": "Short text",
-        "default": "60-day guarantee: lose at least 5 lbs or your money back."
+        "default": "90-day guarantee: not down 20 lbs? Full refund. Terms apply."
       },
       {
         "type": "text",
