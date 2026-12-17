@@ -37,7 +37,7 @@
     sec.style.setProperty('--p-fill',0);
     function upd(s){var p=s.progress;line.style.setProperty('--p-fill',p);
       stops.forEach(function(st,i){st.classList.toggle('is-on',p>=(stops.length>1?i/(stops.length-1):0)-.02)})}
-    mm.add('(min-width: 990px)',function(){ST.create({trigger:sec,start:'top 64px',end:'+=640',pin:true,scrub:.6,onUpdate:upd})});
+    mm.add('(min-width: 990px)',function(){ST.create({trigger:sec,start:'top 70%',end:'bottom 60%',scrub:.6,onUpdate:upd})});
     mm.add('(max-width: 989px)',function(){ST.create({trigger:line,start:'top 75%',end:'bottom 55%',scrub:.6,onUpdate:upd})});
   });
   /* photo reveal: the frame opens upward as it enters */
