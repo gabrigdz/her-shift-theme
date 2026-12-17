@@ -1,5 +1,5 @@
 /* Her Shift v11 ba layer: before/after cards (snippets/hs-ba) + PDP mini FAQ (snippets/hs-pdp-faq). 4px grid, Karla 400/700, Bowlby 400 */
-.hs-ba{margin:32px 0 0;font-family:var(--fb);color:#111}
+.hs-ba{margin:0;font-family:var(--fb);color:#111}
 .hs-ba__h{margin:0 0 16px;font-family:var(--fh);font-weight:400;font-size:24px;line-height:28px;letter-spacing:0;color:#111;text-wrap:balance}
 .hs-ba__row{display:grid;grid-auto-flow:column;grid-auto-columns:70%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
 .hs-ba__row::-webkit-scrollbar{display:none}
@@ -24,7 +24,8 @@
 }
 
 /* mini FAQ */
-.hs-faq{margin:24px 0 0;font-family:var(--fb);color:#111;border-top:1px solid #E6E6E6}
+.hs-faq{margin:0;font-family:var(--fb);color:#111;border-top:1px solid #E6E6E6}
+.pd-hr+.hs-faq{border-top:0}
 .hs-faq__row{border-bottom:1px solid #E6E6E6}
 .hs-faq__q{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 0;cursor:pointer;list-style:none;font-size:16px;line-height:24px;font-weight:700;color:#111;-webkit-tap-highlight-color:transparent}
 .hs-faq__q::-webkit-details-marker{display:none}
