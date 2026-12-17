@@ -320,57 +320,6 @@
       ],
       "settings": {}
     },
-    "offer": {
-      "type": "t-offer",
-      "blocks": {
-        "o1": {
-          "type": "g",
-          "settings": {
-            "icon": "gift",
-            "title": "Mystery Gift",
-            "value": ""
-          }
-        },
-        "o2": {
-          "type": "g",
-          "settings": {
-            "icon": "book",
-            "title": "Shift Meal Guide",
-            "value": ""
-          }
-        },
-        "o3": {
-          "type": "g",
-          "settings": {
-            "icon": "truck",
-            "title": "Free Shipping",
-            "value": ""
-          }
-        },
-        "o4": {
-          "type": "g",
-          "settings": {
-            "icon": "shield",
-            "title": "90-Day Shift Promise",
-            "value": "",
-            "label": "Included"
-          }
-        }
-      },
-      "block_order": [
-        "o1",
-        "o2",
-        "o3",
-        "o4"
-      ],
-      "settings": {
-        "short_name": "Clock-Out",
-        "pack": "out3",
-        "t1": "Clock out.",
-        "t2": "Skip the couch snacks."
-      },
-      "disabled": true
-    },
     "why": {
       "type": "t-why",
       "blocks": {
@@ -640,7 +589,6 @@
     "feature",
     "howto",
     "shift",
-    "offer",
     "videos",
     "reviewlist",
     "faq",

@@ -420,57 +420,6 @@
       ],
       "settings": {}
     },
-    "offer": {
-      "type": "t-offer",
-      "blocks": {
-        "o1": {
-          "type": "g",
-          "settings": {
-            "icon": "gift",
-            "title": "Mystery Gift",
-            "value": ""
-          }
-        },
-        "o2": {
-          "type": "g",
-          "settings": {
-            "icon": "book",
-            "title": "Shift Meal Guide",
-            "value": ""
-          }
-        },
-        "o3": {
-          "type": "g",
-          "settings": {
-            "icon": "truck",
-            "title": "Free Shipping",
-            "value": ""
-          }
-        },
-        "o4": {
-          "type": "g",
-          "settings": {
-            "icon": "shield",
-            "title": "90-Day Shift Promise",
-            "value": "",
-            "label": "Included"
-          }
-        }
-      },
-      "block_order": [
-        "o1",
-        "o2",
-        "o3",
-        "o4"
-      ],
-      "settings": {
-        "short_name": "The 12-Hour Stack",
-        "pack": "stack",
-        "t1": "Clock in. Clock out.",
-        "t2": "Feel like you again."
-      },
-      "disabled": true
-    },
     "why": {
       "type": "t-why",
       "blocks": {
@@ -788,7 +737,6 @@
     "howto",
     "shift",
     "ingredients",
-    "offer",
     "videos",
     "reviewlist",
     "faq",

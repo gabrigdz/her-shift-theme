@@ -460,52 +460,6 @@
       ],
       "settings": {}
     },
-    "offer": {
-      "type": "t-offer",
-      "blocks": {
-        "o1": {
-          "type": "g",
-          "settings": {
-            "icon": "gift",
-            "title": "Mystery Gift",
-            "value": ""
-          }
-        },
-        "o2": {
-          "type": "g",
-          "settings": {
-            "icon": "book",
-            "title": "Shift Meal Guide",
-            "value": ""
-          }
-        },
-        "o3": {
-          "type": "g",
-          "settings": {
-            "icon": "truck",
-            "title": "Free Shipping",
-            "value": ""
-          }
-        },
-        "o4": {
-          "type": "g",
-          "settings": {
-            "icon": "shield",
-            "title": "90-Day Shift Promise",
-            "value": "",
-            "label": "Included"
-          }
-        }
-      },
-      "block_order": [
-        "o1",
-        "o2",
-        "o3",
-        "o4"
-      ],
-      "settings": {},
-      "disabled": true
-    },
     "why": {
       "type": "t-why",
       "blocks": {
@@ -728,65 +682,6 @@
       ],
       "settings": {}
     },
-    "compare": {
-      "type": "h-compare",
-      "blocks": {
-        "r1": {
-          "type": "r",
-          "settings": {
-            "label": "Calm focus from L-Theanine",
-            "v1": "yes",
-            "v2": "no",
-            "v3": "Varies"
-          }
-        },
-        "r2": {
-          "type": "r",
-          "settings": {
-            "label": "Ingredients for metabolism support",
-            "v1": "yes",
-            "v2": "no",
-            "v3": "Varies"
-          }
-        },
-        "r3": {
-          "type": "r",
-          "settings": {
-            "label": "Caffeine listed in mg",
-            "v1": "100 mg",
-            "v2": "no",
-            "v3": "Varies"
-          }
-        },
-        "r4": {
-          "type": "r",
-          "settings": {
-            "label": "Every dose on the label",
-            "v1": "yes",
-            "v2": "no",
-            "v3": "Varies"
-          }
-        },
-        "r5": {
-          "type": "r",
-          "settings": {
-            "label": "Made for 12-hour shifts",
-            "v1": "yes",
-            "v2": "no",
-            "v3": "no"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5"
-      ],
-      "settings": {},
-      "disabled": true
-    },
     "shift": {
       "type": "h-shift",
       "blocks": {
@@ -882,8 +777,6 @@
     "shift",
     "ingredients",
     "timeline",
-    "offer",
-    "compare",
     "videos",
     "reviewlist",
     "faq",
