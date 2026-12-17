@@ -1,0 +1,28 @@
+{%- assign s = section.settings -%}
+<section class="v-sec v-feature v-feature--{{ s.bg }}" aria-labelledby="v-feat-{{ section.id }}">
+  <div class="t-pw v-feature__g {% if s.flip %}v-feature__g--flip{% endif %}">
+    <div class="v-feature__media" data-v-rv><div class="v-ph v-ph--45" data-v-par>{%- render 'v-img', img: s.image, sizes: '(min-width: 990px) 46vw, 100vw' -%}</div></div>
+    <div class="v-feature__b">
+      {%- if s.kicker != blank -%}<p class="v-tag" data-v-rv>{{ s.kicker }}</p>{%- endif -%}
+      <h2 class="v-h2" id="v-feat-{{ section.id }}" data-v-rv>{{ s.title }}</h2>
+      <p class="v-lead" data-v-rv>{{ s.text }}</p>
+      {%- if section.blocks.size > 0 -%}
+      <ul class="v-feature__list" data-v-rv>{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ block.settings.text }}</li>{%- endfor -%}</ul>
+      {%- endif -%}
+      {%- if s.cta != blank -%}<a class="v-btn v-btn--r" href="{{ s.cta_url | default: '#MainContent' }}" data-v-rv>{{ s.cta }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"V Feature","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},
+{"type":"checkbox","id":"flip","label":"Photo on the right","default":false},
+{"type":"select","id":"bg","label":"Background","options":[{"value":"white","label":"White"},{"value":"pink","label":"Pink"}],"default":"white"},
+{"type":"text","id":"kicker","label":"Small label","default":"Made for the 12"},
+{"type":"text","id":"title","label":"Headline","default":"Built for hour ten, not hour one."},
+{"type":"textarea","id":"text","label":"Text","default":"Steady energy for the whole shift."},
+{"type":"text","id":"cta","label":"Button","default":"Choose your plan"},
+{"type":"url","id":"cta_url","label":"Button link"}],
+"blocks":[{"type":"i","name":"Point","settings":[{"type":"text","id":"text","label":"Text","default":"Point"}]}],
+"presets":[{"name":"V Feature"}]}
+{% endschema %}

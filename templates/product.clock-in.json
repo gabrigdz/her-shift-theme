@@ -329,7 +329,10 @@
         "t2",
         "t3"
       ],
-      "settings": {}
+      "settings": {
+        "title": "What to aim for,",
+        "title_hl": "week by week"
+      }
     },
     "ingredients": {
       "type": "t-ingredients",
@@ -816,11 +819,60 @@
         "default_tab": 2,
         "link_url": "#ingredients"
       }
+    },
+    "feature": {
+      "type": "v-feature",
+      "blocks": {
+        "i1": {
+          "type": "i",
+          "settings": {
+            "text": "Helps burn fat while you work*"
+          }
+        },
+        "i2": {
+          "type": "i",
+          "settings": {
+            "text": "Steady energy without the crash*"
+          }
+        },
+        "i3": {
+          "type": "i",
+          "settings": {
+            "text": "Every dose on the label"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hs-nurse-hallway.png",
+        "flip": false,
+        "bg": "white",
+        "kicker": "Made for the 12",
+        "title": "Built for hour ten, not hour one.",
+        "text": "Clock-In goes in before your shift starts. It helps your body burn fat while you work and keeps your energy steady, so the last hours feel like the first.*",
+        "cta": "Choose your plan",
+        "cta_url": "#MainContent"
+      }
+    },
+    "closer": {
+      "type": "v-close",
+      "settings": {
+        "image": "shopify://shop_images/hs-coworkers.png",
+        "title": "Your next shift is the first one that counts.",
+        "text": "Holiday Sale: Buy 2, Get 1 Free, with free shipping over $75.",
+        "cta": "Choose your plan",
+        "cta_url": "#MainContent"
+      }
     }
   },
   "order": [
     "main",
     "reviews",
+    "feature",
     "timeline",
     "ingredients",
     "videos",
@@ -833,6 +885,7 @@
     "reviewlist",
     "iconbar",
     "help",
-    "faq"
+    "faq",
+    "closer"
   ]
 }

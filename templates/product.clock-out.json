@@ -581,11 +581,60 @@
         "default_tab": 2,
         "link_url": "#ingredients"
       }
+    },
+    "feature": {
+      "type": "v-feature",
+      "blocks": {
+        "i1": {
+          "type": "i",
+          "settings": {
+            "text": "Blocks after-shift cravings*"
+          }
+        },
+        "i2": {
+          "type": "i",
+          "settings": {
+            "text": "Take it right after your post-shift meal"
+          }
+        },
+        "i3": {
+          "type": "i",
+          "settings": {
+            "text": "Pairs with Clock-In for the full 12"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hs-kitchen-after-shift.png",
+        "flip": false,
+        "bg": "white",
+        "kicker": "After your shift",
+        "title": "The meal is done. The snacking stops here.",
+        "text": "Take Clock-Out right after the meal you eat when you get home. It blocks the after-shift snack attack, so the couch doesn't undo what your shift burned.*",
+        "cta": "Choose your plan",
+        "cta_url": "#MainContent"
+      }
+    },
+    "closer": {
+      "type": "v-close",
+      "settings": {
+        "image": "shopify://shop_images/hs-apron-off.png",
+        "title": "Clock out. For real this time.",
+        "text": "Holiday Sale: Buy 2, Get 1 Free, with free shipping over $75.",
+        "cta": "Choose your plan",
+        "cta_url": "#MainContent"
+      }
     }
   },
   "order": [
     "main",
     "reviews",
+    "feature",
     "videos",
     "offer",
     "shift",
@@ -594,6 +643,7 @@
     "reviewlist",
     "iconbar",
     "help",
-    "faq"
+    "faq",
+    "closer"
   ]
 }
