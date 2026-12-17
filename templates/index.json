@@ -533,14 +533,14 @@
   },
   "order": [
     "hero",
-    "who",
     "system",
     "night",
-    "truth",
+    "promise",
     "compare",
     "label",
     "voices",
-    "promise",
+    "truth",
+    "who",
     "story",
     "faq",
     "close"

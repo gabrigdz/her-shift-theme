@@ -411,7 +411,8 @@
       "settings": {
         "text": "The shift ends. The craving does not. Clock-Out is made for that part.",
         "title": "Why Use Clock-Out?"
-      }
+      },
+      "disabled": true
     },
     "howto": {
       "type": "t-howto",
@@ -433,7 +434,8 @@
       "type": "t-iconbar",
       "settings": {
         "items": "Made for hardworking women | Clock in. Clock out. Feel like you. | Made for the after-shift craving | Built around your shift"
-      }
+      },
+      "disabled": true
     },
     "help": {
       "type": "t-help",
@@ -635,15 +637,15 @@
     "main",
     "reviews",
     "feature",
-    "videos",
-    "offer",
-    "shift",
-    "why",
     "howto",
+    "shift",
+    "offer",
+    "videos",
     "reviewlist",
-    "iconbar",
-    "help",
     "faq",
-    "closer"
+    "help",
+    "closer",
+    "why",
+    "iconbar"
   ]
 }

@@ -549,7 +549,8 @@
       ],
       "settings": {
         "text": "You give 12 hours to everyone else. Clock-In gives some of that energy back to you."
-      }
+      },
+      "disabled": true
     },
     "stats": {
       "type": "t-stats",
@@ -589,7 +590,8 @@
         "n3",
         "n4"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "howto": {
       "type": "t-howto",
@@ -605,7 +607,8 @@
     },
     "iconbar": {
       "type": "t-iconbar",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "help": {
       "type": "t-help",
@@ -873,19 +876,19 @@
     "main",
     "reviews",
     "feature",
-    "timeline",
-    "ingredients",
-    "videos",
-    "compare",
-    "offer",
+    "howto",
     "shift",
+    "ingredients",
+    "timeline",
+    "offer",
+    "compare",
+    "videos",
+    "reviewlist",
+    "faq",
+    "help",
+    "closer",
     "why",
     "stats",
-    "howto",
-    "reviewlist",
-    "iconbar",
-    "help",
-    "faq",
-    "closer"
+    "iconbar"
   ]
 }

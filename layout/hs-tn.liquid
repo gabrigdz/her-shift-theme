@@ -22,7 +22,7 @@
 <script src="{{ 'her-shift-v.js' | asset_url }}" defer></script>
 {{ content_for_header }}
 </head>
-<body class="t">
+<body class="t t--{{ template.name }}">
 <a class="t-skip" href="#MainContent">Skip to content</a>
 {% section 't-announcement' %}
 {% section 't-header' %}

@@ -419,3 +419,47 @@ html.lenis,html.lenis body{height:auto}
 .v-vs__c{border-radius:16px}
 .v-price{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.v-ph{clip-path:none!important}}
+
+/* ---------- v6: one colour scheme per section, never two alike in a row; readability ---------- */
+/* Section roots go transparent; the Shopify wrapper carries the scheme. W = white, P = light pink, H = hot pink */
+.t main>.shopify-section>section{background:transparent!important}
+.t main>.shopify-section{background:#fff}
+/* home: hero P · system W · night H · promise P · compare W · label P · truth W · who H · story P · faq W · close P · footer H */
+.t--index main>[id$="__hero"],.t--index main>[id$="__promise"],.t--index main>[id$="__label"],.t--index main>[id$="__story"],.t--index main>[id$="__close"]{background:var(--p)}
+.t--index main>[id$="__night"],.t--index main>[id$="__who"]{background:var(--hp)}
+/* product: main W · feature P · howto W · shift H · ingredients P · timeline W · offer P · compare W · faq P · help W · closer P · footer H */
+.t--product main>[id$="__feature"],.t--product main>[id$="__ingredients"],.t--product main>[id$="__offer"],.t--product main>[id$="__faq"],.t--product main>[id$="__closer"]{background:var(--p)}
+.t--product main>[id$="__shift"]{background:var(--hp)}
+
+/* promise is light pink now: pink headline and number, black text */
+.v-promise{color:var(--ink)}
+.v-promise__num{color:var(--r)}
+.t .v-promise .v-h2{color:var(--r)}
+.v-promise .v-lead,.v-promise__steps li{color:var(--ink)}
+.v-promise .v-link{color:var(--r)}
+/* closing section is light pink: pink headline, black text, pink button */
+.v-close{color:var(--ink)}
+.t main .v-close__h{color:var(--r)}
+.v-close__t{color:var(--ink)}
+.v-close .v-btn{background:var(--r);color:#fff}
+.v-close .v-btn:hover{background:var(--rd);color:#fff}
+/* who is hot pink: light-pink headline, white text */
+.t--index [id$="__who"] .v-h2{color:var(--pt)}
+.t--index [id$="__who"] .v-lead,.t--index [id$="__who"] .v-who__f figcaption{color:#fff}
+.t--index [id$="__who"] .v-who__f figcaption strong{color:#fff;box-shadow:none;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:4px}
+/* product shift section is hot pink: light-pink headline, white text, white card */
+.t--product [id$="__shift"]{color:#fff}
+.t--product [id$="__shift"] h2{color:var(--pt)!important}
+.t--product [id$="__shift"] .h-shift__card{background:#fff;color:var(--ink)}
+.t--product [id$="__shift"] a{color:#fff}
+/* timeline sits on white now: give its card a light pink fill */
+.t--product [id$="__timeline"] .t-bft__card{background:var(--pt);border-color:var(--line)}
+/* cards that used light pink get white on light-pink sections */
+.t--index [id$="__label"] .t-slot{background:#fff}
+
+/* readability: bigger body text, darker grey, calmer line length */
+:root{--ink2:#2B2B2B}
+.t{font-size:18px}
+.t main p{line-height:1.6}
+.v-lead{font-size:clamp(18px,1.4vw,20px);line-height:1.6;max-width:58ch}
+.t-acc summary{font-size:17px;padding:18px 0}
