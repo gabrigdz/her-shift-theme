@@ -111,7 +111,7 @@
 .t--product .pd-promise__i{display:flex;width:48px;height:48px;color:var(--pd-hp)}
 .t--product .pd-promise__i svg{width:48px;height:48px}
 .t--product .pd-promise__b{display:flex;flex-direction:column;gap:4px}
-.t--product .pd-promise__h{font-size:18px;line-height:24px;font-weight:700;color:#fff}
+.t--product .pd-buy .pd-promise__h{font-size:18px;line-height:24px;font-weight:700;color:#fff}
 .t--product .pd-promise__t{font-size:15px;line-height:22px;color:rgba(255,255,255,.86)}
 .t--product .pd-promise__t a{font-weight:700;color:var(--pd-p);text-decoration:underline;text-underline-offset:3px}
 .t--product .pd-promise__t a:hover{color:#fff}
