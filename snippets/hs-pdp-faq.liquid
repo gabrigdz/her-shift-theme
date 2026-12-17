@@ -2,23 +2,21 @@
   Her Shift PDP mini FAQ. Render: {% render 'hs-pdp-faq', product: product %}
   Answers switch by product.handle (clock-in, clock-out, the-12-hour-stack).
 {%- endcomment -%}
-{%- liquid
-  assign h = product.handle
-  case h
-    when 'clock-out'
-      assign q_in = '<p>Clock-Out is our after-shift craving blocker.* The final formula is being locked in with our supplier, so we are not listing ingredients or amounts yet.</p><p>The full ingredient list comes with the final label. Until then you will not see a guess from us.</p>'
-      assign q_how = '<p>Long shifts end hungry. That is when the drive-thru, the snack drawer and the late-night fridge visits happen.</p><p>Clock-Out is made to help you feel done with food after your post-shift meal, so the evening does not turn into round two.* It is not a sleep product.</p>'
-      assign q_use = '<p>Take Clock-Out right after your post-shift meal. Follow the serving size on the label.</p><p>Pair it with Clock-In before your shift for the full 12-hour routine.</p>'
-    when 'the-12-hour-stack'
-      assign q_in = '<p>The stack is two products: Clock-In for before your shift and Clock-Out for after it.</p><p>Clock-In: the full ingredient list is on the label tab below and comes with the final label. Clock-Out: the full label is coming. We do not list doses we have not confirmed.</p>'
-      assign q_how = '<p>Clock-In helps you start the shift with steady energy and supports fat burning, without the crash.* Clock-Out helps shut down cravings after your post-shift meal.*</p><p>One covers the start of your day, the other covers the end, which is where most shift routines fall apart. Clock-Out is not a sleep product.</p>'
-      assign q_use = '<p>Clock-In before your shift starts. Clock-Out right after your post-shift meal. Follow the serving size on each label.</p><p>Same time every day works best, whatever your schedule looks like.</p>'
-    else
-      assign q_in = '<p>Clock-In is our before-shift fat burner.* The formula is being finalized with our supplier, so we are not printing doses here yet.</p><p>The full ingredient list is on the label tab below and comes with the final label.</p>'
-      assign q_how = '<p>Clock-In is built to give you steady energy for the shift and support your body in burning fat, without the mid-shift crash.*</p><p>It works best as part of a routine: take it at the same point in every shift and pair it with Clock-Out after your post-shift meal.</p>'
-      assign q_use = '<p>Take Clock-In before your shift starts. Follow the serving size on the label.</p><p>For the full routine, add Clock-Out right after your post-shift meal.</p>'
-  endcase
--%}
+{%- assign h = product.handle -%}
+{%- case h -%}
+{%- when 'clock-out' -%}
+  {%- capture q_in -%}<p>Clock-Out is our after-shift craving blocker.* We're locking in the final formula with our supplier, so we don't list ingredients or amounts yet.</p><p>The full label is coming. No guesses from us until then.</p>{%- endcapture -%}
+  {%- capture q_how -%}<p>Long shifts end hungry. That's when the drive-thru and the late-night fridge trips happen.</p><p>Clock-Out helps you feel done with food after your post-shift meal, so the evening doesn't turn into round two.* It's not a sleep product.</p>{%- endcapture -%}
+  {%- capture q_use -%}<p>Right after your post-shift meal. Follow the serving size on the label.</p><p>Add Clock-In before your shift for the full 12-hour routine.</p>{%- endcapture -%}
+{%- when 'the-12-hour-stack' -%}
+  {%- capture q_in -%}<p>Two products: Clock-In for before your shift, Clock-Out for after it.</p><p>Clock-In's full ingredient list is on the label tab below and comes with the final label. Clock-Out's full label is coming. We don't list doses we haven't confirmed.</p>{%- endcapture -%}
+  {%- capture q_how -%}<p>Clock-In gives you steady energy for the shift and supports fat burning, without the crash.* Clock-Out helps shut down cravings after your post-shift meal.*</p><p>One covers the start of your shift, the other the end, where most routines fall apart. Clock-Out is not a sleep product.</p>{%- endcapture -%}
+  {%- capture q_use -%}<p>Clock-In before your shift. Clock-Out right after your post-shift meal. Follow the serving size on each label.</p><p>Same rhythm every shift works best, whatever your schedule looks like.</p>{%- endcapture -%}
+{%- else -%}
+  {%- capture q_in -%}<p>Clock-In is our before-shift fat burner.* We're finalizing the formula with our supplier, so we don't print doses here yet.</p><p>The full ingredient list is on the label tab below and comes with the final label.</p>{%- endcapture -%}
+  {%- capture q_how -%}<p>Clock-In gives you steady energy for the shift and supports fat burning, without the mid-shift crash.*</p><p>It works best as a routine: same point in every shift, paired with Clock-Out after your post-shift meal.</p>{%- endcapture -%}
+  {%- capture q_use -%}<p>Before your shift starts. Follow the serving size on the label.</p><p>For the full routine, add Clock-Out right after your post-shift meal.</p>{%- endcapture -%}
+{%- endcase -%}
 {%- capture chev -%}<svg class="hs-faq__chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 <div class="hs-faq">
   <details class="hs-faq__row">
@@ -32,8 +30,8 @@
   <details class="hs-faq__row">
     <summary class="hs-faq__q"><span>90-day weight loss guarantee</span>{{ chev }}</summary>
     <div class="hs-faq__a">
-      <p>Take Clock-In and Clock-Out daily for 90 days. If you are not down 20 lbs, you get a full refund, opened packs included.</p>
-      <p>Send a scale photo on day 1 and on day 90. That is all we ask. <a href="/pages/shift-promise">Read the Shift Promise</a></p>
+      <p>Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? You get a full refund, opened packs included.</p>
+      <p>All we need is a scale photo on day 1 and on day 90. <a href="/pages/shift-promise">Read the Shift Promise</a></p>
       <p class="hs-faq__fine">Individual results vary.*</p>
     </div>
   </details>
@@ -45,7 +43,7 @@
     <summary class="hs-faq__q"><span>Shipping &amp; subscription info</span>{{ chev }}</summary>
     <div class="hs-faq__a">
       <p>Shipping is free on orders from $75.</p>
-      <p>Subscribe &amp; save is coming soon. For now every order is a one-time purchase, so nothing renews without you.</p>
+      <p>Subscribe &amp; save is coming soon. For now every order is a one-time purchase, nothing renews.</p>
     </div>
   </details>
 </div>
