@@ -128,7 +128,13 @@
         "gifts_line": "Your free gifts",
         "promise_name": "90-Day Shift Promise",
         "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
-        "ba_title": "Real women, real shifts"
+        "ba_title": "Real women, real shifts",
+        "ba_b1": "shopify://shop_images/hs-ba-1-before.png",
+        "ba_a1": "shopify://shop_images/hs-ba-1-after.png",
+        "ba_b2": "shopify://shop_images/hs-ba-2-before.png",
+        "ba_a2": "shopify://shop_images/hs-ba-2-after.png",
+        "ba_b3": "shopify://shop_images/hs-ba-3-before.png",
+        "ba_a3": "shopify://shop_images/hs-ba-3-after.png"
       }
     },
     "reviews": {

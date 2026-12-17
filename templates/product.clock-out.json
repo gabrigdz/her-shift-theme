@@ -121,7 +121,13 @@
         "ba_title": "Real women, real shifts",
         "stack": "the-12-hour-stack",
         "stack_text": "The Promise covers Clock-In and Clock-Out taken together.",
-        "stack_cta": "Get both in The 12-Hour Stack"
+        "stack_cta": "Get both in The 12-Hour Stack",
+        "ba_b1": "shopify://shop_images/hs-ba-1-before.png",
+        "ba_a1": "shopify://shop_images/hs-ba-1-after.png",
+        "ba_b2": "shopify://shop_images/hs-ba-2-before.png",
+        "ba_a2": "shopify://shop_images/hs-ba-2-after.png",
+        "ba_b3": "shopify://shop_images/hs-ba-3-before.png",
+        "ba_a3": "shopify://shop_images/hs-ba-3-after.png"
       }
     },
     "reviews": {
