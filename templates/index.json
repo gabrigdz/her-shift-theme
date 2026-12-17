@@ -22,7 +22,7 @@
           "type": "t",
           "settings": {
             "icon": "flame",
-            "text": "Supports fat burning*"
+            "text": "Helps burn fat on shift*"
           }
         }
       },
@@ -32,9 +32,9 @@
         "t3"
       ],
       "settings": {
-        "eyebrow": "Nutrition for hardworking women",
-        "title": "OUR BIGGEST SALE EVER!",
-        "sub": "Clock-In before your shift. Clock-Out after. Lose the weight you gained taking care of everyone else.*",
+        "eyebrow": "Holiday Sale · Buy 2, Get 1 Free",
+        "title": "Your shift already burns it. Don't let the snacks undo it.",
+        "sub": "Clock-In before your shift helps you burn more while you work. Clock-Out after your meal at home blocks the snack attack. Made for hardworking women.*",
         "cta": "Get My 12-Hour Stack",
         "cta_url": "",
         "link": "How it works",
@@ -118,7 +118,7 @@
             "stripe": "in",
             "when": "Before your shift.",
             "name": "Clock-In",
-            "text": "Made to start your shift with steady energy.*",
+            "text": "Helps you burn fat on shift, with steady energy.*",
             "f_price": "$44.00",
             "f_compare": "$49.00",
             "url": "/products/clock-in",
@@ -132,7 +132,7 @@
             "stripe": "out",
             "when": "After your shift.",
             "name": "Clock-Out",
-            "text": "Made for the moment the snack craving shows up.*",
+            "text": "Take it after your meal at home. Blocks the snack attack.*",
             "f_price": "$44.00",
             "f_compare": "$49.00",
             "url": "/products/clock-out",
@@ -406,12 +406,12 @@
       "type": "h-promise",
       "settings": {
         "title": "The Shift Promise.",
-        "text": "Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. No hassle.",
+        "text": "Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order in full. Opened packs included.",
         "s1": "Take both daily for 90 days",
         "s2": "Not down 20 lbs?",
         "s3": "Email us for a full refund",
         "link": "Read the full terms",
-        "link_url": ""
+        "link_url": "/pages/shift-promise"
       }
     },
     "faq": {
@@ -421,7 +421,7 @@
           "type": "q",
           "settings": {
             "q": "When do I take Clock-In and Clock-Out?",
-            "a": "<p>Clock-In before your shift starts. Clock-Out after your shift, or when the craving shows up. Go by your shift, not the clock.</p>"
+            "a": "<p>Clock-In before your shift starts. Clock-Out right after the meal you eat when you get home. Go by your shift, not the clock.</p>"
           }
         },
         "q2": {
@@ -456,7 +456,7 @@
           "type": "q",
           "settings": {
             "q": "How does the Shift Promise work?",
-            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order. Dated scale photos on day 1 and day 90. Results vary. See full terms.</p>"
+            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. Photograph your scale on day 1 and day 90. Not down at least 20 lbs? Send us both photos and we refund your order in full, opened packs included. Results vary. <a href=\"/pages/shift-promise\">See full terms</a>.</p>"
           }
         },
         "q7": {
