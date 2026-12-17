@@ -32,7 +32,7 @@
         "image": "shopify://shop_images/hs-hero-sunrise.png",
         "offer": "Holiday Sale: Buy 2, Get 1 Free",
         "title_a": "Your shift already burns it.",
-        "title_b": "Don't let the snacks undo it.",
+        "title_b": "Don't let the snacks undo it",
         "sub": "Clock-In before your shift helps you burn more while you work. Clock-Out after your meal at home blocks the snack attack.*",
         "cta": "Get the 12-Hour Stack",
         "link": "How it works",
@@ -73,7 +73,7 @@
         "f3"
       ],
       "settings": {
-        "title": "Nobody thanks you for the 12 hours. We do.",
+        "title": "Nobody thanks you for the 12 hours. We do",
         "text": "You're on your feet for the patients, the shoppers, the tables, the kids, the whole house. No wonder you stopped putting yourself on the list."
       }
     },
@@ -112,7 +112,7 @@
         "p2"
       ],
       "settings": {
-        "title": "Two steps. One for each end of your shift.",
+        "title": "Two steps. One for each end of your shift",
         "stack": "the-12-hour-stack",
         "stack_title": "Better together: The 12-Hour Stack",
         "stack_text": "Clock-In and Clock-Out. The whole shift, covered.",
@@ -163,7 +163,7 @@
       ],
       "settings": {
         "shift": "Night shift, 7p to 7a",
-        "title": "How a shift goes with Her Shift."
+        "title": "How a shift goes with Her Shift"
       }
     },
     "truth": {
@@ -195,7 +195,7 @@
       ],
       "settings": {
         "image": "shopify://shop_images/hs-breakroom.png",
-        "title": "It's not you. It's the shift.",
+        "title": "It's not you. It's the shift",
         "text": "You didn't \"let yourself go.\" You gave yourself away, to patients, customers, kids and double shifts.",
         "no_title": "Your shift right now",
         "no": "The 3am vending machine | The break room goodies, again | The healthy lunch you packed and never ate | The hour-10 crash | Scrubs that fit last year",
@@ -209,7 +209,7 @@
       "settings": {
         "image": "shopify://shop_images/hs-apron-off.png",
         "days": 90,
-        "title": "The 90-Day Shift Promise.",
+        "title": "The 90-Day Shift Promise",
         "text": "Take Clock-In and Clock-Out daily for 90 days. If you haven't lost at least 20 lbs, we'll refund your order in full. Opened packs included.",
         "s1": "Take both daily for 90 days",
         "s2": "Not down 20 lbs?",
@@ -223,7 +223,7 @@
       "settings": {
         "image": "shopify://shop_images/hs-mom-sofa.png",
         "kicker": "Why Her Shift exists",
-        "title": "It started with my mom.",
+        "title": "It started with my mom",
         "text": "She worked long days and came home with nothing left for herself. She wasn't happy with her body, and nothing she tried was made for a life like hers. So we built it, together with a manufacturer, for every woman who gives her whole day away.",
         "link": "Read our story",
         "link_url": "/pages/our-story"
@@ -233,8 +233,8 @@
       "type": "v-close",
       "settings": {
         "image": "shopify://shop_images/hs-coworkers.png",
-        "title": "You carry everyone. Let us carry the plan.",
-        "text": "Holiday Sale: Buy 2, Get 1 Free, with free shipping over $75.",
+        "title": "You carry everyone. Let us carry the plan",
+        "text": "Holiday Sale: Buy 2, Get 1 Free, with free shipping over $75",
         "cta": "Get the 12-Hour Stack"
       }
     },
@@ -379,7 +379,7 @@
         "r8"
       ],
       "settings": {
-        "title": "Read the label. We want you to.",
+        "title": "Read the label. We want you to",
         "text": "No mystery blends. Every ingredient and every dose, right on the label, so you can decide for yourself.",
         "points": "Every dose listed | No proprietary blends | Caffeine listed in mg",
         "cta": "See the label",
