@@ -198,7 +198,8 @@
       "foreground": "#000000",
       "color1": "#333333",
       "color2": "#DFDFDF"
-    }
+    },
+    "hs_promise_url": "/pages/shift-promise"
   },
   "presets": {
     "Horizon": {
