@@ -145,3 +145,4 @@ html.is-scrolling main{pointer-events:none}
 .t--product .pd-b__img--2 img.pd-b__pk{width:50px;height:50px}
 .t--product .pd-b__img--2 img.pd-b__pk+img{margin-left:-18px}
 .hst__img{height:auto;object-position:50% 72%}
+.t--product .pd-b__top{grid-template-columns:92px minmax(0,1fr) auto;gap:10px}
