@@ -87,67 +87,6 @@
     {%- form 'product', p, class: 't-form pd-form', data-pd-form: '', novalidate: 'novalidate' -%}
       <input type="hidden" name="id" value="{{ cur.id }}" data-pd-id>
       <input type="hidden" name="selling_plan" value="" data-pd-sp>
-      <p class="pd-div" id="PdPlans-{{ section.id }}"><span>{{ s.plan_heading }}</span></p>
-      {%- assign bp = s.batch_pct | default: 0 | at_most: 100 -%}
-      {%- if bp > 0 and s.batch_text != blank -%}
-      <div class="pd-stock">
-        <p class="pd-stock__t">{{ s.batch_text | replace: '[pct]', bp }}</p>
-        <span class="pd-stock__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ bp }}" aria-label="{{ s.batch_text | replace: '[pct]', bp | escape }}"><i style="width:{{ bp }}%"></i></span>
-      </div>
-      {%- endif -%}
-      <div class="pd-bundles" role="radiogroup" aria-labelledby="PdPlans-{{ section.id }}">
-        {%- for block in section.blocks -%}{%- if block.type == 'plan' -%}
-          {%- assign b = block.settings -%}
-          {%- assign pv = nil -%}
-          {%- for v in p.variants -%}{%- if plan_idx > -1 -%}{%- if v.options[plan_idx] == b.value -%}{%- assign pv = v -%}{%- break -%}{%- endif -%}{%- else -%}{%- assign pv = v -%}{%- break -%}{%- endif -%}{%- endfor -%}
-          {%- if pv -%}
-          {%- assign d = b.days | at_least: 1 -%}{%- assign mo = d | divided_by: 30 | at_least: 1 -%}
-          {%- assign pr = pv.price -%}{%- assign cmp = pv.compare_at_price | default: 0 -%}
-          {%- assign per_mo = pr | times: 1.0 | divided_by: mo | round -%}{%- assign per_day = pr | times: 1.0 | divided_by: d | round -%}
-          {%- assign off = 0 -%}{%- if cmp > pr -%}{%- assign off = cmp | minus: pr | times: 100.0 | divided_by: cmp | round -%}{%- endif -%}
-          {%- assign ship = false -%}{%- if ship_min > 0 and pr >= ship_min -%}{%- assign ship = true -%}{%- endif -%}
-          {%- assign show_gifts = false -%}{%- if b.gifts -%}{%- assign show_gifts = true -%}{%- elsif ship and mo > 1 -%}{%- assign show_gifts = true -%}{%- endif -%}
-          {%- assign sp_id = '' -%}{%- assign sp_pr = '' -%}
-          {%- if has_sp and pv.selling_plan_allocations.size > 0 -%}{%- assign sp_id = pv.selling_plan_allocations[0].selling_plan.id -%}{%- assign sp_pr = pv.selling_plan_allocations[0].price -%}{%- endif -%}
-          <label class="pd-b pd-plan{% if b.selected %} is-on hs-shine{% endif %}{% if off > 0 or b.badge != blank %} pd-b--badge{% endif %}" data-pd-plan data-v="{{ pv.id }}" data-price="{{ pr }}" data-cmp="{{ cmp }}" data-avail="{% if pv.available %}1{% else %}0{% endif %}" data-sp="{{ sp_id }}" data-spp="{{ sp_pr }}" data-mo="{{ mo }}" data-label="{{ b.title | escape }}" {{ block.shopify_attributes }}>
-            <input type="radio" class="pd-b__in" name="pd-plan-{{ section.id }}" value="{{ pv.id }}" {% if b.selected %}checked{% endif %}>
-            {%- if off > 0 or b.badge != blank -%}
-            <span class="pd-b__tags">{%- if off > 0 -%}<span class="pd-tag pd-tag--off">{{ off }}% OFF</span>{%- endif -%}{%- if b.badge != blank -%}<span class="pd-tag pd-tag--best">{{ b.badge }}</span>{%- endif -%}</span>
-            {%- endif -%}
-            <span class="pd-b__top">
-              <span class="pd-b__img pd-b__img--{{ mo | at_most: 3 }}" aria-hidden="true">
-                {%- if p.featured_image -%}
-                  {%- assign n_img = mo | at_most: 3 -%}
-                  {%- for i in (1..n_img) -%}{{ p.featured_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', width: 80, height: 80 }}{%- endfor -%}
-                {%- endif -%}
-              </span>
-              <span class="pd-b__name">
-                <strong>{{ b.title }}</strong>
-                <span class="pd-b__sub">{%- if mo > 1 -%}<b>{{ per_mo | money_without_trailing_zeros }}/mo</b>{% if b.sub_t != blank %} · {% endif %}{%- endif -%}{{ b.sub_t }}</span>
-                {%- if cmp > pr -%}{%- assign sv = cmp | minus: pr -%}<span class="pd-b__save">You save {{ sv | money_without_trailing_zeros }}</span>{%- endif -%}
-              </span>
-              <span class="pd-b__price"><b>{{ pr | money_without_trailing_zeros }}</b>{%- if cmp > pr -%}<s>{{ cmp | money_without_trailing_zeros }}</s>{%- endif -%}</span>
-            </span>
-            <span class="pd-b__more">
-              <span class="pd-b__li">{{ check }}{{ mo }}-month supply ({{ d }} days)</span>
-              <span class="pd-b__li">{{ check }}Only {{ per_day | money_without_trailing_zeros }} per day</span>
-              {%- if ship and show_gifts == false -%}<span class="pd-b__li">{{ check }}Free shipping</span>{%- endif -%}
-              {%- if b.note != blank -%}<span class="pd-b__li">{{ check }}{{ b.note }}</span>{%- endif -%}
-            </span>
-            {%- if show_gifts -%}
-            <span class="pd-b__gifts">
-              <span class="pd-b__gh">{{ s.gifts_line }}</span>
-              <span class="pd-b__gl">
-                {%- if ship -%}<span class="pd-gift"><span class="pd-gift__f">FREE</span>Shipping</span>{%- endif -%}
-                {%- if b.gifts -%}{%- for gb in section.blocks -%}{%- if gb.type == 'gift' -%}<span class="pd-gift" {{ gb.shopify_attributes }}><span class="pd-gift__f">FREE</span>{{ gb.settings.title }}</span>{%- endif -%}{%- endfor -%}{%- endif -%}
-              </span>
-            </span>
-            {%- endif -%}
-          </label>
-          {%- endif -%}
-        {%- endif -%}{%- endfor -%}
-      </div>
-
       {%- if has_sp -%}
       <p class="pd-div" id="PdMode-{{ section.id }}"><span>{{ s.mode_heading }}</span></p>
       <div class="pd-modes" role="radiogroup" aria-labelledby="PdMode-{{ section.id }}">
@@ -172,6 +111,65 @@
         </label>
       </div>
       {%- endif -%}
+      <p class="pd-div" id="PdPlans-{{ section.id }}"><span>{{ s.plan_heading }}</span></p>
+      {%- assign bp = s.batch_pct | default: 0 | at_most: 100 -%}
+      {%- if bp > 0 and s.batch_text != blank -%}
+      <div class="pd-stock">
+        <p class="pd-stock__t">{{ s.batch_text | replace: '[pct]', bp }}</p>
+        <span class="pd-stock__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ bp }}" aria-label="{{ s.batch_text | replace: '[pct]', bp | escape }}"><i style="width:{{ bp }}%"></i></span>
+      </div>
+      {%- endif -%}
+      <div class="pd-bundles" role="radiogroup" aria-labelledby="PdPlans-{{ section.id }}">
+        {%- for block in section.blocks -%}{%- if block.type == 'plan' -%}
+          {%- assign b = block.settings -%}
+          {%- assign pv = nil -%}
+          {%- for v in p.variants -%}{%- if plan_idx > -1 -%}{%- if v.options[plan_idx] == b.value -%}{%- assign pv = v -%}{%- break -%}{%- endif -%}{%- else -%}{%- assign pv = v -%}{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- if pv -%}
+          {%- assign d = b.days | at_least: 1 -%}{%- assign mo = d | divided_by: 30 | at_least: 1 -%}
+          {%- assign pr = pv.price -%}{%- assign cmp = pv.compare_at_price | default: 0 -%}
+          {%- assign per_mo = pr | times: 1.0 | divided_by: mo | round -%}{%- assign per_day = pr | times: 1.0 | divided_by: d | round -%}
+          {%- assign off = 0 -%}{%- if cmp > pr -%}{%- assign off = cmp | minus: pr | times: 100.0 | divided_by: cmp | round -%}{%- endif -%}
+          {%- assign ship = false -%}{%- if ship_min > 0 and pr >= ship_min -%}{%- assign ship = true -%}{%- endif -%}
+          {%- assign show_gifts = false -%}{%- if b.gifts -%}{%- assign show_gifts = true -%}{%- elsif ship and mo > 1 -%}{%- assign show_gifts = true -%}{%- endif -%}
+          {%- assign sp_id = '' -%}{%- assign sp_pr = '' -%}
+          {%- if has_sp and pv.selling_plan_allocations.size > 0 -%}{%- assign sp_id = pv.selling_plan_allocations[0].selling_plan.id -%}{%- assign sp_pr = pv.selling_plan_allocations[0].price -%}{%- endif -%}
+          <label class="pd-b pd-plan{% if b.selected %} is-on hs-shine{% endif %}{% if off > 0 or b.badge != blank %} pd-b--badge{% endif %}" data-pd-plan data-v="{{ pv.id }}" data-price="{{ pr }}" data-cmp="{{ cmp }}" data-avail="{% if pv.available %}1{% else %}0{% endif %}" data-sp="{{ sp_id }}" data-spp="{{ sp_pr }}" data-mo="{{ mo }}" data-d="{{ d }}" data-label="{{ b.title | escape }}" {{ block.shopify_attributes }}>
+            <input type="radio" class="pd-b__in" name="pd-plan-{{ section.id }}" value="{{ pv.id }}" {% if b.selected %}checked{% endif %}>
+            <span class="pd-b__tags"><span class="pd-tag pd-tag--off" data-pd-off{% if off == 0 %} hidden{% endif %}>{{ off }}% OFF</span>{%- if b.badge != blank -%}<span class="pd-tag pd-tag--best">{{ b.badge }}</span>{%- endif -%}</span>
+            <span class="pd-b__top">
+              <span class="pd-b__img pd-b__img--{{ mo | at_most: 3 }}" aria-hidden="true">
+                {%- if p.featured_image -%}
+                  {%- assign n_img = mo | at_most: 3 -%}
+                  {%- for i in (1..n_img) -%}{{ p.featured_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', width: 80, height: 80 }}{%- endfor -%}
+                {%- endif -%}
+              </span>
+              <span class="pd-b__name">
+                <strong>{{ b.title }}</strong>
+                <span class="pd-b__sub">{%- if mo > 1 -%}<b data-pd-pm>{{ per_mo | money_without_trailing_zeros }}/mo</b>{% if b.sub_t != blank %} · {% endif %}{%- endif -%}{{ b.sub_t }}</span>
+                {%- assign sv = cmp | minus: pr | at_least: 0 -%}<span class="pd-b__save" data-pd-save{% if sv == 0 %} hidden{% endif %}>You save {{ sv | money_without_trailing_zeros }}</span>
+              </span>
+              <span class="pd-b__price"><b data-pd-pr>{{ pr | money_without_trailing_zeros }}</b><s data-pd-ref{% unless cmp > pr %} hidden{% endunless %}>{{ cmp | money_without_trailing_zeros }}</s></span>
+            </span>
+            <span class="pd-b__more">
+              <span class="pd-b__li">{{ check }}{{ mo }}-month supply ({{ d }} days)</span>
+              <span class="pd-b__li">{{ check }}Only <span data-pd-pday>{{ per_day | money_without_trailing_zeros }}</span> per day</span>
+              {%- if ship and show_gifts == false -%}<span class="pd-b__li">{{ check }}Free shipping</span>{%- endif -%}
+              {%- if b.note != blank -%}<span class="pd-b__li">{{ check }}{{ b.note }}</span>{%- endif -%}
+            </span>
+            {%- if show_gifts -%}
+            <span class="pd-b__gifts">
+              <span class="pd-b__gh">{{ s.gifts_line }}</span>
+              <span class="pd-b__gl">
+                {%- if ship -%}<span class="pd-gift"><span class="pd-gift__f">FREE</span>Shipping</span>{%- endif -%}
+                {%- if b.gifts -%}{%- for gb in section.blocks -%}{%- if gb.type == 'gift' -%}<span class="pd-gift" {{ gb.shopify_attributes }}><span class="pd-gift__f">FREE</span>{{ gb.settings.title }}</span>{%- endif -%}{%- endfor -%}{%- endif -%}
+              </span>
+            </span>
+            {%- endif -%}
+          </label>
+          {%- endif -%}
+        {%- endif -%}{%- endfor -%}
+      </div>
+
 
       <button type="submit" class="t-atc pd-atc hs-shine" data-pd-atc {% unless cur.available %}disabled{% endunless %}><span data-pd-atc-t>Add to cart · {{ cur.price | money_without_trailing_zeros }}</span></button>
 
@@ -242,7 +240,17 @@
     var ok=pl.dataset.avail==='1';
     btns.forEach(function(b){b.disabled=!ok;b.querySelector('[data-pd-atc-t]').textContent=ok?'Add to cart · '+money(total):'Sold out'});
     var stp=document.querySelector('[data-pd-sticky-p]');stp&&(stp.textContent=pl.dataset.label+' · '+money(total));
-    plans.forEach(function(x){x.classList.toggle('hs-shine',x===pl)});
+    plans.forEach(function(x){x.classList.toggle('hs-shine',x===pl);
+      var pr=parseInt(x.dataset.price,10),spx=parseInt(x.dataset.spp,10),cm=parseInt(x.dataset.cmp,10)||0,mo=parseInt(x.dataset.mo,10)||1,dd=parseInt(x.dataset.d,10)||30;
+      var useSub=!!(md&&md.dataset.pdMode==='sub'&&x.dataset.sp&&spx),p=useSub?spx:pr,ref=cm>pr?cm:pr,off=ref>p?Math.round((ref-p)*100/ref):0;
+      var q=function(s){return x.querySelector(s)};
+      q('[data-pd-pr]')&&(q('[data-pd-pr]').textContent=money(p));
+      var rf=q('[data-pd-ref]');if(rf){rf.textContent=money(ref);rf.hidden=!(ref>p)}
+      var pm=q('[data-pd-pm]');if(pm)pm.textContent=money(Math.round(p/mo))+'/mo';
+      var pd=q('[data-pd-pday]');if(pd)pd.textContent=money(Math.round(p/dd));
+      var sv=q('[data-pd-save]');if(sv){sv.textContent='You save '+money(ref-p);sv.hidden=!(ref>p)}
+      var of=q('[data-pd-off]');if(of){of.textContent=off+'% OFF';of.hidden=!off}
+    });
     if(history.replaceState){try{var u=new URL(location.href);u.searchParams.set('variant',pl.dataset.v);history.replaceState(history.state,'',u.toString())}catch(e){}}
   }
   plans.forEach(function(x){x.querySelector('input').addEventListener('change',function(){pick(plans,x);update()})});
