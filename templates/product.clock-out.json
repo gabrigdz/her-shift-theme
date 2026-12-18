@@ -693,7 +693,8 @@
         "label_benefits": "Benefits",
         "label_ingredients": "Ingredients",
         "label_results": "Results",
-        "fine": "Results vary"
+        "fine": "Results vary",
+        "scheme": "white"
       }
     }
   },
