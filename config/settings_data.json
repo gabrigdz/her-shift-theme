@@ -224,7 +224,8 @@
       "color1": "#333333",
       "color2": "#dfdfdf",
       "color3": "{{ settings.color_palette.background }}",
-      "color4": "{{ settings.color_palette.background }}"
+      "color4": "{{ settings.color_palette.background }}",
+      "color5": "{{ settings.color_palette.background }}"
     }
   },
   "presets": {
