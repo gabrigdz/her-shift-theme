@@ -41,16 +41,17 @@
       {%- assign rows = s.c_rows | newline_to_br | split: '<br />' -%}
       <div class="hsy__cmp">
         <table class="hsy__tb">
-          <caption class="hsy__cap">{{ s.c_title | escape }}</caption>
-          <thead><tr><th scope="col"><span class="hs13-sr">Feature</span></th><th scope="col" class="hsy__us">{{ s.c_us | escape }}</th><th scope="col">{{ s.c_them | escape }}</th></tr></thead>
+          {%- assign ct = s.c_title | escape | split: ' vs ' -%}
+          <caption class="hsy__cap">{%- if ct.size > 1 -%}{{ ct[0] }}<span class="hsy__vs">vs</span>{{ ct[1] }}{%- else -%}{{ s.c_title | escape }}{%- endif -%}</caption>
+          <thead><tr><th scope="col"><span class="hs13-sr">Feature</span></th><th scope="col" class="hsy__us"><span class="hsy__win">Winner</span>{{ s.c_us | escape }}</th><th scope="col" class="hsy__them">{{ s.c_them | escape }}</th></tr></thead>
           <tbody>
             {%- for r in rows -%}
               {%- assign parts = r | strip | split: '|' -%}
               {%- if parts.size > 0 and parts[0] != blank -%}
               <tr>
                 <th scope="row">{{ parts[0] | strip | escape }}</th>
-                <td class="hsy__us"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="hs13-sr">Yes</span></td>
-                <td class="hsy__no">{{ parts[1] | strip | escape }}</td>
+                <td class="hsy__us"><span class="hsy__ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hs13-sr">Yes</span></td>
+                <td class="hsy__no"><span class="hsy__x" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>{{ parts[1] | strip | escape }}</span></td>
               </tr>
               {%- endif -%}
             {%- endfor -%}

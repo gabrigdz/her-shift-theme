@@ -87,30 +87,6 @@
     {%- form 'product', p, class: 't-form pd-form', data-pd-form: '', novalidate: 'novalidate' -%}
       <input type="hidden" name="id" value="{{ cur.id }}" data-pd-id>
       <input type="hidden" name="selling_plan" value="" data-pd-sp>
-      {%- if has_sp -%}
-      <p class="pd-div" id="PdMode-{{ section.id }}"><span>{{ s.mode_heading }}</span></p>
-      <div class="pd-modes" role="radiogroup" aria-labelledby="PdMode-{{ section.id }}">
-        <label class="pd-m is-on" data-pd-mode="sub">
-          <input type="radio" class="pd-b__in" name="pd-mode-{{ section.id }}" value="sub" checked><span class="pd-rad" aria-hidden="true"></span>
-          <span class="pd-m__t"><b>Subscribe &amp; save</b><span class="pd-m__save" data-pd-spsave></span></span>
-          <span class="pd-m__p"><b data-pd-spp></b><s data-pd-spc></s></span>
-          <span class="pd-m__n">{{ s.sub_note }}</span>
-        </label>
-        <label class="pd-m" data-pd-mode="one">
-          <input type="radio" class="pd-b__in" name="pd-mode-{{ section.id }}" value="one"><span class="pd-rad" aria-hidden="true"></span>
-          <span class="pd-m__t"><b>One-time purchase</b></span>
-          <span class="pd-m__p"><b data-pd-onep></b></span>
-        </label>
-      </div>
-      {%- else -%}
-      <div class="pd-modes">
-        <label class="pd-m pd-m--solo is-on" data-pd-mode="one">
-          <input type="radio" class="pd-b__in" name="pd-mode-{{ section.id }}" value="one" checked><span class="pd-rad" aria-hidden="true"></span>
-          <span class="pd-m__t"><b>One-time purchase</b></span>
-          <span class="pd-m__p"><b data-pd-onep>{{ cur.price | money_without_trailing_zeros }}</b></span>
-        </label>
-      </div>
-      {%- endif -%}
       <p class="pd-div" id="PdPlans-{{ section.id }}"><span>{{ s.plan_heading }}</span></p>
       {%- assign bp = s.batch_pct | default: 0 | at_most: 100 -%}
       {%- if bp > 0 and s.batch_text != blank -%}
@@ -169,7 +145,30 @@
           {%- endif -%}
         {%- endif -%}{%- endfor -%}
       </div>
-
+      {%- if has_sp -%}
+      <p class="pd-div" id="PdMode-{{ section.id }}"><span>{{ s.mode_heading }}</span></p>
+      <div class="pd-modes" role="radiogroup" aria-labelledby="PdMode-{{ section.id }}">
+        <label class="pd-m is-on" data-pd-mode="sub">
+          <input type="radio" class="pd-b__in" name="pd-mode-{{ section.id }}" value="sub" checked><span class="pd-rad" aria-hidden="true"></span>
+          <span class="pd-m__t"><b>Subscribe &amp; save</b><span class="pd-m__save" data-pd-spsave></span></span>
+          <span class="pd-m__p"><b data-pd-spp></b><s data-pd-spc></s></span>
+          <span class="pd-m__n">{{ s.sub_note }}</span>
+        </label>
+        <label class="pd-m" data-pd-mode="one">
+          <input type="radio" class="pd-b__in" name="pd-mode-{{ section.id }}" value="one"><span class="pd-rad" aria-hidden="true"></span>
+          <span class="pd-m__t"><b>One-time purchase</b></span>
+          <span class="pd-m__p"><b data-pd-onep></b></span>
+        </label>
+      </div>
+      {%- else -%}
+      <div class="pd-modes">
+        <label class="pd-m pd-m--solo is-on" data-pd-mode="one">
+          <input type="radio" class="pd-b__in" name="pd-mode-{{ section.id }}" value="one" checked><span class="pd-rad" aria-hidden="true"></span>
+          <span class="pd-m__t"><b>One-time purchase</b></span>
+          <span class="pd-m__p"><b data-pd-onep>{{ cur.price | money_without_trailing_zeros }}</b></span>
+        </label>
+      </div>
+      {%- endif -%}
 
       <button type="submit" class="t-atc pd-atc hs-shine" data-pd-atc {% unless cur.available %}disabled{% endunless %}><span data-pd-atc-t>Add to cart · {{ cur.price | money_without_trailing_zeros }}</span></button>
 

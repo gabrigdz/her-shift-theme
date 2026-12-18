@@ -110,3 +110,22 @@ html.is-scrolling main{pointer-events:none}
 .t--product .v-promise .v-h2{color:var(--v16-ink)}
 /* Kaching Subscriptions widget hidden: our buy box renders the subscribe option from the same selling plans */
 .kaching-subscriptions__widget,.kaching-subscriptions{display:none!important}
+/* v17 comparison table */
+.t .hsy__cmp{max-width:760px;margin:48px auto 0;padding:12px 12px 12px 16px;border:0;border-radius:24px;background:#fff;box-shadow:0 16px 40px rgba(200,0,95,.14);overflow:visible}
+.t .hsy__tb{border-collapse:separate;border-spacing:0;font:400 15px/20px var(--fb)}
+.t .hsy__cap{caption-side:top;background:none!important;color:#111!important;font:400 24px/30px var(--fh)!important;text-align:center;padding:0 8px 24px}
+.hsy__vs{display:inline-block;margin:0 8px;padding:2px 12px;border-radius:999px;background:#FFE38A;color:#111;font:700 15px/22px var(--fb);vertical-align:3px;transform:rotate(-4deg)}
+.t .hsy__tb th,.t .hsy__tb td{padding:16px 12px;border-top:1px solid rgba(17,17,17,.07);background:none}
+.t .hsy__tb thead th{border-top:0;padding:20px 12px 16px;font:700 13px/18px var(--fb);color:#6b6b6b;vertical-align:bottom}
+.t .hsy__tb tbody th{font:700 15px/20px var(--fb);color:#111}
+.t .hsy__tb thead th.hsy__us{position:relative;width:104px;background:#FF2D87;color:#fff;border-radius:18px 18px 0 0;text-align:center;font:400 15px/18px var(--fh)}
+.hsy__win{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);padding:2px 10px;border-radius:999px;background:#FFE38A;color:#111;font:700 11px/16px var(--fb);letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 10px rgba(17,17,17,.12)}
+.t .hsy__tb td.hsy__us{background:#FF2D87;border-top-color:rgba(255,255,255,.22);text-align:center;color:#FF2D87}
+.t .hsy__tb tbody tr:last-child td.hsy__us{border-radius:0 0 18px 18px}
+.hsy__ok{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#FF2D87;box-shadow:0 2px 6px rgba(120,0,50,.2)}
+.t .hsy__tb thead th.hsy__them{width:30%;text-align:left}
+.t .hsy__tb td.hsy__no{color:#6b6b6b;font-size:14px;line-height:18px}
+.t .hsy__tb td.hsy__no>span:last-child{display:block;padding-left:28px;margin-top:-20px}
+.hsy__x{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#F1F1F1;color:#9a9a9a}
+.t .hsy__tb tbody tr:hover th,.t .hsy__tb tbody tr:hover td.hsy__no{background:#FFF6FA}
+@media (min-width:990px){.t .hsy__cap{font-size:32px;line-height:38px}.t .hsy__tb thead th.hsy__us{width:160px;font-size:18px}.t .hsy__tb th,.t .hsy__tb td{padding:18px 20px}.t .hsy__tb tbody th{font-size:17px}.t .hsy__tb td.hsy__no{font-size:15px}.t .hsy__cmp{padding:16px 16px 16px 24px}}
