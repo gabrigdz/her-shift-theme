@@ -1,31 +1,73 @@
 {%- assign s = section.settings -%}
-<section class="t-dark t-bfi" id="ingredients">
-  <div class="t-bfi__wrap">
-    <h2 class="t-bfi__title">{{ s.title }} <strong class="t-hl">{{ s.title_hl }}</strong></h2>
-    <p class="t-bfi__sub">{{ s.sub }}</p>
-    {%- assign groups = '' -%}
-    {%- for block in section.blocks -%}{%- unless groups contains block.settings.group -%}{%- assign groups = groups | append: block.settings.group | append: '||' -%}{%- endunless -%}{%- endfor -%}
-    {%- assign gl = groups | split: '||' -%}
-    {%- for g in gl -%}
-    <div class="t-bfi__group">
-      <h3 class="t-bfi__gtitle">{{ g }}</h3>
-      <div class="t-bfi__grid">
-        {%- for block in section.blocks -%}{%- if block.settings.group == g -%}
-        <article class="t-bfi__card" {{ block.shopify_attributes }}>
-          {%- if block.settings.image != blank -%}<span class="t-bfi__img">{{ block.settings.image | image_url: width: 200 | image_tag: alt: block.settings.name, loading: 'lazy' }}</span>{%- endif -%}
-          <span class="t-bfi__dose">{{ block.settings.dose }}</span>
-          <h4 class="t-bfi__name">{{ block.settings.name }}</h4>
-          <p class="t-bfi__text">{{ block.settings.text }}</p>
-        </article>
-        {%- endif -%}{%- endfor -%}
-      </div>
+{%- comment -%} Ingredient panels (cravings / metabolism / energy), built like the Shred ingredient carousel. Mobile: swipe panels with tab chips; desktop: three columns. {%- endcomment -%}
+{%- assign groups = '' -%}
+{%- for block in section.blocks -%}{%- assign gk = block.settings.group | append: '||' -%}{%- unless groups contains gk -%}{%- assign groups = groups | append: gk -%}{%- endunless -%}{%- endfor -%}
+{%- assign gl = groups | split: '||' -%}
+<section class="hsi" id="ingredients" data-hsi>
+  <div class="hsi__wrap">
+    <header class="hsi__hd">
+      <h2 class="hsi__h">{{ s.title }}{% if s.title_hl != blank %} <span class="hsi__hl">{{ s.title_hl }}</span>{% endif %}</h2>
+      {%- if s.sub != blank -%}<p class="hsi__sub">{{ s.sub }}</p>{%- endif -%}
+      {%- if s.label_note != blank -%}<p class="hsi__soon">{{ s.label_note }}</p>{%- endif -%}
+    </header>
+    {%- if gl.size > 1 -%}
+    <div class="hsi__tabs" role="tablist" aria-label="Ingredient groups">
+      {%- for g in gl -%}<button type="button" class="hsi__tab" role="tab" data-hsi-tab="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ g }}</button>{%- endfor -%}
     </div>
-    {%- endfor -%}
-    {%- if s.note != blank -%}<p class="t-note" style="color:var(--p80)">{{ s.note }}</p>{%- endif -%}
+    {%- endif -%}
+    <div class="hsi__track" data-hsi-track>
+      {%- for g in gl -%}
+      {%- assign n = 0 -%}{%- for block in section.blocks -%}{%- if block.settings.group == g -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      <div class="hsi__panel" data-hsi-panel role="group" aria-label="{{ g | escape }}">
+        <div class="hsi__ptop"><h3 class="hsi__gt">{{ g }}</h3><span class="hsi__count">{{ n }} ingredients</span></div>
+        <ul class="hsi__list" role="list">
+          {%- for block in section.blocks -%}{%- if block.settings.group == g -%}
+          {%- assign b = block.settings -%}
+          <li class="hsi__item" {{ block.shopify_attributes }}>
+            <span class="hsi__img" aria-hidden="true">
+              {%- if b.image != blank -%}{{ b.image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', width: 80, height: 80 }}
+              {%- else -%}
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                {%- case b.icon -%}
+                  {%- when 'grain' -%}<path d="M12 21V8"/><path d="M12 12c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0 5c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Z"/><path d="M12 8c-1.2-1-1.2-3 0-5 1.2 2 1.2 4 0 5Z"/>
+                  {%- when 'mineral' -%}<path d="M12 3l7.5 4.5v9L12 21l-7.5-4.5v-9Z"/><path d="M12 3v18M4.5 7.5 19.5 16.5M19.5 7.5 4.5 16.5"/>
+                  {%- when 'fruit' -%}<path d="M12 7c-4.5 0-7 3.5-7 7s2.5 7 7 7 7-3.5 7-7-2.5-7-7-7Z"/><path d="M12 7c0-2 1-3.5 3-4"/><path d="M12 7c-1.5-1.5-3.5-1.5-5 0 1.5 1.5 3.5 1.5 5 0Z"/>
+                  {%- when 'seed' -%}<circle cx="8" cy="9" r="2.5"/><circle cx="15.5" cy="8" r="2.5"/><circle cx="11.5" cy="15.5" r="2.5"/><circle cx="18" cy="15" r="1.5"/><circle cx="5.5" cy="16" r="1.5"/>
+                  {%- when 'citrus' -%}<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 6.5v11M6.5 12h11M8.1 8.1l7.8 7.8M15.9 8.1l-7.8 7.8"/>
+                  {%- when 'flower' -%}<circle cx="12" cy="8" r="2"/><path d="M12 3v1.5M12 11.5V13M7 8h1.5M15.5 8H17M8.5 4.5l1 1M14.5 10.5l1 1M15.5 4.5l-1 1M9.5 10.5l-1 1"/><path d="M12 13v8"/><path d="M12 18c-2 0-3.5-1-4-3 2 0 3.5 1 4 3Z"/>
+                  {%- when 'pepper' -%}<circle cx="12" cy="12" r="3"/><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>
+                  {%- when 'cup' -%}<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/>
+                  {%- when 'bolt' -%}<path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z"/>
+                  {%- when 'drop' -%}<path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5Z"/>
+                  {%- else -%}<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19 13 11"/>
+                {%- endcase -%}
+              </svg>
+              {%- endif -%}
+            </span>
+            <span class="hsi__body">
+              <span class="hsi__row"><span class="hsi__name">{{ b.name }}</span>{%- if b.dose != blank -%}<span class="hsi__dose">{{ b.dose }}</span>{%- endif -%}</span>
+              <span class="hsi__text">{{ b.text }}</span>
+            </span>
+          </li>
+          {%- endif -%}{%- endfor -%}
+        </ul>
+      </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.note != blank -%}<p class="hsi__note">{{ s.note }}</p>{%- endif -%}
   </div>
 </section>
+<script>
+(function(){
+  var root=document.currentScript.previousElementSibling;if(!root||!root.hasAttribute('data-hsi'))return;
+  var track=root.querySelector('[data-hsi-track]'),tabs=[].slice.call(root.querySelectorAll('[data-hsi-tab]')),panels=[].slice.call(root.querySelectorAll('[data-hsi-panel]'));
+  if(!track||!tabs.length)return;
+  function setActive(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false')})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){var p=panels[i];if(!p)return;track.scrollTo({left:p.offsetLeft-track.offsetLeft,behavior:'smooth'});setActive(i)})});
+  var raf;track.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var x=track.scrollLeft,best=0,d=1e9;panels.forEach(function(p,k){var dd=Math.abs(p.offsetLeft-track.offsetLeft-x);if(dd<d){d=dd;best=k}});setActive(best)})},{passive:true});
+})();
+</script>
 {% schema %}
-{"name":"T Ingredients","settings":[{"type":"text","id":"title","label":"Title","default":"The 8 ingredients that"},{"type":"text","id":"title_hl","label":"Highlight","default":"do the heavy lifting"},{"type":"text","id":"sub","label":"Subline","default":"Every dose shown. Nothing hidden."},{"type":"text","id":"note","label":"Footnote"}],
-"blocks":[{"type":"i","name":"Ingredient","settings":[{"type":"text","id":"group","label":"Group","default":"Boosts Metabolism"},{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"dose","label":"Dose","default":"500mg"},{"type":"text","id":"name","label":"Name","default":"Ingredient"},{"type":"text","id":"text","label":"Text","default":"What it does"}]}],"presets":[{"name":"T Ingredients"}]}
+{"name":"T Ingredients","settings":[{"type":"text","id":"title","label":"Title","default":"The 12 ingredients that"},{"type":"text","id":"title_hl","label":"Highlight","default":"carry your shift"},{"type":"text","id":"sub","label":"Subline","default":"Every dose shown. Nothing hidden."},{"type":"text","id":"label_note","label":"Small line under subline"},{"type":"text","id":"note","label":"Footnote"}],
+"blocks":[{"type":"i","name":"Ingredient","settings":[{"type":"text","id":"group","label":"Group","default":"Metabolism"},{"type":"image_picker","id":"image","label":"Image (optional, replaces icon)"},{"type":"select","id":"icon","label":"Icon","default":"leaf","options":[{"value":"leaf","label":"Leaf"},{"value":"grain","label":"Grain"},{"value":"mineral","label":"Mineral"},{"value":"fruit","label":"Fruit"},{"value":"seed","label":"Seeds"},{"value":"citrus","label":"Citrus"},{"value":"flower","label":"Flower"},{"value":"pepper","label":"Pepper"},{"value":"cup","label":"Cup"},{"value":"bolt","label":"Bolt"},{"value":"drop","label":"Drop"}]},{"type":"text","id":"dose","label":"Dose","default":"500 mg"},{"type":"text","id":"name","label":"Name","default":"Ingredient"},{"type":"text","id":"text","label":"Effect","default":"What it does"}]}],"presets":[{"name":"T Ingredients"}]}
 {% endschema %}
-

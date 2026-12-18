@@ -1,1 +1,49 @@
-/* Her Shift v12 ingr layer */
+/* Her Shift v12 ingr layer: sections/t-ingredients (12 ingredients in 3 groups).
+   Sits right after the hot-pink journey, so the section is light pink with white cards. 4px grid, Karla 400/700, Bowlby 400, one easing. */
+.t.t--product main>[id$="__ingredients"].shopify-section,.t main>.shopify-section .hsi{background:#FFEAF2}
+.hsi{--i-ink:#111;--i-mute:#5A5A5A;--i-hp:#FF2D87;--i-rt:#C8005F;--i-p:#FFEAF2;--i-y:#FFE38A;--i-e:cubic-bezier(.22,1,.36,1);padding:56px 0;font-family:var(--fb);color:var(--i-ink)}
+@media(min-width:990px){.hsi{padding:96px 0}}
+.hsi__wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:750px){.hsi__wrap{padding:0 40px}}
+
+.hsi__hd{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:720px;margin:0 auto 24px}
+.t .hsi__h{margin:0;font-family:var(--fh);font-weight:400;font-size:28px;line-height:32px;letter-spacing:0;color:var(--i-hp);text-wrap:balance}
+@media(min-width:750px){.t .hsi__h{font-size:40px;line-height:44px}}
+@media(min-width:1200px){.t .hsi__h{font-size:44px;line-height:48px}}
+.t main .hsi__h::after{margin:16px auto 0;background:var(--i-y)}
+.hsi__hl{color:inherit}
+.t main .hsi__sub{margin:16px 0 0;font:400 16px/24px var(--fb);color:var(--i-ink)}
+.t main .hsi__soon{margin:8px 0 0;font:700 14px/20px var(--fb);color:var(--i-rt)}
+
+/* tab chips (mobile carousel control) */
+.hsi__tabs{display:flex;justify-content:center;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.hsi__tab{min-height:40px;padding:8px 16px;border:1px solid rgba(200,0,95,.2);border-radius:999px;background:#fff;font:700 14px/20px var(--fb);color:var(--i-rt);cursor:pointer;transition:background .2s var(--i-e),color .2s var(--i-e),border-color .2s var(--i-e)}
+.hsi__tab[aria-selected="true"]{background:var(--i-hp);border-color:var(--i-hp);color:#fff}
+.hsi__tab:focus-visible{outline:2px solid var(--i-ink);outline-offset:2px}
+
+/* panels: swipe on mobile, 3 columns on desktop */
+.hsi__track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px}
+.hsi__track::-webkit-scrollbar{display:none}
+.hsi__panel{flex:0 0 calc(100% - 24px);scroll-snap-align:start;padding:20px 16px;border-radius:24px;background:#fff;box-shadow:0 2px 12px rgba(200,0,95,.06)}
+@media(min-width:750px){.hsi__track{margin:0 -40px;padding:0 40px 4px;scroll-padding:0 40px}.hsi__panel{flex-basis:calc(50% - 6px)}}
+@media(min-width:990px){
+  .hsi__tabs{display:none}
+  .hsi__track{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;overflow:visible;margin:0;padding:0}
+  .hsi__panel{padding:24px}
+}
+.hsi__ptop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 0 12px;margin:0 0 4px;border-bottom:1px solid rgba(17,17,17,.08)}
+.t main .hsi__gt{margin:0;font-family:var(--fh);font-weight:400;font-size:20px;line-height:24px;letter-spacing:0;color:var(--i-hp)}
+.hsi__count{font:400 14px/20px var(--fb);color:var(--i-mute);white-space:nowrap}
+
+.hsi__list{list-style:none;margin:0;padding:0}
+.hsi__item{display:flex;align-items:center;gap:12px;padding:12px 0}
+.hsi__item+.hsi__item{border-top:1px solid rgba(17,17,17,.06)}
+.hsi__img{flex:0 0 56px;width:56px;height:56px;border-radius:50%;background:var(--i-p);color:var(--i-hp);display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.hsi__img img{width:100%;height:100%;object-fit:cover;display:block}
+.hsi__body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hsi__row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.hsi__name{font:700 16px/20px var(--fb);color:var(--i-ink)}
+.hsi__dose{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--i-y);font:700 12px/20px var(--fb);color:var(--i-ink)}
+.hsi__text{font:400 14px/20px var(--fb);color:var(--i-mute)}
+
+.t main .hsi__note{max-width:720px;margin:24px auto 0;text-align:center;font:400 14px/20px var(--fb);color:var(--i-mute)}
