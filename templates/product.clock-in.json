@@ -632,6 +632,215 @@
         "heading": "What hardworking women are achieving",
         "fine": "Individual results vary. Based on taking Clock-In and Clock-Out daily with a reasonable diet.*"
       }
+    },
+    "wall": {
+      "type": "t-wall",
+      "blocks": {
+        "r01": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "Tastes like <strong>orange, not like a science project</strong>. I drink it in the car before clock-in and that's it.",
+            "name": "Tasha R.",
+            "role": "ER nurse",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r02": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "I hate chalky stuff and this isn't that. Light orange, goes down easy even at 5am.",
+            "name": "Marisol G.",
+            "role": "Breakfast server",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r03": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "Honestly I look forward to it now. Little orange ritual before the apron goes on.",
+            "name": "Kayla M.",
+            "role": "Server",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r04": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "No weird aftertaste hanging around during shift report. Drink it, done, out the door.",
+            "name": "Denise P.",
+            "role": "CNA",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r05": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "Steady through a double without feeling wired. <strong>No more three energy drinks by hour six.</strong>",
+            "name": "Brianna T.",
+            "role": "Server, doubles",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r06": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "Hour ten of a twelve and I'm still moving like it's hour two.",
+            "name": "Jess L.",
+            "role": "Night nurse",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r07": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "The vending machine used to win every night shift. Haven't fed it a dollar in two weeks.",
+            "name": "Renee D.",
+            "role": "Warehouse picker",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r08": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "I teach all day and work a second job at night. I finally have something left for my kids after.",
+            "name": "Alicia W.",
+            "role": "Teacher, mom of 2",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r09": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "No crash at 2pm, no shaky hands. That's all I wanted and <strong>that's what I got</strong>.",
+            "name": "Monique H.",
+            "role": "Cashier",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r10": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "I read the label before I ordered and actually understood it. That alone made me trust it.",
+            "name": "Hannah C.",
+            "role": "Medical assistant",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r11": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "Coffee used to drop me off a cliff by lunch. This just kind of levels out.",
+            "name": "Carmen S.",
+            "role": "Retail closer",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r12": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "No jitters during med pass, which was my one big worry. Never happened.",
+            "name": "Kim B.",
+            "role": "CNA",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r13": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "<strong>Down 9 lbs in 6 weeks</strong> and my scrubs aren't fighting me anymore.",
+            "name": "Shay N.",
+            "role": "ICU nurse",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r14": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "A coworker asked if I changed something. 7 lbs so far and I'm not starving myself on shift.",
+            "name": "Lupe A.",
+            "role": "Server",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r15": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "Down 12 lbs since September. My work pants needed a belt for the first time in years.",
+            "name": "Tonya F.",
+            "role": "Warehouse lead",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r16": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "Slow and steady, 5 lbs the first month. Scrubs feel looser and I'm not dreading the scale.",
+            "name": "Erin K.",
+            "role": "Home health aide",
+            "stars": true,
+            "tape": true
+          }
+        }
+      },
+      "block_order": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r16"
+      ],
+      "settings": {
+        "demo": true,
+        "heading": "What hardworking women are saying",
+        "tabs_label": "Reviews by topic",
+        "label_taste": "Taste",
+        "label_benefits": "Benefits",
+        "label_ingredients": "Ingredients",
+        "label_results": "Results",
+        "fine": "Results vary"
+      }
     }
   },
   "order": [
@@ -643,6 +852,7 @@
     "feature",
     "shift",
     "ingredients",
+    "wall",
     "timeline",
     "promise",
     "reviewlist",

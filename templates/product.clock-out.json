@@ -486,12 +486,222 @@
         "heading": "What hardworking women are achieving",
         "fine": "Individual results vary. Based on taking Clock-In and Clock-Out daily with a reasonable diet.*"
       }
+    },
+    "wall": {
+      "type": "t-wall",
+      "blocks": {
+        "r01": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "Easy to take right after dinner, <strong>nothing fighting the taste of my food</strong>.",
+            "name": "Lauren K.",
+            "role": "Night nurse",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r02": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "Goes down easy after my post-shift plate. Doesn't sit heavy at all.",
+            "name": "Gina F.",
+            "role": "Server",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r03": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "I keep it next to the stove and take it the second I'm done eating. Simple.",
+            "name": "Rosa M.",
+            "role": "Mom with 2 jobs",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r04": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "Nothing about it feels like a chore after a 12. Take it, rinse my plate, done.",
+            "name": "Ashley N.",
+            "role": "CNA",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r05": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "The 11pm pantry raid just stopped. <strong>I eat my dinner and I'm actually done.</strong>",
+            "name": "Brittany S.",
+            "role": "Cashier",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r06": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "I used to graze until bed after a closing shift. Now dinner is the last thing I eat.",
+            "name": "Tiff O.",
+            "role": "Server, closing",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r07": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "After a double it was always chips in the car. Haven't done that in weeks.",
+            "name": "Dana V.",
+            "role": "Warehouse picker",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r08": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "My husband noticed the ice cream lasts all week now. That's new for our house.",
+            "name": "Nicole J.",
+            "role": "Teacher",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r09": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "No weird stomach stuff after dinner, which is what I was worried about.",
+            "name": "Patrice L.",
+            "role": "CNA",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r10": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "It doesn't make me foggy or sleepy. <strong>I just don't go looking for snacks.</strong>",
+            "name": "Amber R.",
+            "role": "ER tech",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r11": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "One thing after dinner, no complicated routine. Easy to stick with on a crazy week.",
+            "name": "Yesenia D.",
+            "role": "Mom with 2 jobs",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r12": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "I didn't want anything heavy. This feels light and easy to keep doing.",
+            "name": "Megan H.",
+            "role": "Retail associate",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r13": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "<strong>Down 8 lbs in 5 weeks</strong> and it's all from cutting the late-night snacking.",
+            "name": "Keisha W.",
+            "role": "Night nurse",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r14": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "My scrubs are looser around the waist. The night snacking was the whole problem.",
+            "name": "Laura P.",
+            "role": "CNA",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r15": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "A coworker in the break room asked what I'm doing differently. 6 lbs and counting.",
+            "name": "Jasmine T.",
+            "role": "Cashier",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r16": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "10 lbs down in 2 months without feeling like I'm on a diet.",
+            "name": "Christine M.",
+            "role": "Server",
+            "stars": true,
+            "tape": true
+          }
+        }
+      },
+      "block_order": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r16"
+      ],
+      "settings": {
+        "demo": true,
+        "heading": "What hardworking women are saying",
+        "tabs_label": "Reviews by topic",
+        "label_taste": "Taste",
+        "label_benefits": "Benefits",
+        "label_ingredients": "Ingredients",
+        "label_results": "Results",
+        "fine": "Results vary"
+      }
     }
   },
   "order": [
     "main",
     "proof",
     "journey",
+    "wall",
     "reviews",
     "band",
     "feature",

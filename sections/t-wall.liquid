@@ -1,0 +1,177 @@
+{%- comment -%}
+  Her Shift v12: review wall (PDP). Tabs (pill buttons) switch between panels of short review notes that sit on the
+  section like cut-out notes: slightly rotated, a little overlapping, white or light-pink paper, some with yellow tape.
+  Reviews are blocks (tab, text, name, role). Bold text in a review (<strong>) renders as a yellow highlight.
+  "demo" adds a "Sample review" tag to every note (PREVIEW ONLY content, replace with real reviews before launch).
+  Content is visible without JS (first tab open); JS adds tab switching and the drop-in motion.
+  Styles: assets/hs-v12-wall.css
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign uid = 'hsw-' | append: section.id
+  assign keys = 'taste,benefits,ingredients,results' | split: ','
+  assign handle = product.handle | default: ''
+  assign used = ''
+  for block in section.blocks
+    if block.settings.text == blank
+      continue
+    endif
+    if block.settings.only_handle != blank and block.settings.only_handle != handle
+      continue
+    endif
+    assign used = used | append: ',' | append: block.settings.tab
+  endfor
+  assign used = used | append: ','
+  assign first = ''
+  for k in keys
+    assign probe = ',' | append: k | append: ','
+    if used contains probe
+      assign first = k
+      break
+    endif
+  endfor
+-%}
+{%- if first != blank -%}
+<section class="hsw" id="{{ uid }}" aria-labelledby="{{ uid }}-h">
+  <div class="hsw__in t-pw">
+    <header class="hsw__hd">
+      <h2 class="hsw__h" id="{{ uid }}-h">{{ s.heading | escape }}</h2>
+    </header>
+    <div class="hsw__tabs" role="tablist" aria-label="{{ s.tabs_label | escape }}">
+      {%- for k in keys -%}
+        {%- assign probe = ',' | append: k | append: ',' -%}
+        {%- unless used contains probe -%}{%- continue -%}{%- endunless -%}
+        {%- assign lbl_key = 'label_' | append: k -%}
+        <button type="button" class="hsw__tab" role="tab" id="{{ uid }}-t-{{ k }}" aria-controls="{{ uid }}-p-{{ k }}"
+          aria-selected="{% if k == first %}true{% else %}false{% endif %}" tabindex="{% if k == first %}0{% else %}-1{% endif %}">{{ s[lbl_key] | escape }}</button>
+      {%- endfor -%}
+    </div>
+    {%- for k in keys -%}
+      {%- assign probe = ',' | append: k | append: ',' -%}
+      {%- unless used contains probe -%}{%- continue -%}{%- endunless -%}
+      {%- assign n = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.tab != k or block.settings.text == blank -%}{%- continue -%}{%- endif -%}
+        {%- if block.settings.only_handle != blank and block.settings.only_handle != handle -%}{%- continue -%}{%- endif -%}
+        {%- assign n = n | plus: 1 -%}
+      {%- endfor -%}
+      <div class="hsw__panel" role="tabpanel" id="{{ uid }}-p-{{ k }}" aria-labelledby="{{ uid }}-t-{{ k }}" tabindex="0"{% unless k == first %} hidden{% endunless %}>
+        <ul class="hsw__board hsw__board--{{ n | at_most: 5 }}" role="list">
+          {%- assign i = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            {%- if b.tab != k or b.text == blank -%}{%- continue -%}{%- endif -%}
+            {%- if b.only_handle != blank and b.only_handle != handle -%}{%- continue -%}{%- endif -%}
+            {%- assign i = i | plus: 1 -%}
+            {%- if i > 5 -%}{%- break -%}{%- endif -%}
+            {%- assign m = i | modulo: 5 -%}
+            <li class="hsw__note hsw__note--{{ i }}{% if m == 2 or m == 0 %} hsw__note--pink{% endif %}{% if b.tape %} hsw__note--tape{% endif %}" style="--i:{{ i | minus: 1 }}" {{ block.shopify_attributes }}>
+              <figure class="hsw__fig">
+                {%- if b.stars -%}<p class="hsw__stars"><span aria-hidden="true">★★★★★</span><span class="hsw__sr">Rated 5 out of 5</span></p>{%- endif -%}
+                <blockquote class="hsw__q"><p>{{ b.text }}</p></blockquote>
+                <figcaption class="hsw__by">
+                  <span class="hsw__who"><b class="hsw__name">{{ b.name | escape }}</b>{%- if b.role != blank -%}<span class="hsw__role">{{ b.role | escape }}</span>{%- endif -%}</span>
+                  {%- if s.demo -%}<span class="hsw__demo">Sample review</span>{%- endif -%}
+                </figcaption>
+              </figure>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+    {%- if s.fine != blank -%}<p class="hsw__fine">{{ s.fine | escape }}</p>{%- endif -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.getElementById('{{ uid }}');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function drop(panel) {
+      if (reduce) return;
+      panel.classList.remove('is-drop');
+      void panel.offsetWidth;
+      panel.classList.add('is-drop');
+    }
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (!p) return;
+        if (on) { if (p.hidden) { p.hidden = false; drop(p); } }
+        else { p.hidden = true; p.classList.remove('is-drop'); }
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, idx) {
+      t.addEventListener('click', function () { select(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = tabs.length - 1;
+        if (j === null) return;
+        e.preventDefault();
+        select(tabs[j], true);
+      });
+    });
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var first = root.querySelector('[role="tabpanel"]:not([hidden])');
+    if (!first || first.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+    first.classList.add('is-wait');
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      first.classList.remove('is-wait');
+      drop(first);
+    }, { rootMargin: '0px 0px -15% 0px' });
+    io.observe(first);
+  })();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "T Review wall",
+  "tag": "div",
+  "class": "hs-v12-wall",
+  "settings": [
+    { "type": "checkbox", "id": "demo", "label": "Demo reviews – PREVIEW ONLY, replace before launch", "default": true },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "What hardworking women are saying" },
+    { "type": "text", "id": "tabs_label", "label": "Tabs label (screen readers)", "default": "Reviews by topic" },
+    { "type": "text", "id": "label_taste", "label": "Tab: taste", "default": "Taste" },
+    { "type": "text", "id": "label_benefits", "label": "Tab: benefits", "default": "Benefits" },
+    { "type": "text", "id": "label_ingredients", "label": "Tab: ingredients", "default": "Ingredients" },
+    { "type": "text", "id": "label_results", "label": "Tab: results", "default": "Results" },
+    { "type": "text", "id": "fine", "label": "Fine print", "default": "Results vary" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "select", "id": "tab", "label": "Tab", "default": "taste",
+          "options": [
+            { "value": "taste", "label": "Taste" },
+            { "value": "benefits", "label": "Benefits" },
+            { "value": "ingredients", "label": "Ingredients" },
+            { "value": "results", "label": "Results" }
+          ]
+        },
+        { "type": "inline_richtext", "id": "text", "label": "Review (max 2 sentences)", "info": "Bold text shows with a yellow highlight", "default": "Short customer review." },
+        { "type": "text", "id": "name", "label": "Name", "default": "First name L." },
+        { "type": "text", "id": "role", "label": "Job", "default": "Night nurse" },
+        { "type": "checkbox", "id": "stars", "label": "Show 5 stars", "default": true },
+        { "type": "checkbox", "id": "tape", "label": "Yellow tape on top", "default": false },
+        { "type": "text", "id": "only_handle", "label": "Only on product (handle)", "info": "Leave empty to show on every product using this template" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "T Review wall" }]
+}
+{% endschema %}

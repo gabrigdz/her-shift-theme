@@ -588,6 +588,215 @@
         "heading": "What hardworking women are achieving",
         "fine": "Individual results vary. Based on taking Clock-In and Clock-Out daily with a reasonable diet.*"
       }
+    },
+    "wall": {
+      "type": "t-wall",
+      "blocks": {
+        "r01": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "Orange one before work, the other after dinner. <strong>Both easy, zero gagging.</strong>",
+            "name": "Andrea C.",
+            "role": "Server",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r02": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "Clock-In tastes like orange so it feels like a treat before I leave. Clock-Out after my plate is just as easy.",
+            "name": "Mia R.",
+            "role": "Night nurse",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r03": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "I'm picky and I don't dread either one. That's a first for me.",
+            "name": "Courtney B.",
+            "role": "Cashier",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r04": {
+          "type": "review",
+          "settings": {
+            "tab": "taste",
+            "text": "Two steps and I never forget either. Both live on the kitchen counter.",
+            "name": "Leticia G.",
+            "role": "Mom with 2 jobs",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r05": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "Energy on shift, no snack attack when I get home. <strong>That's my whole night fixed.</strong>",
+            "name": "Raven J.",
+            "role": "CNA",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r06": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "I used to run on soda all shift and raid the fridge after. Both habits are basically gone.",
+            "name": "Holly S.",
+            "role": "Warehouse picker",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r07": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "Two jobs and two kids. I have steady energy and I'm not eating my feelings at midnight.",
+            "name": "Vanessa O.",
+            "role": "Mom with 2 jobs",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r08": {
+          "type": "review",
+          "settings": {
+            "tab": "benefits",
+            "text": "Steady at work, calm in the kitchen after. Didn't think one routine could cover both ends.",
+            "name": "Kristen L.",
+            "role": "Teacher",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r09": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "No crash mid-shift and no jitters, which was my dealbreaker.",
+            "name": "Sabrina T.",
+            "role": "ER nurse",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r10": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "I looked through both labels before ordering and <strong>nothing scared me off</strong>.",
+            "name": "Dominique F.",
+            "role": "Medical assistant",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r11": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "Coffee used to wreck me by lunch. Now I'm level all the way to clock-out.",
+            "name": "Paige W.",
+            "role": "Server",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r12": {
+          "type": "review",
+          "settings": {
+            "tab": "ingredients",
+            "text": "Easy to stack, no stomach drama with either one.",
+            "name": "Gloria M.",
+            "role": "Cashier",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r13": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "<strong>Down 14 lbs in 10 weeks</strong> taking both. Scrubs went down a size.",
+            "name": "Tanisha B.",
+            "role": "Night nurse",
+            "stars": true,
+            "tape": true
+          }
+        },
+        "r14": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "11 lbs since I started the stack. My charge nurse asked what I'm doing.",
+            "name": "Rachel D.",
+            "role": "ICU nurse",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r15": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "My work polo fits like it did when I got hired. 9 lbs down so far.",
+            "name": "Crystal H.",
+            "role": "Retail lead",
+            "stars": true,
+            "tape": false
+          }
+        },
+        "r16": {
+          "type": "review",
+          "settings": {
+            "tab": "results",
+            "text": "Down 7 lbs the first month. Slow, but it's actually staying off.",
+            "name": "Ana P.",
+            "role": "Warehouse picker",
+            "stars": true,
+            "tape": true
+          }
+        }
+      },
+      "block_order": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r16"
+      ],
+      "settings": {
+        "demo": true,
+        "heading": "What hardworking women are saying",
+        "tabs_label": "Reviews by topic",
+        "label_taste": "Taste",
+        "label_benefits": "Benefits",
+        "label_ingredients": "Ingredients",
+        "label_results": "Results",
+        "fine": "Results vary"
+      }
     }
   },
   "order": [
@@ -599,6 +808,7 @@
     "feature",
     "shift",
     "ingredients",
+    "wall",
     "promise",
     "reviewlist",
     "faq",
