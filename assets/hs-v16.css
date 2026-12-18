@@ -125,7 +125,7 @@ html.is-scrolling main{pointer-events:none}
 .hsy__ok{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#FF2D87;box-shadow:0 2px 6px rgba(120,0,50,.2)}
 .t .hsy__tb thead th.hsy__them{width:30%;text-align:left}
 .t .hsy__tb td.hsy__no{color:#6b6b6b;font-size:14px;line-height:18px}
-.t .hsy__tb td.hsy__no>span:last-child{display:block;padding-left:28px;margin-top:-20px}
+.hsy__nw{display:flex;align-items:flex-start;gap:8px}.hsy__x{flex:none}
 .hsy__x{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#F1F1F1;color:#9a9a9a}
 .t .hsy__tb tbody tr:hover th,.t .hsy__tb tbody tr:hover td.hsy__no{background:#FFF6FA}
 @media (min-width:990px){.t .hsy__cap{font-size:32px;line-height:38px}.t .hsy__tb thead th.hsy__us{width:160px;font-size:18px}.t .hsy__tb th,.t .hsy__tb td{padding:18px 20px}.t .hsy__tb tbody th{font-size:17px}.t .hsy__tb td.hsy__no{font-size:15px}.t .hsy__cmp{padding:16px 16px 16px 24px}}
