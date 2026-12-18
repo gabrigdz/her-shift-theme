@@ -1,16 +1,59 @@
 {%- assign menu = linklists[section.settings.menu] -%}
 <header class="t-hdr">
   <div class="t-pw t-hdr__in">
-    <div class="t-hdr__l"><nav class="t-hdr__nav" aria-label="Main">{%- for l in menu.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}</nav></div>
+    <div class="t-hdr__l"><nav class="t-hdr__nav" aria-label="Main">
+      <button type="button" class="t-hdr__shop" aria-expanded="false" aria-controls="HsMega" data-hs-mega>Shop<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <a href="/pages/our-story">Our Story</a>
+      <a href="/pages/faq">FAQ</a>
+    </nav></div>
     <a href="{{ routes.root_url }}" class="t-logo" aria-label="Her Shift">{{ settings.hs_logo_text | default: 'her shift' }}<i></i></a>
     <div class="t-hdr__r">
-      <div class="t-hdr__links"><a href="{{ section.settings.contact_url | default: '/pages/contact' }}">Contact</a></div>
       <a href="{{ routes.account_url }}" aria-label="Account">{% render 'hs-icon', name: 'user' %}</a>
       <a href="{{ routes.cart_url }}" data-hs-open="HsCart" aria-label="Cart">{% render 'hs-icon', name: 'bag' %}<span class="t-count" data-hs-count data-n="{{ cart.item_count }}">{{ cart.item_count }}</span></a>
       <button class="t-burger" data-hs-open="HsMenu" aria-label="Open menu">{% render 'hs-icon', name: 'menu' %}</button>
     </div>
   </div>
+  <div id="HsMega" class="hs-mega" hidden>
+    <div class="t-pw hs-mega__in">
+      <div class="hs-mega__prod">
+        <div class="hs-mega__hd"><p class="hs-mega__k">Bestsellers</p><a href="{{ routes.collections_url }}/her-shift">View all</a></div>
+        <div class="hs-mega__cards">
+          {%- assign bs = 'the-12-hour-stack,clock-in,clock-out' | split: ',' -%}
+          {%- for h in bs -%}{%- assign p = all_products[h] -%}{%- if p.id -%}
+          {%- assign lo = p.price_min -%}{%- for v in p.variants -%}{%- if v.title contains '3-' -%}{%- assign lo = v.price | divided_by: 3 -%}{%- endif -%}{%- endfor -%}
+          <a class="hs-mega__card" href="{{ p.url }}">
+            <span class="hs-mega__img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', sizes: '220px' }}{%- endif -%}</span>
+            <span class="hs-mega__tag">{% if h == 'the-12-hour-stack' %}Both in one{% elsif h == 'clock-in' %}Before your shift{% else %}After your meal{% endif %}</span>
+            <span class="hs-mega__t">{{ p.title }}</span>
+            <span class="hs-mega__p">From {{ lo | money }}/mo</span>
+          </a>
+          {%- endif -%}{%- endfor -%}
+        </div>
+      </div>
+      <div class="hs-mega__goal">
+        <p class="hs-mega__k">Shop by goal</p>
+        <nav class="hs-mega__goals" aria-label="Shop by goal">
+          <a href="/collections/goal-fat-burn"><span class="v-mm__i">{% render 'hs-icon', name: 'flame' %}</span><span>Burn fat on shift</span>{% render 'hs-icon', name: 'chev' %}</a>
+          <a href="/collections/goal-cravings"><span class="v-mm__i">{% render 'hs-icon', name: 'cookie' %}</span><span>Stop after-shift cravings</span>{% render 'hs-icon', name: 'chev' %}</a>
+          <a href="/collections/goal-energy"><span class="v-mm__i">{% render 'hs-icon', name: 'bolt' %}</span><span>Steady energy on shift</span>{% render 'hs-icon', name: 'chev' %}</a>
+          <a href="/collections/goal-full-shift"><span class="v-mm__i">{% render 'hs-icon', name: 'clock' %}</span><span>The whole shift, covered</span>{% render 'hs-icon', name: 'chev' %}</a>
+        </nav>
+      </div>
+    </div>
+  </div>
 </header>
+<script>
+(function(){
+  var b=document.querySelector('[data-hs-mega]'),m=document.getElementById('HsMega');if(!b||!m||b.dataset.ready)return;b.dataset.ready='1';
+  var hdr=b.closest('.t-hdr'),t=0;
+  function set(o){clearTimeout(t);if(o){m.hidden=false;requestAnimationFrame(function(){m.classList.add('is-open')})}else{m.classList.remove('is-open');t=setTimeout(function(){m.hidden=true},200)}b.setAttribute('aria-expanded',o?'true':'false')}
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine){b.addEventListener('mouseenter',function(){set(true)});hdr.addEventListener('mouseleave',function(){set(false)})}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
+  document.addEventListener('click',function(e){if(!hdr.contains(e.target))set(false)});
+})();
+</script>
 <aside id="HsMenu" class="hs-drawer hs-drawer--r" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="hs-drawer__hd"><span class="t-logo">{{ settings.hs_logo_text | default: 'her shift' }}<i></i></span><button class="hs-ico" data-hs-close aria-label="Close menu">{% render 'hs-icon', name: 'close' %}</button></div>
   <div class="hs-drawer__bd v-mm">
@@ -35,7 +78,7 @@
       <a href="/collections/goal-full-shift"><span class="v-mm__i">{% render 'hs-icon', name: 'clock' %}</span><span>The whole shift, covered</span>{% render 'hs-icon', name: 'chev' %}</a>
     </nav>
     <nav class="v-mm__more" aria-label="More">
-      <a href="/pages/our-story">About us</a>
+      <a href="/pages/our-story">Our Story</a>
       <a href="/pages/faq">FAQ</a>
     </nav>
   </div>
