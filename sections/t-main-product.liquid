@@ -128,7 +128,7 @@
             </span>
             <span class="pd-b__more">
               <span class="pd-b__li">{{ check }}{{ mo }}-month supply ({{ d }} days)</span>
-              <span class="pd-b__li">{{ check }}Only <span data-pd-pday>{{ per_day | money_without_trailing_zeros }}</span> per day</span>
+              <span class="pd-b__li">{{ check }}<span>Only <span data-pd-pday>{{ per_day | money_without_trailing_zeros }}</span> per day</span></span>
               {%- if ship and show_gifts == false -%}<span class="pd-b__li">{{ check }}Free shipping</span>{%- endif -%}
               {%- if b.note != blank -%}<span class="pd-b__li">{{ check }}{{ b.note }}</span>{%- endif -%}
             </span>
