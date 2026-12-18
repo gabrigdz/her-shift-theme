@@ -51,3 +51,9 @@
 .t main .hsu__p{margin:0;font:400 16px/24px var(--fb);color:var(--y-mute)}
 .t main .hsu__tip{max-width:720px;margin:32px auto 0;padding:16px 20px;border-radius:12px;background:var(--y-p);font:700 15px/22px var(--fb);color:var(--y-rt);text-align:center}
 @media (min-width:990px){.hsu{padding:80px 0}.t .hsu__h{font-size:40px;line-height:44px}.hsu__list{grid-template-columns:repeat(3,1fr);gap:24px}}
+/* wrappers: her-shift-v.css forces section backgrounds transparent, so paint the Shopify wrapper */
+.t main>.shopify-section:has(>.hss){background:#FF2D87}
+.t main>.shopify-section:has(>.hsy){background:#fff}
+.t main>.shopify-section:has(>.hsy--light){background:#FFEAF2}
+.t main>.shopify-section:has(>.hsu){background:#fff}
+.t main .hsy__t,.t main .hsu__t{font-weight:700!important}
