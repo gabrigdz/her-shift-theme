@@ -1,0 +1,78 @@
+{%- comment -%}
+  Her Shift v13: "Why Her Shift" (PDP, after t-wall). Reasons as blocks + optional comparison table
+  (Her Shift vs a typical store-bought fat burner). Styles: assets/hs-v13.css
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign uid = 'hsy-' | append: section.id
+-%}
+<section class="hsy hsy--{{ s.scheme }}" id="{{ uid }}" aria-labelledby="{{ uid }}-h">
+  <div class="hsy__in t-pw">
+    <header class="hsy__hd">
+      {%- if s.kicker != blank -%}<p class="hsy__k">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="hsy__h" id="{{ uid }}-h">{{ s.heading | escape }}</h2>
+      {%- if s.sub != blank -%}<p class="hsy__sub">{{ s.sub | escape }}</p>{%- endif -%}
+    </header>
+    <ul class="hsy__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="hsy__card" {{ block.shopify_attributes }}>
+          <span class="hsy__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              {%- case b.icon -%}
+                {%- when 'shift' -%}<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>
+                {%- when 'label' -%}<path d="M9 3h6v3H9z"/><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 11h6M9 15h4"/>
+                {%- when 'pair' -%}<circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/>
+                {%- when 'shield' -%}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>
+                {%- when 'box' -%}<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>
+                {%- when 'heart' -%}<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
+                {%- else -%}<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+              {%- endcase -%}
+            </svg>
+          </span>
+          <div>
+            <h3 class="hsy__t">{{ b.title | escape }}</h3>
+            <p class="hsy__p">{{ b.text | escape }}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.c_rows != blank -%}
+      {%- assign rows = s.c_rows | newline_to_br | split: '<br />' -%}
+      <div class="hsy__cmp">
+        <table class="hsy__tb">
+          <caption class="hsy__cap">{{ s.c_title | escape }}</caption>
+          <thead><tr><th scope="col"><span class="hs13-sr">Feature</span></th><th scope="col" class="hsy__us">{{ s.c_us | escape }}</th><th scope="col">{{ s.c_them | escape }}</th></tr></thead>
+          <tbody>
+            {%- for r in rows -%}
+              {%- assign parts = r | strip | split: '|' -%}
+              {%- if parts.size > 0 and parts[0] != blank -%}
+              <tr>
+                <th scope="row">{{ parts[0] | strip | escape }}</th>
+                <td class="hsy__us"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="hs13-sr">Yes</span></td>
+                <td class="hsy__no">{{ parts[1] | strip | escape }}</td>
+              </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"T Why Her Shift","settings":[
+{"type":"select","id":"scheme","label":"Background","default":"white","options":[{"value":"white","label":"White"},{"value":"light","label":"Light pink"}]},
+{"type":"text","id":"kicker","label":"Kicker","default":"Why Her Shift"},
+{"type":"text","id":"heading","label":"Heading","default":"Why women stay with Her Shift"},
+{"type":"textarea","id":"sub","label":"Intro"},
+{"type":"text","id":"c_title","label":"Comparison title","default":"Her Shift vs a typical store-bought fat burner"},
+{"type":"text","id":"c_us","label":"Our column","default":"Her Shift"},
+{"type":"text","id":"c_them","label":"Other column","default":"Typical fat burner"},
+{"type":"textarea","id":"c_rows","label":"Rows (one per line: feature | other column)"}],
+"blocks":[{"type":"r","name":"Reason","settings":[
+{"type":"select","id":"icon","label":"Icon","default":"bolt","options":[{"value":"shift","label":"Clock"},{"value":"label","label":"Label"},{"value":"pair","label":"Pair"},{"value":"shield","label":"Shield"},{"value":"box","label":"Box"},{"value":"heart","label":"Heart"},{"value":"bolt","label":"Bolt"}]},
+{"type":"text","id":"title","label":"Title","default":"Reason"},
+{"type":"textarea","id":"text","label":"Text"}]}],
+"presets":[{"name":"T Why Her Shift"}]}
+{% endschema %}

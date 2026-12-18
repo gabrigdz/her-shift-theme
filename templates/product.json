@@ -137,133 +137,6 @@
         "ba_a3": "shopify://shop_images/hs-ba-3-after.png"
       }
     },
-    "reviews": {
-      "type": "t-reviews",
-      "blocks": {
-        "r1": {
-          "type": "r",
-          "settings": {
-            "headline": "6-Week Check-In"
-          }
-        },
-        "r2": {
-          "type": "r",
-          "settings": {
-            "wide": true,
-            "headline": "Before / After"
-          }
-        },
-        "r3": {
-          "type": "r",
-          "settings": {
-            "headline": "After 30 Days"
-          }
-        },
-        "r4": {
-          "type": "r",
-          "settings": {
-            "wide": true,
-            "headline": "Before / After"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4"
-      ],
-      "settings": {}
-    },
-    "band": {
-      "type": "v-band",
-      "settings": {
-        "image": "shopify://shop_images/hs-band-team.png",
-        "alt": "A nurse, a server and a retail worker walking together outside at sunrise",
-        "title": "Made for the women who run the shift",
-        "text": "Nurses, servers, retail. Twelve hours on your feet, and a plan for both ends of it.*",
-        "align": "left"
-      }
-    },
-    "feature": {
-      "type": "v-feature",
-      "blocks": {
-        "i1": {
-          "type": "i",
-          "settings": {
-            "text": "Helps burn fat while you work*"
-          }
-        },
-        "i2": {
-          "type": "i",
-          "settings": {
-            "text": "Helps curb after-shift cravings*"
-          }
-        },
-        "i3": {
-          "type": "i",
-          "settings": {
-            "text": "Covers the 90-Day Shift Promise"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/hs-breakroom.png",
-        "flip": false,
-        "bg": "white",
-        "kicker": "The whole shift",
-        "title": "One for each end of your shift",
-        "text": "Clock-In before your shift helps you burn fat while you work. Clock-Out after your meal at home helps stop the snack attack. Two steps, one plan, the whole shift covered.*",
-        "cta": "Choose your plan",
-        "cta_url": "#top"
-      }
-    },
-    "shift": {
-      "type": "h-shift",
-      "blocks": {
-        "d": {
-          "type": "s",
-          "settings": {
-            "label": "Days",
-            "in": "Before you clock in, with breakfast or on the drive.",
-            "out": "Right after the meal you eat when you get home."
-          }
-        },
-        "n": {
-          "type": "s",
-          "settings": {
-            "label": "Nights",
-            "in": "At the start of your night shift. Skip it if you plan to sleep soon.",
-            "out": "Right after the meal you eat when you get home."
-          }
-        },
-        "m": {
-          "type": "s",
-          "settings": {
-            "label": "Mixed",
-            "in": "Before every shift, whenever it starts. Skip it if sleep is close.",
-            "out": "After every shift, right after your meal at home."
-          }
-        }
-      },
-      "block_order": [
-        "d",
-        "n",
-        "m"
-      ],
-      "settings": {
-        "title": "Built around your shift, not the clock",
-        "default_tab": 2,
-        "note": "Clock-In has 100 mg caffeine per serving.",
-        "link": "See every dose",
-        "link_url": "#ingredients"
-      }
-    },
     "ingredients": {
       "type": "t-ingredients",
       "blocks": {
@@ -408,111 +281,6 @@
         "sub": "All 12 ingredients, every dose shown",
         "label_note": "Clock-Out label coming soon",
         "note": "Clock-In has 100 mg caffeine per serving, about one cup of coffee."
-      }
-    },
-    "promise": {
-      "type": "v-promise",
-      "settings": {
-        "image": "shopify://shop_images/hs-retail-aisle.png",
-        "days": 90,
-        "title": "The 90-Day Shift Promise",
-        "text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Results vary.",
-        "s1": "Photo your scale on day 1",
-        "s2": "Take both daily for 90 days",
-        "s3": "Not down 20 lbs? Send your day-90 photo for a full refund",
-        "link": "Read the full terms",
-        "link_url": "/pages/shift-promise"
-      }
-    },
-    "reviewlist": {
-      "type": "t-review-list",
-      "settings": {}
-    },
-    "faq": {
-      "type": "t-faq",
-      "blocks": {
-        "q1": {
-          "type": "q",
-          "settings": {
-            "q": "Who is the 12-Hour Stack for?",
-            "a": "<p>Women who work long, physical shifts: nurses, CNAs, retail, servers, warehouse. If you burn it on shift and lose it on the couch, this is for you.</p>"
-          }
-        },
-        "q2": {
-          "type": "q",
-          "settings": {
-            "q": "How much caffeine is in it?",
-            "a": "<p>Clock-In has 100 mg per serving, about one cup of coffee. The full Clock-Out label is coming soon.</p>"
-          }
-        },
-        "q3": {
-          "type": "q",
-          "settings": {
-            "q": "Will Clock-Out affect my sleep?",
-            "a": "<p>Clock-Out is not a sleep product. It is made for the cravings that hit after your post-shift meal.</p>"
-          }
-        },
-        "q4": {
-          "type": "q",
-          "settings": {
-            "q": "Who should not take it?",
-            "a": "<p>Do not take it if you are pregnant or nursing, under 18 or sensitive to caffeine. If you take medication, ask your doctor first.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4"
-      ],
-      "settings": {
-        "title": "Questions"
-      }
-    },
-    "help": {
-      "type": "t-help",
-      "blocks": {
-        "h1": {
-          "type": "p",
-          "settings": {
-            "cat": "Complete your shift",
-            "product": "clock-in",
-            "pack": "in",
-            "sub": "Before your shift",
-            "tag": "",
-            "url": "/products/clock-in"
-          }
-        },
-        "h2": {
-          "type": "p",
-          "settings": {
-            "cat": "Complete your shift",
-            "product": "clock-out",
-            "pack": "out",
-            "sub": "After your meal at home",
-            "tag": "",
-            "url": "/products/clock-out"
-          }
-        }
-      },
-      "block_order": [
-        "h1",
-        "h2"
-      ],
-      "settings": {
-        "title": "Complete your shift",
-        "text": "Want just one end of the day? Each works on its own."
-      }
-    },
-    "closer": {
-      "type": "v-close",
-      "settings": {
-        "image": "shopify://shop_images/hs-coworkers.png",
-        "title": "Both ends of your shift, covered",
-        "text": "Holiday Sale ends Dec 31. The more months you take, the less you pay per month, plus 2 free gifts on 3 months. Free shipping from $75.",
-        "cta": "Choose your plan",
-        "cta_url": "#top"
       }
     },
     "proof": {
@@ -850,6 +618,151 @@
         "label_results": "Results",
         "fine": "Results vary"
       }
+    },
+    "why": {
+      "type": "t-whyhs",
+      "settings": {
+        "scheme": "white",
+        "kicker": "Why Her Shift",
+        "heading": "Why not just grab one off Amazon?",
+        "sub": "Most fat burners are made for people with a free hour for the gym. Her Shift is made for women who are on their feet 12 hours a day.",
+        "c_title": "Her Shift vs a typical store-bought fat burner",
+        "c_us": "Her Shift",
+        "c_them": "Typical fat burner",
+        "c_rows": "Every dose on the label | Often hidden in blends\nBuilt for 12-hour shifts | Made for the gym\nDay + night system | One pill for everything\n90-day, 20 lb money-back promise | Rarely\nFree gifts on 3 months | No"
+      },
+      "blocks": {
+        "r0": {
+          "type": "r",
+          "settings": {
+            "icon": "shift",
+            "title": "Your shift is the workout",
+            "text": "No gym required. Clock-In turns the walking, lifting and rushing you already do at work into fat-burning time."
+          }
+        },
+        "r1": {
+          "type": "r",
+          "settings": {
+            "icon": "label",
+            "title": "Full doses, all on the label",
+            "text": "Clock-In's 12 ingredients, every milligram listed. No proprietary blends hiding tiny doses behind a fancy name."
+          }
+        },
+        "r2": {
+          "type": "r",
+          "settings": {
+            "icon": "pair",
+            "title": "Two products, one system",
+            "text": "Clock-In burns while you work. Clock-Out shuts down cravings after your post-shift meal. Built to work together, not one pill that claims to do everything."
+          }
+        },
+        "r3": {
+          "type": "r",
+          "settings": {
+            "icon": "heart",
+            "title": "Made for women who work shifts",
+            "text": "Timed around a 12-hour shift, not a 9-to-5. Caffeine plus L-theanine for steady energy from clock-in to clock-out."
+          }
+        },
+        "r4": {
+          "type": "r",
+          "settings": {
+            "icon": "shield",
+            "title": "The 90-Day Shift Promise",
+            "text": "Take both daily for 90 days. Not down 20 lbs? Full refund, opened packs included."
+          }
+        },
+        "r5": {
+          "type": "r",
+          "settings": {
+            "icon": "box",
+            "title": "Straight from us",
+            "text": "Shipped direct from Her Shift, never from a random reseller. Free shipping from $75."
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ]
+    },
+    "stats": {
+      "type": "t-bigstats",
+      "settings": {},
+      "blocks": {
+        "s0": {
+          "type": "stat",
+          "settings": {
+            "num": 98,
+            "text": "of hardworking women noticed more energy on shift"
+          }
+        },
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "num": 96,
+            "text": "of hardworking women noticed fewer cravings within 30 minutes"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "num": 90,
+            "text": "of hardworking women reported easier fat loss within 14 days"
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2"
+      ]
+    },
+    "howto": {
+      "type": "t-use",
+      "settings": {
+        "heading": "How to use The 12-Hour Stack",
+        "sub": "Two steps a day, built around your shift.",
+        "tip": "Take both every day, days off included."
+      },
+      "blocks": {
+        "u0": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hs-breakroom.png",
+            "ph": "Photo coming soon",
+            "title": "Before your shift: Clock-In",
+            "text": "Mix one stick into 10–12 oz of cold water before your shift or on your first break."
+          }
+        },
+        "u1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hs-kitchen-after-shift.png",
+            "ph": "Photo coming soon",
+            "title": "After your post-shift meal: Clock-Out",
+            "text": "Take one serving right after the meal you eat when you get home."
+          }
+        },
+        "u2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hs-promise-scale.png",
+            "ph": "Photo coming soon",
+            "title": "Repeat for 90 days",
+            "text": "Snap a scale photo on day 1 and day 90. Not down 20 lbs? Full refund."
+          }
+        }
+      },
+      "block_order": [
+        "u0",
+        "u1",
+        "u2"
+      ]
     }
   },
   "order": [
@@ -858,14 +771,8 @@
     "journey",
     "ingredients",
     "wall",
-    "reviews",
-    "band",
-    "feature",
-    "shift",
-    "promise",
-    "reviewlist",
-    "faq",
-    "help",
-    "closer"
+    "why",
+    "stats",
+    "howto"
   ]
 }

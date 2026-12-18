@@ -1,0 +1,46 @@
+{%- comment -%}
+  Her Shift v13: How to use (last PDP section). Steps as blocks with image (or placeholder).
+  Styles: assets/hs-v13.css
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign uid = 'hsu-' | append: section.id
+-%}
+<section class="hsu" id="{{ uid }}" aria-labelledby="{{ uid }}-h">
+  <div class="hsu__in t-pw">
+    <header class="hsu__hd">
+      <h2 class="hsu__h" id="{{ uid }}-h">{{ s.heading | escape }}</h2>
+      {%- if s.sub != blank -%}<p class="hsu__sub">{{ s.sub | escape }}</p>{%- endif -%}
+    </header>
+    <ol class="hsu__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="hsu__step" {{ block.shopify_attributes }}>
+          <div class="hsu__media">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 30vw, 88vw', class: 'hsu__img', alt: b.title }}
+            {%- else -%}
+              <div class="hsu__ph"><span>{{ b.ph | escape }}</span></div>
+            {%- endif -%}
+            <span class="hsu__n" aria-hidden="true">{{ forloop.index }}</span>
+          </div>
+          <h3 class="hsu__t"><span class="hs13-sr">Step {{ forloop.index }}: </span>{{ b.title | escape }}</h3>
+          <p class="hsu__p">{{ b.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if s.tip != blank -%}<p class="hsu__tip">{{ s.tip | escape }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"T How to use (v13)","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"How to use"},
+{"type":"textarea","id":"sub","label":"Intro"},
+{"type":"textarea","id":"tip","label":"Tip under the steps"}],
+"blocks":[{"type":"step","name":"Step","settings":[
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"ph","label":"Placeholder text (shown without image)","default":"Photo coming soon"},
+{"type":"text","id":"title","label":"Title","default":"Step"},
+{"type":"textarea","id":"text","label":"Text"}]}],
+"presets":[{"name":"T How to use (v13)"}]}
+{% endschema %}

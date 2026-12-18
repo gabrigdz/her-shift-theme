@@ -130,236 +130,6 @@
         "ba_a3": "shopify://shop_images/hs-ba-3-after.png"
       }
     },
-    "reviews": {
-      "type": "t-reviews",
-      "blocks": {
-        "r1": {
-          "type": "r",
-          "settings": {
-            "headline": "6-Week Check-In"
-          }
-        },
-        "r2": {
-          "type": "r",
-          "settings": {
-            "wide": true,
-            "headline": "Before / After"
-          }
-        },
-        "r3": {
-          "type": "r",
-          "settings": {
-            "headline": "After 30 Days"
-          }
-        },
-        "r4": {
-          "type": "r",
-          "settings": {
-            "wide": true,
-            "headline": "Before / After"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4"
-      ],
-      "settings": {}
-    },
-    "band": {
-      "type": "v-band",
-      "settings": {
-        "image": "shopify://shop_images/hs-meal.png",
-        "alt": "A simple dinner plate on a kitchen table in the evening, work clogs on the floor",
-        "title": "Eat your meal. Then Clock-Out",
-        "text": "Take it right after your post-shift meal, so the late snack run never starts.*",
-        "align": "left"
-      }
-    },
-    "feature": {
-      "type": "v-feature",
-      "blocks": {
-        "i1": {
-          "type": "i",
-          "settings": {
-            "text": "Blocks after-shift cravings*"
-          }
-        },
-        "i2": {
-          "type": "i",
-          "settings": {
-            "text": "Take it right after your post-shift meal"
-          }
-        },
-        "i3": {
-          "type": "i",
-          "settings": {
-            "text": "Pairs with Clock-In for the whole shift"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/hs-kitchen-after-shift.png",
-        "flip": false,
-        "bg": "white",
-        "kicker": "After your shift",
-        "title": "The meal is done. The snacking stops here",
-        "text": "Take Clock-Out right after the meal you eat when you get home. It blocks the after-shift snack attack, so the couch doesn't undo what your shift burned.*",
-        "cta": "Choose your plan",
-        "cta_url": "#top"
-      }
-    },
-    "shift": {
-      "type": "h-shift",
-      "blocks": {
-        "d": {
-          "type": "s",
-          "settings": {
-            "label": "Days",
-            "in": "Before you clock in, with breakfast or on the drive.",
-            "out": "Right after the meal you eat when you get home."
-          }
-        },
-        "n": {
-          "type": "s",
-          "settings": {
-            "label": "Nights",
-            "in": "At the start of your night shift. Skip it if you plan to sleep soon.",
-            "out": "Right after the meal you eat when you get home."
-          }
-        },
-        "m": {
-          "type": "s",
-          "settings": {
-            "label": "Mixed",
-            "in": "Before every shift, whenever it starts. Skip it if sleep is close.",
-            "out": "After every shift, right after your meal at home."
-          }
-        }
-      },
-      "block_order": [
-        "d",
-        "n",
-        "m"
-      ],
-      "settings": {
-        "title": "Built around your shift, not the clock",
-        "default_tab": 2,
-        "note": "Clock-Out is not a sleep product. It is made for the cravings after your meal."
-      }
-    },
-    "promise": {
-      "type": "v-promise",
-      "settings": {
-        "image": "shopify://shop_images/hs-apron-off.png",
-        "days": 90,
-        "title": "The 90-Day Shift Promise",
-        "text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Results vary.",
-        "s1": "Photo your scale on day 1",
-        "s2": "Take both daily for 90 days",
-        "s3": "Not down 20 lbs? Send your day-90 photo for a full refund",
-        "link": "Get both in The 12-Hour Stack",
-        "link_url": "/products/the-12-hour-stack"
-      }
-    },
-    "reviewlist": {
-      "type": "t-review-list",
-      "settings": {}
-    },
-    "faq": {
-      "type": "t-faq",
-      "blocks": {
-        "q1": {
-          "type": "q",
-          "settings": {
-            "q": "Is Clock-Out a sleep aid?",
-            "a": "<p>No. Clock-Out is made for the cravings that hit after your post-shift meal. It is not a sleep product.</p>"
-          }
-        },
-        "q2": {
-          "type": "q",
-          "settings": {
-            "q": "Can I take it with Clock-In?",
-            "a": "<p>Yes. Clock-In is for the start of your shift, Clock-Out for after your meal at home. Together they are The 12-Hour Stack, and you need both for the 90-Day Shift Promise.</p>"
-          }
-        },
-        "q3": {
-          "type": "q",
-          "settings": {
-            "q": "I work nights. When do I take it?",
-            "a": "<p>Go by your shift, not the clock. Take it right after the meal you eat when you get home, whatever time that is.</p>"
-          }
-        },
-        "q4": {
-          "type": "q",
-          "settings": {
-            "q": "Can I take it if I'm pregnant or on medication?",
-            "a": "<p>Do not take it if you are pregnant or nursing or under 18. If you take medication, ask your doctor first.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4"
-      ],
-      "settings": {
-        "title": "Questions"
-      }
-    },
-    "help": {
-      "type": "t-help",
-      "blocks": {
-        "h1": {
-          "type": "p",
-          "settings": {
-            "cat": "Complete your shift",
-            "product": "the-12-hour-stack",
-            "pack": "stack",
-            "sub": "Clock-In + Clock-Out",
-            "tag": "Covers the Promise",
-            "url": "/products/the-12-hour-stack"
-          }
-        },
-        "h2": {
-          "type": "p",
-          "settings": {
-            "cat": "Complete your shift",
-            "product": "clock-in",
-            "pack": "in",
-            "sub": "Before your shift",
-            "tag": "",
-            "url": "/products/clock-in"
-          }
-        }
-      },
-      "block_order": [
-        "h1",
-        "h2"
-      ],
-      "settings": {
-        "title": "Complete your shift",
-        "text": "One for each end of the day. The Shift Promise needs both."
-      }
-    },
-    "closer": {
-      "type": "v-close",
-      "settings": {
-        "image": "shopify://shop_images/hs-mom-sofa.png",
-        "title": "Clock out. For real this time",
-        "text": "Holiday Sale ends Dec 31. The more months you take, the less you pay per month, plus 2 free gifts on 3 months. Free shipping from $75.",
-        "cta": "Choose your plan",
-        "cta_url": "#top"
-      }
-    },
     "proof": {
       "type": "t-proof",
       "blocks": {
@@ -696,6 +466,142 @@
         "fine": "Results vary",
         "scheme": "white"
       }
+    },
+    "why": {
+      "type": "t-whyhs",
+      "settings": {
+        "scheme": "light",
+        "kicker": "Why Her Shift",
+        "heading": "Why not just grab one off Amazon?",
+        "sub": "Most fat burners only think about the workday. The real damage happens after it, when you are tired, home and hungry.",
+        "c_title": "Her Shift vs a typical store-bought fat burner",
+        "c_us": "Her Shift",
+        "c_them": "Typical fat burner",
+        "c_rows": "Built for the post-shift hour | Not timed at all\nDay + night system | One pill for everything\n90-day, 20 lb money-back promise | Rarely\nFree gifts on 3 months | No"
+      },
+      "blocks": {
+        "r0": {
+          "type": "r",
+          "settings": {
+            "icon": "shift",
+            "title": "Your shift is the workout",
+            "text": "No gym required. Clock-Out protects what your shift already burned by stopping the post-shift snack spiral."
+          }
+        },
+        "r1": {
+          "type": "r",
+          "settings": {
+            "icon": "heart",
+            "title": "Made for the hardest hour",
+            "text": "The fridge calls loudest after a long shift. Clock-Out is taken right after your post-shift meal, exactly when cravings hit."
+          }
+        },
+        "r2": {
+          "type": "r",
+          "settings": {
+            "icon": "pair",
+            "title": "Two products, one system",
+            "text": "Clock-In burns while you work. Clock-Out shuts down cravings after your post-shift meal. Built to work together, not one pill that claims to do everything."
+          }
+        },
+        "r3": {
+          "type": "r",
+          "settings": {
+            "icon": "shield",
+            "title": "The 90-Day Shift Promise",
+            "text": "Take both daily for 90 days. Not down 20 lbs? Full refund, opened packs included."
+          }
+        },
+        "r4": {
+          "type": "r",
+          "settings": {
+            "icon": "box",
+            "title": "Straight from us",
+            "text": "Shipped direct from Her Shift, never from a random reseller. Free shipping from $75."
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "stats": {
+      "type": "t-bigstats",
+      "settings": {},
+      "blocks": {
+        "s0": {
+          "type": "stat",
+          "settings": {
+            "num": 98,
+            "text": "of hardworking women found it easier to skip post-shift snacks"
+          }
+        },
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "num": 96,
+            "text": "of hardworking women noticed fewer cravings within 30 minutes"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "num": 90,
+            "text": "of hardworking women reported easier fat loss within 14 days"
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2"
+      ]
+    },
+    "howto": {
+      "type": "t-use",
+      "settings": {
+        "heading": "How to use Clock-Out",
+        "sub": "",
+        "tip": "Take it every day, days off included, together with Clock-In for the 90-Day Shift Promise."
+      },
+      "blocks": {
+        "u0": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hs-meal.png",
+            "ph": "Photo coming soon",
+            "title": "Eat your post-shift meal",
+            "text": "Have your normal meal after work. No special diet needed."
+          }
+        },
+        "u1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hs-kitchen-after-shift.png",
+            "ph": "Photo coming soon",
+            "title": "Take one serving of Clock-Out",
+            "text": "Right after the meal, as directed on the pack."
+          }
+        },
+        "u2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/hs-mom-sofa.png",
+            "ph": "Photo coming soon",
+            "title": "Skip the snack spiral",
+            "text": "Cravings stay quiet, so the calories your shift burned stay burned."
+          }
+        }
+      },
+      "block_order": [
+        "u0",
+        "u1",
+        "u2"
+      ]
     }
   },
   "order": [
@@ -703,14 +609,8 @@
     "proof",
     "journey",
     "wall",
-    "reviews",
-    "band",
-    "feature",
-    "shift",
-    "promise",
-    "reviewlist",
-    "faq",
-    "help",
-    "closer"
+    "why",
+    "stats",
+    "howto"
   ]
 }

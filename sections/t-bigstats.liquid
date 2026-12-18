@@ -1,0 +1,39 @@
+{%- comment -%}
+  Her Shift v13: big stats band (PDP, after t-whyhs). Hot pink, numbers count up once on scroll.
+  Styles: assets/hs-v13.css
+{%- endcomment -%}
+{%- assign uid = 'hss-' | append: section.id -%}
+<section class="hss" id="{{ uid }}"{% if section.settings.heading != blank %} aria-labelledby="{{ uid }}-h"{% else %} aria-label="Results"{% endif %}>
+  <div class="hss__in t-pw">
+    {%- if section.settings.heading != blank -%}<h2 class="hss__h" id="{{ uid }}-h">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    <ul class="hss__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="hss__it" {{ block.shopify_attributes }}>
+          <p class="hss__n"><span data-hss-n="{{ block.settings.num }}">{{ block.settings.num }}</span>%</p>
+          <p class="hss__t">{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.getElementById('{{ uid }}');
+  if(!root||root.dataset.ready)return;root.dataset.ready='1';
+  var els=root.querySelectorAll('[data-hss-n]');
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  els.forEach(function(el){el.textContent='0'});
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){
+    if(!x.isIntersecting)return;io.unobserve(x.target);
+    var el=x.target,to=parseInt(el.getAttribute('data-hss-n'),10)||0,t0=null;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);p=1-Math.pow(1-p,3);el.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  })},{rootMargin:'0px 0px -15% 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+{% schema %}
+{"name":"T Big stats","settings":[{"type":"text","id":"heading","label":"Heading (optional)"}],
+"blocks":[{"type":"stat","name":"Stat","settings":[{"type":"number","id":"num","label":"Percent","default":98},{"type":"text","id":"text","label":"Text","default":"of women noticed more energy"}]}],
+"presets":[{"name":"T Big stats"}]}
+{% endschema %}

@@ -34,7 +34,7 @@
             {%- endif -%}
           </span>
           <span class="hs-ba__tag" data-b="Before" data-a="After">Before</span>
-          {%- if s.ba_demo -%}<span class="hs-ba__demo">Sample photo</span>{%- endif -%}
+          
           <span class="hs-ba__hint" data-b="Tap to see after" data-a="Tap to see before">Tap to see after</span>
         </button>
         {%- if s.ba_demo -%}
@@ -45,7 +45,7 @@
             {%- else -%}{%- assign q_lb = '-5 lbs' -%}{%- assign q_time = 'Customer for 3 weeks' -%}{%- assign q_txt = "only 3 weeks in but my belly already looks flatter?? and no more vending machine runs on my break. ngl kinda obsessed" -%}{%- assign q_who = 'Daniela R. · Retail' -%}
           {%- endcase -%}
           <figure class="hs-ba__q">
-            <div class="hs-ba__qtags"><span class="hs-ba__lb">{{ q_lb }}</span><span class="hs-ba__time">{{ q_time }}</span><span class="hs-ba__demo-q">Sample review</span></div>
+            <div class="hs-ba__qtags"><span class="hs-ba__lb">{{ q_lb }}</span><span class="hs-ba__time">{{ q_time }}</span></div>
             <blockquote>{{ q_txt }}</blockquote>
             <figcaption>{{ q_who }}</figcaption>
           </figure>
