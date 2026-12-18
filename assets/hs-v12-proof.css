@@ -4,8 +4,10 @@
 .hs12-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---------- section schemes: main (W) > proof (P) > journey (W) > band (photo) ---------- */
-.t main>[id$="__proof"],.hs-v12-proof{background:var(--x-p,#FFEAF2)}
-.t main>[id$="__journey"],.hs-v12-journey{background:#fff}
+.t.t--product main>[id$="__proof"].shopify-section,.t main>.shopify-section.hs-v12-proof{background:#FFEAF2}
+.t.t--product main>[id$="__journey"].shopify-section,.t main>.shopify-section.hs-v12-journey{background:#fff}
+.t main .hsp__h::after{margin:16px auto 0}
+.t main .hsj__h::after{margin-top:16px}
 
 /* ---------- t-proof ---------- */
 .hsp{padding:56px 0 48px;font-family:var(--fb);color:var(--x-ink)}
@@ -46,7 +48,7 @@
 
 .hsp__body{display:flex;flex-direction:column;flex:1;padding:20px 20px 24px}
 .hsp__rate{margin:0 0 8px;color:var(--x-hp);font-size:16px;line-height:20px;letter-spacing:2px}
-.t .hsp__t{margin:0 0 8px;font-family:var(--fb);font-weight:700;font-size:20px;line-height:24px;letter-spacing:0;color:var(--x-ink)}
+.t .hsp__t{margin:0 0 8px;font-family:var(--fb);font-weight:700!important;font-size:20px;line-height:24px;letter-spacing:0;color:var(--x-ink)}
 .hsp__q{margin:0 0 16px;padding:0;border:0;font:400 16px/24px var(--fb);color:#2B2B2B}
 .hsp__q p{margin:0}
 .hsp__by{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(17,17,17,.08)}
