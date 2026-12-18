@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "logo_height": 36,
@@ -94,6 +103,9 @@
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
     "hs_sale_label": "Holiday Sale",
+    "hs_addon": "clock-out",
+    "hs_addon_note": "Needed for the 90-Day Shift Promise",
+    "hs_promise_title": "90-Day Shift Promise",
     "sections": {
       "hs-header": {
         "type": "hs-header",
@@ -188,20 +200,25 @@
         "settings": {
           "title": "Join the shift",
           "text": "Shift-friendly tips and early access",
-          "btn": "Sign up"
+          "btn": "Sign up",
+          "goals_title": "Shop by goal"
         }
       }
     },
     "content_for_index": [],
+    "blocks": {
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      }
+    },
     "color_palette": {
       "background": "#ffffff",
       "foreground": "#000000",
       "color1": "#333333",
       "color2": "#DFDFDF"
-    },
-    "hs_promise_title": "90-Day Shift Promise",
-    "hs_addon": "clock-out",
-    "hs_addon_note": "Needed for the 90-Day Shift Promise"
+    }
   },
   "presets": {
     "Horizon": {
