@@ -106,3 +106,5 @@ html.is-scrolling main{pointer-events:none}
 @media(min-width:990px){.v-car__t>*{will-change:auto;transition:none}}
 /* reduced motion: drawers */
 @media(prefers-reduced-motion:reduce){.hs-drawer{transition:visibility 0s!important}.hs-ov{transition:none!important}}
+.t .v-promise .v-h2,.t--index [id$="__who"] .v-h2{color:var(--v16-ink)}
+.t--product .v-promise .v-h2{color:var(--v16-ink)}
