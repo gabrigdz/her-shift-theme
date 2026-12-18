@@ -45,9 +45,9 @@
 <script>
 (function(){
   var b=document.querySelector('[data-hs-mega]'),m=document.getElementById('HsMega');if(!b||!m||b.dataset.ready)return;b.dataset.ready='1';
-  var hdr=b.closest('.t-hdr'),t=0;
-  function set(o){clearTimeout(t);if(o){m.hidden=false;requestAnimationFrame(function(){m.classList.add('is-open')})}else{m.classList.remove('is-open');t=setTimeout(function(){m.hidden=true},200)}b.setAttribute('aria-expanded',o?'true':'false')}
-  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  var hdr=b.closest('.t-hdr'),t=0,at=0;
+  function set(o){clearTimeout(t);if(o){if(m.hidden)at=Date.now();m.hidden=false;requestAnimationFrame(function(){m.classList.add('is-open')})}else{m.classList.remove('is-open');t=setTimeout(function(){m.hidden=true},200)}b.setAttribute('aria-expanded',o?'true':'false')}
+  b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';if(o&&Date.now()-at<400)return;set(!o)});
   var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   if(fine){b.addEventListener('mouseenter',function(){set(true)});hdr.addEventListener('mouseleave',function(){set(false)})}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
