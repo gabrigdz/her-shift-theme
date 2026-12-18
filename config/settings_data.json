@@ -127,7 +127,7 @@
           "t-announcement-0": {
             "type": "m",
             "settings": {
-              "text": "Holiday Sale ends Dec 31: save up to 40%"
+              "text": "Holiday Sale ends Dec 31: save 40%+ on 3 months"
             }
           },
           "t-announcement-1": {
@@ -211,6 +211,11 @@
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
         "settings": {}
+      },
+      "2724325275511621162": {
+        "type": "shopify://apps/kaching-subscriptions/blocks/app-embed-block/1fa39fd7-f6a3-4bbc-9383-7d91d27b44f5",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_palette": {
@@ -218,7 +223,8 @@
       "foreground": "#000000",
       "color1": "#333333",
       "color2": "#dfdfdf",
-      "color3": "{{ settings.color_palette.background }}"
+      "color3": "{{ settings.color_palette.background }}",
+      "color4": "{{ settings.color_palette.background }}"
     }
   },
   "presets": {
