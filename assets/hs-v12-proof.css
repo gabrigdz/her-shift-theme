@@ -99,3 +99,4 @@
 /* fix: proof carousel widened the mobile page (grid min-content) */
 .hsp{overflow-x:clip}
 .t .hsp__track{contain:inline-size;min-width:0;width:auto}
+.hsp__track,.hsp__item{position:relative}
