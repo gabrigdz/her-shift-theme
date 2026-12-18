@@ -2155,7 +2155,7 @@
         "type": "text",
         "id": "hs_sale_offer",
         "label": "Offer",
-        "default": "Save 40%+ + Free Gifts"
+        "default": "Save up to 40% + Free Gifts"
       },
       {
         "type": "text",
