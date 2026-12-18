@@ -16,19 +16,19 @@
 .t main .hsi__soon{margin:8px 0 0;font:700 14px/20px var(--fb);color:var(--i-rt)}
 
 /* tab chips (mobile carousel control) */
-.hsi__tabs{display:flex;justify-content:center;gap:8px;margin:0 0 16px;flex-wrap:wrap}
-.hsi__tab{min-height:40px;padding:8px 16px;border:1px solid rgba(200,0,95,.2);border-radius:999px;background:#fff;font:700 14px/20px var(--fb);color:var(--i-rt);cursor:pointer;transition:background .2s var(--i-e),color .2s var(--i-e),border-color .2s var(--i-e)}
+.hsi__tabs{display:flex;justify-content:center;gap:8px;margin:0 0 16px}
+.hsi__tab{flex:0 1 auto;min-height:40px;padding:8px 12px;white-space:nowrap;border:1px solid rgba(200,0,95,.2);border-radius:999px;background:#fff;font:700 14px/20px var(--fb);color:var(--i-rt);cursor:pointer;transition:background .2s var(--i-e),color .2s var(--i-e),border-color .2s var(--i-e)}
 .hsi__tab[aria-selected="true"]{background:var(--i-hp);border-color:var(--i-hp);color:#fff}
 .hsi__tab:focus-visible{outline:2px solid var(--i-ink);outline-offset:2px}
 
 /* panels: swipe on mobile, 3 columns on desktop */
-.hsi__track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px}
+.hsi__track{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px}
 .hsi__track::-webkit-scrollbar{display:none}
 .hsi__panel{flex:0 0 calc(100% - 24px);scroll-snap-align:start;padding:20px 16px;border-radius:24px;background:#fff;box-shadow:0 2px 12px rgba(200,0,95,.06)}
 @media(min-width:750px){.hsi__track{margin:0 -40px;padding:0 40px 4px;scroll-padding:0 40px}.hsi__panel{flex-basis:calc(50% - 6px)}}
 @media(min-width:990px){
   .hsi__tabs{display:none}
-  .hsi__track{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;overflow:visible;margin:0;padding:0}
+  .hsi__track{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:24px;overflow:visible;margin:0;padding:0}
   .hsi__panel{padding:24px}
 }
 .hsi__ptop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 0 12px;margin:0 0 4px;border-bottom:1px solid rgba(17,17,17,.08)}
@@ -47,3 +47,4 @@
 .hsi__text{font:400 14px/20px var(--fb);color:var(--i-mute)}
 
 .t main .hsi__note{max-width:720px;margin:24px auto 0;text-align:center;font:400 14px/20px var(--fb);color:var(--i-mute)}
+@media(max-width:374px){.hsi__tab{padding:8px;font-size:13px}}
