@@ -1,6 +1,8 @@
 {%- comment -%}
   Her Shift v12: results timeline (PDP, after t-proof). Milestones are blocks; bold text in a line
-  (<strong>) renders as a yellow highlight. Content stays visible without JS; the reveal only adds motion.
+  (<strong>) renders as a yellow highlight. Hot pink scheme. The yellow line on the left fills as the
+  section scrolls through the viewport (scroll-linked, rAF); nodes turn yellow once the fill passes them.
+  Without JS or with reduced motion the line shows fully filled.
   Styles: assets/hs-v12-proof.css
 {%- endcomment -%}
 {%- liquid
@@ -14,6 +16,8 @@
       <h2 class="hsj__h" id="{{ uid }}-h">{{ s.heading | escape }}</h2>
       {%- if s.fine != blank -%}<p class="hsj__fine hsj__fine--d">{{ s.fine | escape }}</p>{%- endif -%}
     </header>
+    <div class="hsj__tl">
+    <span class="hsj__track" aria-hidden="true"><span class="hsj__fill"></span></span>
     <ol class="hsj__list" role="list">
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
@@ -29,25 +33,52 @@
         </li>
       {%- endfor -%}
     </ol>
+    </div>
     {%- if s.fine != blank -%}<p class="hsj__fine hsj__fine--m">{{ s.fine | escape }}</p>{%- endif -%}
   </div>
 </section>
 <script>
   (function () {
     var root = document.getElementById('{{ uid }}');
-    if (!root || root.dataset.ready || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!root || root.dataset.ready) return;
     root.dataset.ready = '1';
-    var steps = root.querySelectorAll('.hsj__step');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -12% 0px' });
-    steps.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top > window.innerHeight * 0.9) { el.classList.add('is-wait'); io.observe(el); }
-    });
+    var list = root.querySelector('.hsj__tl');
+    var track = root.querySelector('.hsj__track');
+    var fill = root.querySelector('.hsj__fill');
+    var nodes = root.querySelectorAll('.hsj__node');
+    if (!list || !track || !fill || nodes.length < 2) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top0 = 0, len = 0, marks = [], raf = 0, visible = true;
+    function measure() {
+      var lr = list.getBoundingClientRect();
+      marks = [];
+      nodes.forEach(function (n) { var r = n.getBoundingClientRect(); marks.push(r.top + r.height / 2 - lr.top); });
+      top0 = marks[0];
+      len = Math.max(1, marks[marks.length - 1] - top0);
+      track.style.top = top0 + 'px';
+      track.style.height = len + 'px';
+    }
+    function paint() {
+      raf = 0;
+      var lr = list.getBoundingClientRect();
+      var anchor = window.innerHeight * 0.6;
+      var p = (anchor - (lr.top + top0)) / len;
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+      var reach = top0 + p * len + 1;
+      nodes.forEach(function (n, k) { n.classList.toggle('is-on', marks[k] <= reach); });
+    }
+    function queue() { if (!raf && visible) raf = requestAnimationFrame(paint); }
+    measure();
+    if (reduce) { nodes.forEach(function (n) { n.classList.add('is-on'); }); return; }
+    root.classList.add('is-live');
+    paint();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) queue(); }).observe(root);
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', function () { measure(); queue(); });
+    if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); queue(); }).observe(list);
   })();
 </script>
 {% schema %}

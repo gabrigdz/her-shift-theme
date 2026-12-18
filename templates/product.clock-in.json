@@ -512,52 +512,61 @@
         "c1": {
           "type": "card",
           "settings": {
-            "before": "shopify://shop_images/hs-ba-1-before.png",
-            "after": "shopify://shop_images/hs-ba-1-after.png",
-            "label": "Down 32 lbs",
-            "title": "Down 32 lbs in 8 months",
-            "quote": "Three 12s a week in the ER and I honestly thought the weight just came with the job. I take Clock-In before I leave the house and the 3am vending machine runs stopped. 8 months later I'm down 32 and buying smaller scrubs.",
-            "author": "Keisha M., ER nurse"
+            "combo": "shopify://shop_images/hs-proof-1.jpg",
+            "label": "Down 24 lbs",
+            "title": "Down 24 lbs in 6 months",
+            "quote": "I'm 56 and I've been a nurse for 30 years. I figured the weight just came with nights and my age. Clock-In before my shift, Clock-Out after my meal at home, and the 2am snacking stopped. 24 lbs down and I don't drag through the second half of a 12 anymore.",
+            "author": "Linda K., 56, charge nurse"
           }
         },
         "c2": {
           "type": "card",
           "settings": {
-            "before": "shopify://shop_images/hs-ba-2-before.png",
-            "after": "shopify://shop_images/hs-ba-2-after.png",
-            "label": "Down 14 lbs",
-            "title": "Down 14 lbs in 4 months",
-            "quote": "I'm 45 and I work doubles at a diner. Clock-Out after my shift meal is what changed it for me, I'm not standing in front of the pantry at 11 at night anymore. 14 down and still going.",
-            "author": "Tracy L., server"
+            "combo": "shopify://shop_images/hs-proof-4.jpg",
+            "label": "Down 30 lbs",
+            "title": "Down 30 lbs in 6 months",
+            "quote": "Nights wrecked my eating, period. Clock-In before I clock in (yes I hear it) and I'm not grazing the break room at 4am anymore. Down 30 in 6 months and my mom noticed before I did.",
+            "author": "Brittany S., 27, CNA on nights"
           }
         },
         "c3": {
           "type": "card",
           "settings": {
-            "before": "shopify://shop_images/hs-ba-3-before.png",
-            "after": "shopify://shop_images/hs-ba-3-after.png",
-            "label": "Down 5 lbs",
-            "title": "Down 5 lbs in 3 weeks",
-            "quote": "only 3 weeks in but my jeans already button easier lol. no 2pm crash and I skip the food court on my break now. ngl kinda obsessed",
-            "author": "Daniela R., retail"
+            "combo": "shopify://shop_images/hs-proof-5.jpg",
+            "label": "Down 41 lbs",
+            "title": "Down 41 lbs in 10 months",
+            "quote": "Home health means eating in the car between clients. I take Clock-In in the morning and I stopped crashing at 2pm and pulling into the drive-thru. 10 months, 41 lbs, and I bought leggings in a size I haven't worn since my 30s.",
+            "author": "Monique T., 46, home health aide"
           }
         },
         "c4": {
           "type": "card",
           "settings": {
-            "label": "Down 19 lbs",
-            "title": "Down 19 lbs in 12 weeks",
-            "quote": "10 hour shifts on my feet and I still couldn't lose it, because I'd eat everything in sight the second I got home. Taking Clock-Out after dinner fixed that part. 19 lbs in 12 weeks and I'm keeping up with the younger girls on my line.",
-            "author": "Brittany S., warehouse picker"
+            "combo": "shopify://shop_images/hs-proof-6.jpg",
+            "label": "Down 22 lbs",
+            "title": "Down 22 lbs in 4 months",
+            "quote": "honestly thought standing 9 hours at the store would do it lol. it didn't, I was snacking my whole break. Clock-In before work, no 2pm crash, and I skip the food court now. 22 lbs in 4 months, ngl kinda obsessed",
+            "author": "Daniela R., 24, retail"
           }
         },
         "c5": {
           "type": "card",
           "settings": {
-            "label": "Down 23 lbs",
-            "title": "Down 23 lbs in 5 months",
-            "quote": "Nights mess with your eating, period. Clock-In before I clock in (yes I hear it) and I'm not grazing the break room at 4am anymore. Down 23 in 5 months and my kids noticed before I did.",
-            "author": "Monique T., CNA on nights"
+            "combo": "shopify://shop_images/hs-proof-3.jpg",
+            "label": "Down 17 lbs",
+            "title": "Down 17 lbs in 12 weeks",
+            "quote": "Closing shifts meant dinner at 10pm and then picking at the fridge till midnight. Now I take Clock-Out right after that late meal and I'm done eating for the night. The belly I had for years is finally going.",
+            "author": "Carol D., 52, store manager"
+          }
+        },
+        "c6": {
+          "type": "card",
+          "settings": {
+            "combo": "shopify://shop_images/hs-proof-2.jpg",
+            "label": "Down 14 lbs",
+            "title": "Down 14 lbs in 4 months",
+            "quote": "I'm 38 and I work doubles at a diner. Clock-Out after my shift meal is what changed it for me, I'm not standing in front of the pantry at 11 at night anymore. 14 down and my back finally looks like mine again.",
+            "author": "Tracy L., 38, server"
           }
         }
       },
@@ -566,7 +575,8 @@
         "c2",
         "c3",
         "c4",
-        "c5"
+        "c5",
+        "c6"
       ],
       "settings": {
         "demo": true,

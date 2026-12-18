@@ -38,11 +38,24 @@
           if b.before != blank or b.after != blank
             assign has_img = true
           endif
+          if b.combo != blank
+            assign has_img = true
+          endif
         -%}
         <li class="hsp__item" {{ block.shopify_attributes }}>
           <article class="hsp__card">
-            <div class="hsp__media{% unless has_img %} hsp__media--ph{% endunless %}">
-              {%- if has_img -%}
+            <div class="hsp__media{% unless has_img %} hsp__media--ph{% endunless %}{% if b.combo != blank %} hsp__media--combo{% endif %}">
+              {%- if b.combo != blank -%}
+                {%- liquid
+                  assign c_alt = b.combo.alt | default: 'Customer before and after'
+                  if s.demo
+                    assign c_alt = 'Demo customer before and after'
+                  endif
+                -%}
+                {{ b.combo | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 400px, 85vw', class: 'hsp__img hsp__img--combo', alt: c_alt }}
+                <span class="hsp__ba">Before</span>
+                <span class="hsp__ba hsp__ba--r">After</span>
+              {%- elsif has_img -%}
                 <div class="hsp__half">
                   {%- if b.before != blank -%}
                     {{ b.before | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 200px, 45vw', class: 'hsp__img', alt: '' }}
@@ -143,6 +156,7 @@
       "type": "card",
       "name": "Transformation card",
       "settings": [
+        { "type": "image_picker", "id": "combo", "label": "Before/after in one image", "info": "Side-by-side photo (before left, after right). When set, it replaces the two photos below." },
         { "type": "image_picker", "id": "before", "label": "Before photo" },
         { "type": "image_picker", "id": "after", "label": "After photo" },
         { "type": "text", "id": "label", "label": "Label on photo", "default": "Down 32 lbs" },
