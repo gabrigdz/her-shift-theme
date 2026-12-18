@@ -1,4 +1,4 @@
-/* Her Shift v12 ingr layer: sections/t-ingredients (12 ingredients in 3 groups).
+/* Her Shift v12 ingr layer: sections/t-ingredients (12 ingredients, 3 groups).
    Sits right after the hot-pink journey, so the section is light pink with white cards. 4px grid, Karla 400/700, Bowlby 400, one easing. */
 .t.t--product main>[id$="__ingredients"].shopify-section,.t main>.shopify-section .hsi{background:#FFEAF2}
 .hsi{--i-ink:#111;--i-mute:#5A5A5A;--i-hp:#FF2D87;--i-rt:#C8005F;--i-p:#FFEAF2;--i-y:#FFE38A;--i-e:cubic-bezier(.22,1,.36,1);padding:56px 0;font-family:var(--fb);color:var(--i-ink)}

@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{%- comment -%} Ingredient panels (cravings / metabolism / energy), built like the Shred ingredient carousel. Mobile: swipe panels with tab chips; desktop: three columns. {%- endcomment -%}
+{%- comment -%} Ingredient panels (cravings / metabolism / energy), three groups. Mobile: swipe panels with tab chips; desktop: three columns. {%- endcomment -%}
 {%- assign groups = '' -%}
 {%- for block in section.blocks -%}{%- assign gk = block.settings.group | append: '||' -%}{%- unless groups contains gk -%}{%- assign groups = groups | append: gk -%}{%- endunless -%}{%- endfor -%}
 {%- assign gl = groups | split: '||' -%}
