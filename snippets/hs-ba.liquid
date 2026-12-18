@@ -37,6 +37,19 @@
           {%- if s.ba_demo -%}<span class="hs-ba__demo">Sample photo</span>{%- endif -%}
           <span class="hs-ba__hint" data-b="Tap to see after" data-a="Tap to see before">Tap to see after</span>
         </button>
+        {%- if s.ba_demo -%}
+          {%- comment -%} PREVIEW ONLY: demo testimonials, replace with real customer quotes before launch {%- endcomment -%}
+          {%- case i -%}
+            {%- when 1 -%}{%- assign q_lb = '-32 lbs' -%}{%- assign q_time = 'Customer for 8 months' -%}{%- assign q_txt = "ok so I work 12s in the ER and honestly thought the weight just came with the job lol. 8 months in, down 32 and my scrubs are literally falling off. not even exaggerating" -%}{%- assign q_who = 'Keisha M. · ER nurse' -%}
+            {%- when 2 -%}{%- assign q_lb = '-14 lbs' -%}{%- assign q_time = 'Customer for 4 months' -%}{%- assign q_txt = "I'm 45, I work doubles at a diner and I'd tried everything. Biggest change for me? I'm not raiding the pantry at 11 at night anymore. Down 14 so far and still going." -%}{%- assign q_who = 'Tracy L. · Server' -%}
+            {%- else -%}{%- assign q_lb = '-5 lbs' -%}{%- assign q_time = 'Customer for 3 weeks' -%}{%- assign q_txt = "only 3 weeks in but my belly already looks flatter?? and no more vending machine runs on my break. ngl kinda obsessed" -%}{%- assign q_who = 'Daniela R. · Retail' -%}
+          {%- endcase -%}
+          <figure class="hs-ba__q">
+            <div class="hs-ba__qtags"><span class="hs-ba__lb">{{ q_lb }}</span><span class="hs-ba__time">{{ q_time }}</span><span class="hs-ba__demo-q">Sample review</span></div>
+            <blockquote>{{ q_txt }}</blockquote>
+            <figcaption>{{ q_who }}</figcaption>
+          </figure>
+        {%- endif -%}
       </div>
     {%- endfor -%}
   </div>
