@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "hs-tn",
   "sections": {
@@ -30,15 +39,115 @@
       ],
       "settings": {
         "image": "shopify://shop_images/hs-hero-sunrise.png",
+        "in_time": "6:45 AM",
+        "out_time": "7:45 PM",
         "offer": "Holiday Sale ends Dec 31: save 40%+ on 3 months",
         "title_a": "Your shift already burns it.",
         "title_b": "Don't let the snacks undo it",
         "sub": "Clock-In before work helps you burn more on shift. Clock-Out after your meal at home blocks the snack attack.*",
         "cta": "Get the 12-Hour Stack",
+        "cta_url": "",
         "link": "See the plans",
-        "link_url": "#shop",
-        "in_time": "6:45 AM",
-        "out_time": "7:45 PM"
+        "link_url": "#shop"
+      }
+    },
+    "shop": {
+      "type": "v-shop",
+      "blocks": {
+        "s": {
+          "type": "p",
+          "settings": {
+            "product": "the-12-hour-stack",
+            "when": "Before and after your shift",
+            "text": "Clock-In and Clock-Out together. The whole shift, covered.*",
+            "badge": "Both in one",
+            "featured": true
+          }
+        },
+        "i": {
+          "type": "p",
+          "settings": {
+            "product": "clock-in",
+            "when": "Before your shift",
+            "text": "Helps you burn fat while you work, with steady energy and no crash.*",
+            "badge": "",
+            "featured": false
+          }
+        },
+        "o": {
+          "type": "p",
+          "settings": {
+            "product": "clock-out",
+            "when": "After your meal at home",
+            "text": "Blocks the after-shift snack attack, so the couch doesn't undo your shift.*",
+            "badge": "",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "s",
+        "i",
+        "o"
+      ],
+      "settings": {
+        "kicker": "",
+        "title": "Pick your shift",
+        "best": "Best value",
+        "cta": "Add to cart",
+        "more": "Details",
+        "note": "Free shipping from $75. The 90-Day Shift Promise covers Clock-In and Clock-Out taken together."
+      }
+    },
+    "night": {
+      "type": "v-night",
+      "blocks": {
+        "s1": {
+          "type": "s",
+          "settings": {
+            "image": "shopify://shop_images/hs-laces.png",
+            "time": "6:45 AM",
+            "title": "Clock in",
+            "text": "Take Clock-In before you head out. Steady energy for the long haul.*"
+          }
+        },
+        "s2": {
+          "type": "s",
+          "settings": {
+            "image": "shopify://shop_images/hs-break.png",
+            "time": "3:00 PM",
+            "title": "Hour eight",
+            "text": "The vending machine calls. You walk past it and grab your water."
+          }
+        },
+        "s3": {
+          "type": "s",
+          "settings": {
+            "image": "shopify://shop_images/hs-meal.png",
+            "time": "7:45 PM",
+            "title": "Meal, then Clock-Out",
+            "text": "Eat your meal at home, then take Clock-Out. The snack attack doesn't get a chance.*"
+          }
+        },
+        "s4": {
+          "type": "s",
+          "settings": {
+            "image": "shopify://shop_images/hs-goal-cravings.png",
+            "time": "10:00 PM",
+            "title": "Bed, no snack run",
+            "text": "The fridge stays closed. You did it again."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "shift": "Day shift, 7 AM to 7 PM",
+        "title": "How a shift goes with Her Shift"
       }
     },
     "who": {
@@ -88,55 +197,17 @@
         "text": "You're on your feet for the patients, the shoppers, the tables, the kids, the whole house. No wonder you stopped putting yourself on the list."
       }
     },
-    "night": {
-      "type": "v-night",
-      "blocks": {
-        "s1": {
-          "type": "s",
-          "settings": {
-            "time": "6:45 AM",
-            "title": "Clock in",
-            "text": "Take Clock-In before you head out. Steady energy for the long haul.*",
-            "image": "shopify://shop_images/hs-laces.png"
-          }
-        },
-        "s2": {
-          "type": "s",
-          "settings": {
-            "time": "3:00 PM",
-            "title": "Hour eight",
-            "text": "The vending machine calls. You walk past it and grab your water.",
-            "image": "shopify://shop_images/hs-break.png"
-          }
-        },
-        "s3": {
-          "type": "s",
-          "settings": {
-            "time": "7:45 PM",
-            "title": "Meal, then Clock-Out",
-            "text": "Eat your meal at home, then take Clock-Out. The snack attack doesn't get a chance.*",
-            "image": "shopify://shop_images/hs-meal.png"
-          }
-        },
-        "s4": {
-          "type": "s",
-          "settings": {
-            "time": "10:00 PM",
-            "title": "Bed, no snack run",
-            "text": "The fridge stays closed. You did it again.",
-            "image": "shopify://shop_images/hs-goal-cravings.png"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
+    "band": {
+      "type": "v-band",
       "settings": {
-        "shift": "Day shift, 7 AM to 7 PM",
-        "title": "How a shift goes with Her Shift"
+        "image": "shopify://shop_images/hs-band-team.png",
+        "file": "hs-band-team.png",
+        "alt": "A nurse, a server and a retail worker walk together outside at sunrise",
+        "align": "left",
+        "title": "Made for the women who run the shift",
+        "text": "Nurses, servers, retail. Long days on your feet, and a plan that finally fits them.",
+        "btn": "Pick your shift",
+        "url": "#shop"
       }
     },
     "promise": {
@@ -149,9 +220,21 @@
         "s1": "Photo your scale on day 1",
         "s2": "Take both daily for 90 days",
         "s3": "Not down 20 lbs? Send your day-90 photo for a full refund",
+        "cta": "Start with the 12-Hour Stack",
+        "cta_url": "",
         "link": "Read the full terms",
-        "link_url": "/pages/shift-promise",
-        "cta": "Start with the 12-Hour Stack"
+        "link_url": "/pages/shift-promise"
+      }
+    },
+    "founder": {
+      "type": "v-founder",
+      "settings": {
+        "image": "shopify://shop_images/hs-mom-sofa.png",
+        "kicker": "Why Her Shift exists",
+        "title": "It started with my mom",
+        "text": "She worked long days and came home with nothing left for herself. She wasn't happy with her body, and nothing she tried was made for a life like hers. So we built it, together with a manufacturer, for every woman who gives her whole day away.",
+        "link": "Read our story",
+        "link_url": "/pages/our-story"
       }
     },
     "faq": {
@@ -162,6 +245,13 @@
           "settings": {
             "q": "When do I take Clock-In and Clock-Out?",
             "a": "<p>Clock-In before your shift starts. Clock-Out right after the meal you eat when you get home. Go by your shift, not the clock.</p>"
+          }
+        },
+        "q12": {
+          "type": "q",
+          "settings": {
+            "q": "Which one should I start with?",
+            "a": "<p>Gets tired and snacky on shift? Start with Clock-In. Fine at work but raids the kitchen after? Start with Clock-Out. Want the 90-Day Shift Promise? It covers the two together, so take the 12-Hour Stack.</p>"
           }
         },
         "q6": {
@@ -191,13 +281,6 @@
             "q": "Who should NOT take it?",
             "a": "<p>Do not take it if you are pregnant or nursing, under 18, sensitive to caffeine, or taking medication, unless your doctor says it is okay.</p>"
           }
-        },
-        "q12": {
-          "type": "q",
-          "settings": {
-            "q": "Which one should I start with?",
-            "a": "<p>Gets tired and snacky on shift? Start with Clock-In. Fine at work but raids the kitchen after? Start with Clock-Out. Want the 90-Day Shift Promise? It covers the two together, so take the 12-Hour Stack.</p>"
-          }
         }
       },
       "block_order": [
@@ -212,73 +295,50 @@
         "title": "Questions"
       }
     },
-    "shop": {
-      "type": "v-shop",
-      "settings": {
-        "kicker": "",
-        "title": "Pick your shift",
-        "best": "Best value",
-        "cta": "Add to cart",
-        "more": "Details",
-        "note": "Free shipping from $75. The 90-Day Shift Promise covers Clock-In and Clock-Out taken together."
-      },
+    "1797603763caa508b5": {
+      "type": "_blocks",
       "blocks": {
-        "s": {
-          "type": "p",
+        "judge_me_reviews_all_reviews_page_mbqdED": {
+          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {
-            "product": "the-12-hour-stack",
-            "when": "Before and after your shift",
-            "text": "Clock-In and Clock-Out together. The whole shift, covered.*",
-            "badge": "Both in one",
-            "featured": true
-          }
-        },
-        "i": {
-          "type": "p",
-          "settings": {
-            "product": "clock-in",
-            "when": "Before your shift",
-            "text": "Helps you burn fat while you work, with steady energy and no crash.*",
-            "featured": false
-          }
-        },
-        "o": {
-          "type": "p",
-          "settings": {
-            "product": "clock-out",
-            "when": "After your meal at home",
-            "text": "Blocks the after-shift snack attack, so the couch doesn't undo your shift.*",
-            "featured": false
+            "max_width": 1200,
+            "review_source": "all",
+            "show_all_reviews_in_same_tab": false,
+            "show_first": "product",
+            "empty_state": "empty_widget"
           }
         }
       },
       "block_order": [
-        "s",
-        "i",
-        "o"
-      ]
-    },
-    "founder": {
-      "type": "v-founder",
+        "judge_me_reviews_all_reviews_page_mbqdED"
+      ],
       "settings": {
-        "image": "shopify://shop_images/hs-mom-sofa.png",
-        "kicker": "Why Her Shift exists",
-        "title": "It started with my mom",
-        "text": "She worked long days and came home with nothing left for herself. She wasn't happy with her body, and nothing she tried was made for a life like hers. So we built it, together with a manufacturer, for every woman who gives her whole day away.",
-        "link": "Read our story",
-        "link_url": "/pages/our-story"
-      }
-    },
-    "band": {
-      "type": "v-band",
-      "settings": {
-        "image": "shopify://shop_images/hs-band-team.png",
-        "alt": "A nurse, a server and a retail worker walk together outside at sunrise",
-        "title": "Made for the women who run the shift",
-        "text": "Nurses, servers, retail. Long days on your feet, and a plan that finally fits them.",
-        "btn": "Pick your shift",
-        "url": "#shop",
-        "align": "left"
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     }
   },
@@ -290,6 +350,7 @@
     "band",
     "promise",
     "founder",
-    "faq"
+    "faq",
+    "1797603763caa508b5"
   ]
 }
