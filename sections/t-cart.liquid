@@ -5,7 +5,7 @@
   {%- if cart.item_count == 0 -%}
     <div class="p-empty">
       <p class="h-body">Nothing in here yet. Clock-In covers the start of your shift, Clock-Out the end, and The 12-Hour Stack both.</p>
-      <a class="h-btn" href="{{ s.empty_url | default: '/collections/her-shift' }}">Shop all products</a>
+      <a class="h-btn" href="{{ s.empty_url | default: '/collections/goal-full-shift' }}">Shop all products</a>
     </div>
   {%- else -%}
   <form action="{{ routes.cart_url }}" method="post" class="p-cart__g">

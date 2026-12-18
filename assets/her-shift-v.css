@@ -561,7 +561,7 @@ html.lenis,html.lenis body{height:auto}
  .t-ann__track span:nth-child(2){animation-delay:4s}.t-ann__track span:nth-child(3){animation-delay:8s}.t-ann__track span:nth-child(4){animation-delay:12s}
 }
 @keyframes v-ann{0%,2%{opacity:0;transform:translateY(4px)}5%,22%{opacity:1;transform:none}25%,100%{opacity:0}}
-@media(max-width:749px) and (prefers-reduced-motion:reduce){.t-ann__track span{animation:none}.t-ann__track span:first-child{opacity:1}}
+@media(max-width:749px) and (prefers-reduced-motion:reduce){.t-ann__track span,.t-ann__track span+span{animation:none!important;opacity:0}.t-ann__track span:first-child{opacity:1}}
 /* PDP plan cards: price per month leads, total second */
 .t-plan__pm{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums}
 .t-plan__pm strong{font-size:24px;line-height:1;color:var(--ink)}

@@ -1,0 +1,108 @@
+/* Her Shift v16: audit fixes (calmer colour, header, contrast, layout). Loaded last. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hs-nw{white-space:nowrap}
+/* sticky header: the Shopify wrapper sticks, no backdrop blur repaint */
+#shopify-section-t-header{position:sticky;top:0;z-index:40}
+.t-hdr{position:relative;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.t-gal{top:89px}
+/* no hover twitch while scrolling */
+html.is-scrolling main{pointer-events:none}
+/* reveal: shorter travel */
+.v-js [data-v-rv]{transform:translateY(8px)}
+/* hs-v16: calmer color. Pink = H1, buttons, selection, stars, bands. Text = ink. */
+:root{--v16-ink:#111;--v16-ink2:#3F3F3F;--v16-mute:#5A5A5A;--v16-hp:#FF2D87;--v16-hpd:#E81E77;--v16-rt:#C8005F;--v16-lp:#FFEAF2;--v16-line:rgba(17,17,17,.10)}
+
+/* 1. Headings: ink by default (overrides her-shift-v.css:304) */
+.t main :where(h1,h2,h3),.t .v-h2,.t .h-h2,.t .t-faq__h,.v-step__name a{color:var(--v16-ink)}
+.t .hsp__h,.t .hsi__h,.t .hsi__hl,.t main .hsi__gt,.t .hsy__h,.t .hsu__h,.t .hs-ba__h,.t .hst__h2{color:var(--v16-ink)}
+.hsw--w .hsw__h{color:var(--v16-ink)!important}
+
+/* 1b. Page H1 = the one hot-pink headline */
+.t main .v-hero__h,.t main .v-hero__h span{color:var(--v16-hp)}
+.t main .v-hero__h em{color:var(--v16-ink)}
+.t--product main .pd-title,.t main .hst__h1{color:var(--v16-hp)}
+
+/* 1c. Headings on hot-pink bands / photos stay light */
+.t .v-night .v-h2,.t main .v-night__t,.t .v-founder .v-h2,.t main .v-band__t,.t .hsj__h,.t .hsj__t,.t .hsw__h,.t .hst--community .hst__h2{color:#fff}
+
+/* 2. Kickers: dark pink on light, white on hot pink */
+.t main .hsy__k,.t main .hst__k,.v-pc__when,.t--product .pd-name{color:var(--v16-rt)}
+.hsj__k,.t main .hst--community .hst__k,.t .v-founder .v-tag,.t--index [id$="__night"] .v-tag{color:#fff}
+
+/* 3. Links: ink text, pink underline stays (bg-image underline is unchanged) */
+.t .v-link,.v-hero .v-link--light,.v-promise .v-link,.t--product .v-promise .v-link,.v-shop__note a,.t-acc a,.t-faq a{color:var(--v16-ink)}
+.hst__lnk{color:var(--v16-ink)!important;text-decoration-color:var(--v16-hp)}
+.t .v-founder .v-link{color:#fff}
+
+/* 4. Home product cards */
+.v-pc__name a{color:var(--v16-ink)}
+.v-pc__price span{color:var(--v16-mute)}
+.v-car__btn{border-color:rgba(17,17,17,.2);color:var(--v16-ink)}
+.v-car__btn:hover:not(:disabled){background:var(--v16-ink);color:#fff}
+
+/* 5. PDP buy box: text to ink, pink only on selection */
+.t--product .pd-rate,.t--product .pd-rate__n,.t--product .pd-div,.t--product .pd-stock__t,
+.t--product .pd-b__name strong,.t--product .pd-b.is-on .pd-b__price b,.t--product .pd-b__gh,
+.t--product .pd-gift__f,.pd-tag--off,.t--product .pd-m__t b,.t--product .pd-buy .pd-promise__h{color:var(--v16-ink)}
+.t--product .pd-rate__n{color:var(--v16-mute)}
+.t--product .pd-b,.t--product .pd-gift,.t--product .pd-b__more{border-color:rgba(17,17,17,.12)}
+.t--product .pd-b.is-on{background:#FFF5F9;border-color:var(--v16-hp);box-shadow:0 4px 0 var(--v16-hp)}
+.t--product .pd-m.is-on{background:#FFF5F9}
+.t--product .pd-promise{border:1px solid var(--v16-line);background:var(--v16-lp)}
+.t--product .pd-stock__bar>i{background:var(--v16-hp)}
+.t--product .pd-atc{background:var(--v16-hp);background-image:none}
+.t--product .pd-atc:hover{background:var(--v16-hpd)}
+
+/* 6. PDP sections */
+.hs-ba__q figcaption,.t main .hsi__soon{color:var(--v16-mute)}
+.t main .hsu__tip{color:var(--v16-ink);font-weight:500}
+.hsy__card{background:#fff;border-color:var(--v16-line)}
+.hsy__ic{background:var(--v16-lp);color:var(--v16-rt)}
+.hsy__cmp{border-color:var(--v16-line)}
+.hsy__cap{background:var(--v16-ink);color:#fff}
+.hsy__tb thead th.hsy__us{color:var(--v16-ink)}
+.t main .hss__t{color:#fff;text-transform:none;font-weight:700}
+
+/* 8. About */
+.t main .hst__sig,.hst__vals+p strong,.hst strong:not(mark){color:var(--v16-ink)}
+.hst--community :is(strong,b,em,span[class*="hl"]){color:#fff;font-weight:700}
+
+/* 9. Judge.me reviews: ink text, pink stars + button stay */
+.jm-review-widget{--jm-review-widget-text-color:#111!important;--jm-review-widget-lighter-text-color:#5A5A5A!important}
+.jdgm-review-card__body,.jdgm-review-card__body p{color:#3F3F3F!important}
+/* contrast fixes */
+.t .v-founder .v-link{color:#fff}
+.t .v-band__t{color:#fff}
+.t main .hss__t{color:#fff;text-transform:none;font:700 18px/24px var(--fb)}
+.hsj__k{color:#fff}
+.t main .hst__num{color:#fff}
+.hst--community .hst__k,.t main .hst--community .hst__k{color:#fff}
+.hst--community .hst__rte strong{color:#fff}
+.hs-drawer__hd .t-logo i{background:#FFE38A}
+.hs-ba__lb,.hsi__tab[aria-selected=true],.hsy__cap{background:#C8005F}
+/* home band button */
+.v-band__b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:#FF2D87;color:#fff!important;font:800 18px/1 var(--fb);text-decoration:none!important;margin-top:24px;position:relative;overflow:hidden}
+/* goal + home promise CTAs gap everywhere */
+.v-promise__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:28px}
+/* mega menu + drawer goal rows: lighter type */
+.hs-mega__goals a,.v-mm__goals a,.vg-more a{font-family:Karla,sans-serif!important;font-weight:700;font-size:17px;line-height:1.25}
+.hs-mega__goals a{min-height:56px}
+/* PDP buy box */
+.t--product .pd-b:not(.is-on) .pd-b__gifts{display:none}
+.pd-modes:has(.pd-m--solo){display:none}
+.t--product .pd-b__sub{white-space:nowrap}
+.pd-promise a{display:inline-block;padding:8px 0;margin:-8px 0}
+@media(max-width:749px){body.t--product{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.t-ft{padding-top:56px}}
+/* Judge.me widget: page gutters + readable text */
+.t--product .jdgm-widget{padding:0 20px 48px;max-width:1200px;margin-inline:auto}
+.jdgm-widget .jdgm-rev__body,.jdgm-widget .jdgm-rev__body p,.jdgm-widget .jdgm-rev__title,.jdgm-widget .jdgm-rev__author,.jdgm-widget .jdgm-rev__timestamp{color:#111!important}
+@media(min-width:990px){.jdgm-widget{min-height:900px}}
+/* ingredients tabs fit on small phones */
+@media(max-width:749px){.hsi__tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:0 20px;flex-wrap:nowrap}.hsi__tabs::-webkit-scrollbar{display:none}}
+.hsi__track{align-items:stretch}
+/* journey heading */
+.hsj__hd{text-align:center}.hsj__h{text-wrap:pretty}
+/* carousel cards: desktop no permanent layers */
+@media(min-width:990px){.v-car__t>*{will-change:auto;transition:none}}
+/* reduced motion: drawers */
+@media(prefers-reduced-motion:reduce){.hs-drawer{transition:visibility 0s!important}.hs-ov{transition:none!important}}

@@ -9,7 +9,7 @@
 <section class="hsu" id="{{ uid }}" aria-labelledby="{{ uid }}-h">
   <div class="hsu__in t-pw">
     <header class="hsu__hd">
-      <h2 class="hsu__h" id="{{ uid }}-h">{{ s.heading | escape }}</h2>
+      <h2 class="hsu__h" id="{{ uid }}-h">{{ s.heading | escape | replace: 'Clock-In', '<span class="hs-nw">Clock-In</span>' | replace: 'Clock-Out', '<span class="hs-nw">Clock-Out</span>' | replace: 'The 12-Hour Stack', '<span class="hs-nw">The 12-Hour Stack</span>' }}</h2>
       {%- if s.sub != blank -%}<p class="hsu__sub">{{ s.sub | escape }}</p>{%- endif -%}
     </header>
     <ol class="hsu__list" role="list">

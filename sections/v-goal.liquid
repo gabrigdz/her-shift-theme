@@ -78,7 +78,7 @@
                     data-cmp="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_without_trailing_zeros }}{% endif %}"
                     data-note="{% if m == 3 %}{{ s.gift_note }}{% endif %}">
                   <span class="v-plan__m">{{ m }} {% if m == 1 %}month{% else %}months{% endif %}</span>
-                  <span class="v-plan__p">{{ pm | money }}/mo</span>
+                  <span class="v-plan__p">{{ pm | money_without_trailing_zeros }}/mo</span>
                 </label>
                 {%- endif -%}
               {%- endfor -%}

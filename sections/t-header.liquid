@@ -25,7 +25,7 @@
             <span class="hs-mega__img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', sizes: '220px' }}{%- endif -%}</span>
             <span class="hs-mega__tag">{% if h == 'the-12-hour-stack' %}Both in one{% elsif h == 'clock-in' %}Before your shift{% else %}After your meal{% endif %}</span>
             <span class="hs-mega__t">{{ p.title }}</span>
-            <span class="hs-mega__p">From {{ lo | money }}/mo</span>
+            <span class="hs-mega__p">From {{ lo | money_without_trailing_zeros }}/mo</span>
           </a>
           {%- endif -%}{%- endfor -%}
         </div>
@@ -49,9 +49,10 @@
   function set(o){clearTimeout(t);if(o){if(m.hidden)at=Date.now();m.hidden=false;requestAnimationFrame(function(){m.classList.add('is-open')})}else{m.classList.remove('is-open');t=setTimeout(function(){m.hidden=true},200)}b.setAttribute('aria-expanded',o?'true':'false')}
   b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';if(o&&Date.now()-at<400)return;set(!o)});
   var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if(fine){b.addEventListener('mouseenter',function(){set(true)});hdr.addEventListener('mouseleave',function(){set(false)})}
+  var hi=0;if(fine){b.addEventListener('mouseenter',function(){clearTimeout(hi);hi=setTimeout(function(){set(true)},120)});b.addEventListener('mouseleave',function(){clearTimeout(hi)});hdr.addEventListener('mouseleave',function(){set(false)})}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
   document.addEventListener('click',function(e){if(!hdr.contains(e.target))set(false)});
+  window.addEventListener('scroll',function(){if(b.getAttribute('aria-expanded')==='true')set(false)},{passive:true});
 })();
 </script>
 <aside id="HsMenu" class="hs-drawer hs-drawer--r" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
@@ -66,7 +67,7 @@
         <span class="v-mm__img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', sizes: '240px' }}{%- endif -%}</span>
         <span class="v-mm__tag">{% if h == 'the-12-hour-stack' %}Both in one{% elsif h == 'clock-in' %}Before your shift{% else %}After your meal{% endif %}</span>
         <span class="v-mm__t">{{ p.title }}</span>
-        <span class="v-mm__p">From {{ lo | money }}/mo</span>
+        <span class="v-mm__p">From {{ lo | money_without_trailing_zeros }}/mo</span>
       </a>
       {%- endif -%}{%- endfor -%}
     </div>

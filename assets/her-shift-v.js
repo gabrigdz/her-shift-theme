@@ -10,22 +10,15 @@
   /* reveal */
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -10% 0px'});
-    $$('[data-v-rv]').forEach(function(el,i){el.style.transitionDelay=(el.parentElement&&el.parentElement.children.length>1?Math.min(Array.prototype.indexOf.call(el.parentElement.children,el),4)*80:0)+'ms';io.observe(el)});
+    $$('[data-v-rv]').forEach(function(el,i){el.style.transitionDelay=(el.parentElement&&el.parentElement.children.length>1?Math.min(Array.prototype.indexOf.call(el.parentElement.children,el),2)*60:0)+'ms';io.observe(el)});
   } else revealAll();
   setTimeout(revealAll,6000);
   var G=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;
   var lenis=null;
-  if(L){
-    lenis=new L({lerp:.1,smoothWheel:true,autoRaf:!(G&&ST)});
-    window.hsLenis=lenis;
-    $$('.hs-drawer__bd,.hs-drawer,[data-lenis-prevent]').forEach(function(e){e.setAttribute('data-lenis-prevent','')});
-    var ov=d.querySelector('.hs-ov');
-    if(ov&&'MutationObserver' in window){new MutationObserver(function(){ov.classList.contains('is-on')?lenis.stop():lenis.start()}).observe(ov,{attributes:true,attributeFilter:['class']})}
-    $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var t=d.querySelector(id);if(!t)return;e.preventDefault();var dr=a.closest('dialog');if(dr&&dr.open&&dr.close)dr.close();lenis.scrollTo(t,{offset:-72,onComplete:function(){history.replaceState(null,'',id)}})})});
-  }
+  /* Lenis removed (v16): native scroll is smoother on desktop; anchor links scroll natively */
+  var hsTo;window.addEventListener('scroll',function(){d.documentElement.classList.add('is-scrolling');clearTimeout(hsTo);hsTo=setTimeout(function(){d.documentElement.classList.remove('is-scrolling')},150)},{passive:true});
   if(!G||!ST)return;
   G.registerPlugin(ST);
-  if(lenis){lenis.on('scroll',ST.update);G.ticker.add(function(t){lenis.raf(t*1000)});G.ticker.lagSmoothing(0)}
   /* parallax photos */
   $$('[data-v-par]').forEach(function(w){var img=w.querySelector('img');if(!img)return;
     G.fromTo(img,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:w,start:'top bottom',end:'bottom top',scrub:true}})});
