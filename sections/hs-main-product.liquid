@@ -96,7 +96,7 @@
               <div>
                 <div class="hs-plan__t">{{ b.title }}</div>
                 {%- if b.sub_t != blank -%}<div class="hs-plan__s">{{ b.sub_t }}</div>{%- endif -%}
-                {%- if cmp > pr -%}{%- assign off = cmp | minus: pr | times: 100 | divided_by: cmp -%}<span class="hs-save">Save {{ off }}%</span>{%- endif -%}
+                {%- if cmp > pr -%}{%- assign off = cmp | minus: pr | times: 100.0 | divided_by: cmp | round -%}<span class="hs-save">Save {{ off }}%</span>{%- endif -%}
               </div>
               <div class="hs-plan__pr">{%- if cmp > pr -%}<s>{{ cmp | money }}</s>{%- endif -%}<b>{{ pr | money }}</b><span class="hs-plan__day">{{ pr | divided_by: d | money }}/day</span></div>
             </div>

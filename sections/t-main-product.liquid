@@ -104,7 +104,7 @@
           {%- assign d = b.days | at_least: 1 -%}{%- assign mo = d | divided_by: 30 | at_least: 1 -%}
           {%- assign pr = pv.price -%}{%- assign cmp = pv.compare_at_price | default: 0 -%}
           {%- assign per_mo = pr | divided_by: mo -%}{%- assign per_day = pr | divided_by: d -%}
-          {%- assign off = 0 -%}{%- if cmp > pr -%}{%- assign off = cmp | minus: pr | times: 100 | divided_by: cmp -%}{%- endif -%}
+          {%- assign off = 0 -%}{%- if cmp > pr -%}{%- assign off = cmp | minus: pr | times: 100.0 | divided_by: cmp | round -%}{%- endif -%}
           {%- assign ship = false -%}{%- if ship_min > 0 and pr >= ship_min -%}{%- assign ship = true -%}{%- endif -%}
           {%- assign show_gifts = false -%}{%- if b.gifts -%}{%- assign show_gifts = true -%}{%- elsif ship and mo > 1 -%}{%- assign show_gifts = true -%}{%- endif -%}
           {%- assign sp_id = '' -%}{%- assign sp_pr = '' -%}
