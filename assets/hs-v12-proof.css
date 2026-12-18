@@ -95,3 +95,7 @@
 .hsj__pts li{position:relative;padding-left:20px;font:400 16px/24px var(--fb);color:#2B2B2B}
 .hsj__pts li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--x-hp)}
 .hsj__pts strong,.hsj__pts b{font-weight:700;color:#111;background:var(--x-y);padding:0 4px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* fix: proof carousel widened the mobile page (grid min-content) */
+.hsp{overflow-x:clip}
+.t .hsp__track{contain:inline-size;min-width:0;width:auto}
