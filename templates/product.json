@@ -78,7 +78,7 @@
             "title": "2 months",
             "sub_t": "2 of each",
             "gifts": false,
-            "selected": false,
+            "selected": true,
             "badge": "Most popular"
           }
         },
@@ -90,7 +90,7 @@
             "title": "3 months",
             "sub_t": "3 of each",
             "gifts": true,
-            "selected": true,
+            "selected": false,
             "badge": "Best value",
             "note": "Covers all 90 days of the Shift Promise"
           }
