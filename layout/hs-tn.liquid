@@ -18,6 +18,8 @@
 {{ 'hs-v11-shine.css' | asset_url | stylesheet_tag }}
 {{ 'hs-v11-ba.css' | asset_url | stylesheet_tag }}
 {{ 'hs-v12-proof.css' | asset_url | stylesheet_tag }}
+{{ 'hs-v12-ingr.css' | asset_url | stylesheet_tag }}
+{{ 'hs-v12-wall.css' | asset_url | stylesheet_tag }}
 <script>document.documentElement.className+=' v-js';</script>
 <script>window.HS_CFG={moneyFormat:{{ shop.money_format | json }},freeShip:{{ settings.hs_free_ship | default: 0 | json }},routes:{add:"{{ routes.cart_add_url }}.js",change:"{{ routes.cart_change_url }}.js",cart:"{{ routes.cart_url }}.js"},t:{add:"Add to cart",added:"Added",soldout:"Sold out",unavailable:"Unavailable",remove:"Remove",checkout:"Checkout",perDay:"/day",save:"Total savings [x] ([p]%)",shipAway:"You're [x] away from free shipping",shipDone:"Free shipping unlocked"}};</script>
 <script src="{{ 'her-shift.js' | asset_url }}" defer></script>
