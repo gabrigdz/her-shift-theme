@@ -130,3 +130,11 @@ html.is-scrolling main{pointer-events:none}
 .t .hsy__tb tbody tr:hover th,.t .hsy__tb tbody tr:hover td.hsy__no{background:#FFF6FA}
 @media (min-width:990px){.t .hsy__cap{font-size:32px;line-height:38px}.t .hsy__tb thead th.hsy__us{width:160px;font-size:18px}.t .hsy__tb th,.t .hsy__tb td{padding:18px 20px}.t .hsy__tb tbody th{font-size:17px}.t .hsy__tb td.hsy__no{font-size:15px}.t .hsy__cmp{padding:16px 16px 16px 24px}}
 @media (max-width:989px){.t .hsy__tb thead th.hsy__us{width:88px;padding-left:6px;padding-right:6px;font-size:13px;white-space:nowrap}.t .hsy__tb th,.t .hsy__tb td{padding-left:8px;padding-right:8px}.t .hsy__tb tbody th{font-size:14px;line-height:19px}.t .hsy__tb thead th.hsy__them{width:32%}.t .hsy__cmp{padding:8px 8px 8px 12px}}
+/* v17 pack images in plan cards */
+.t--product .pd-b__img{width:84px;height:64px}
+.t--product .pd-b__img img.pd-b__pk{width:64px;height:64px;object-fit:contain;mix-blend-mode:normal;filter:drop-shadow(0 3px 4px rgba(120,0,50,.18))}
+.t--product .pd-b__img--2 img.pd-b__pk{width:52px;height:52px}
+.t--product .pd-b__img--2 img.pd-b__pk+img{margin-left:-22px;position:relative;z-index:1}
+.t--product .pd-b__img--3 img.pd-b__pk{width:42px;height:46px}
+.t--product .pd-b__img--3 img.pd-b__pk+img{margin-left:-18px}
+.t--product .pd-b__img--3 img.pd-b__pk:nth-child(2){width:54px;height:58px;position:relative;z-index:1}

@@ -13,24 +13,6 @@
     "main": {
       "type": "t-main-product",
       "blocks": {
-        "s1": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/hs-goal-burn.png",
-            "kind": "photo",
-            "pack": "in",
-            "label": "A nurse in scrubs walking quickly down a bright hospital corridor"
-          }
-        },
-        "s2": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/hs-goal-cravings.png",
-            "kind": "photo",
-            "pack": "in",
-            "label": "A smiling woman closing her fridge in a lamp-lit kitchen at night"
-          }
-        },
         "b1": {
           "type": "benefit",
           "settings": {
@@ -112,8 +94,6 @@
         }
       },
       "block_order": [
-        "s1",
-        "s2",
         "b1",
         "b2",
         "b3",
@@ -149,7 +129,8 @@
         "ba_b2": "shopify://shop_images/hs-ba-2-before.png",
         "ba_a2": "shopify://shop_images/hs-ba-2-after.png",
         "ba_b3": "shopify://shop_images/hs-ba-3-before.png",
-        "ba_a3": "shopify://shop_images/hs-ba-3-after.png"
+        "ba_a3": "shopify://shop_images/hs-ba-3-after.png",
+        "pack_img": "shopify://shop_images/hs-pack-stack.png"
       }
     },
     "proof": {

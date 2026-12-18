@@ -7,7 +7,8 @@
         "kicker": "Our story",
         "heading": "It started with my mom",
         "text": "<p>Her Shift was built around one woman's 15-hour day. Maybe it looks a lot like yours.</p>",
-        "image_alt": "Photo of Kristina",
+        "image": "shopify://shop_images/hs-founders-gabriel-kristina.jpg",
+        "image_alt": "Gabriel and his mother Kristina",
         "caption": "Kristina, my mom and the reason Her Shift exists",
         "part": "hero"
       }
