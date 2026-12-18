@@ -1,0 +1,76 @@
+{%- comment -%}
+  Her Shift v12: results timeline (PDP, after t-proof). Milestones are blocks; bold text in a line
+  (<strong>) renders as a yellow highlight. Content stays visible without JS; the reveal only adds motion.
+  Styles: assets/hs-v12-proof.css
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign uid = 'hsj-' | append: section.id
+-%}
+<section class="hsj" id="{{ uid }}" aria-labelledby="{{ uid }}-h">
+  <div class="hsj__in t-pw">
+    <header class="hsj__hd">
+      {%- if s.kicker != blank -%}<p class="hsj__k">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="hsj__h" id="{{ uid }}-h">{{ s.heading | escape }}</h2>
+      {%- if s.fine != blank -%}<p class="hsj__fine hsj__fine--d">{{ s.fine | escape }}</p>{%- endif -%}
+    </header>
+    <ol class="hsj__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="hsj__step" {{ block.shopify_attributes }}>
+          <span class="hsj__node" aria-hidden="true">{{ forloop.index }}</span>
+          <div class="hsj__c">
+            <h3 class="hsj__t">{{ b.label | escape }}</h3>
+            <ul class="hsj__pts" role="list">
+              {%- if b.l1 != blank -%}<li>{{ b.l1 }}</li>{%- endif -%}
+              {%- if b.l2 != blank -%}<li>{{ b.l2 }}</li>{%- endif -%}
+            </ul>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if s.fine != blank -%}<p class="hsj__fine hsj__fine--m">{{ s.fine | escape }}</p>{%- endif -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.getElementById('{{ uid }}');
+    if (!root || root.dataset.ready || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.dataset.ready = '1';
+    var steps = root.querySelectorAll('.hsj__step');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    steps.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.9) { el.classList.add('is-wait'); io.observe(el); }
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "T Results journey",
+  "tag": "div",
+  "class": "hs-v12-journey",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Small label above headline", "default": "Week by week" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "What hardworking women are achieving" },
+    { "type": "text", "id": "fine", "label": "Fine print", "default": "Individual results vary. Based on taking Clock-In and Clock-Out daily with a reasonable diet.*" }
+  ],
+  "blocks": [
+    {
+      "type": "milestone",
+      "name": "Milestone",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Heading", "default": "Week 1" },
+        { "type": "inline_richtext", "id": "l1", "label": "Line 1", "info": "Bold text shows with a yellow highlight", "default": "Day 1: steadier energy on shift, fewer cravings." },
+        { "type": "inline_richtext", "id": "l2", "label": "Line 2", "info": "Bold text shows with a yellow highlight" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "T Results journey" }]
+}
+{% endschema %}

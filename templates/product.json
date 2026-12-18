@@ -461,10 +461,129 @@
         "cta": "Choose your plan",
         "cta_url": "#top"
       }
+    },
+    "proof": {
+      "type": "t-proof",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "before": "shopify://shop_images/hs-ba-1-before.png",
+            "after": "shopify://shop_images/hs-ba-1-after.png",
+            "label": "Down 32 lbs",
+            "title": "Down 32 lbs in 8 months",
+            "quote": "Three 12s a week in the ER and I honestly thought the weight just came with the job. I take Clock-In before I leave the house and the 3am vending machine runs stopped. 8 months later I'm down 32 and buying smaller scrubs.",
+            "author": "Keisha M., ER nurse"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "before": "shopify://shop_images/hs-ba-2-before.png",
+            "after": "shopify://shop_images/hs-ba-2-after.png",
+            "label": "Down 14 lbs",
+            "title": "Down 14 lbs in 4 months",
+            "quote": "I'm 45 and I work doubles at a diner. Clock-Out after my shift meal is what changed it for me, I'm not standing in front of the pantry at 11 at night anymore. 14 down and still going.",
+            "author": "Tracy L., server"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "before": "shopify://shop_images/hs-ba-3-before.png",
+            "after": "shopify://shop_images/hs-ba-3-after.png",
+            "label": "Down 5 lbs",
+            "title": "Down 5 lbs in 3 weeks",
+            "quote": "only 3 weeks in but my jeans already button easier lol. no 2pm crash and I skip the food court on my break now. ngl kinda obsessed",
+            "author": "Daniela R., retail"
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "label": "Down 19 lbs",
+            "title": "Down 19 lbs in 12 weeks",
+            "quote": "10 hour shifts on my feet and I still couldn't lose it, because I'd eat everything in sight the second I got home. Taking Clock-Out after dinner fixed that part. 19 lbs in 12 weeks and I'm keeping up with the younger girls on my line.",
+            "author": "Brittany S., warehouse picker"
+          }
+        },
+        "c5": {
+          "type": "card",
+          "settings": {
+            "label": "Down 23 lbs",
+            "title": "Down 23 lbs in 5 months",
+            "quote": "Nights mess with your eating, period. Clock-In before I clock in (yes I hear it) and I'm not grazing the break room at 4am anymore. Down 23 in 5 months and my kids noticed before I did.",
+            "author": "Monique T., CNA on nights"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "demo": true,
+        "show_rating": true,
+        "rating": "10,000+ reviews",
+        "heading": "Trusted by 10,000+ hardworking women who finally lost the weight on shift",
+        "fine": "Individual results vary.*"
+      }
+    },
+    "journey": {
+      "type": "t-journey",
+      "blocks": {
+        "m1": {
+          "type": "milestone",
+          "settings": {
+            "label": "Week 1",
+            "l1": "Day 1: steadier energy on shift, fewer cravings.",
+            "l2": "Week 1: your metabolism is working while you work.*"
+          }
+        },
+        "m2": {
+          "type": "milestone",
+          "settings": {
+            "label": "Weeks 2–4",
+            "l1": "Week 2: lighter on your feet, your waistband feels looser.",
+            "l2": "Week 4: down <strong>6–10 lbs</strong> and feeling it."
+          }
+        },
+        "m3": {
+          "type": "milestone",
+          "settings": {
+            "label": "Weeks 8–12",
+            "l1": "Weeks 8–12: down <strong>15–25 lbs</strong>. Your coworkers start asking what you're doing.",
+            "l2": "Week 12: a real transformation, right in time for your 90-day check-in."
+          }
+        },
+        "m4": {
+          "type": "milestone",
+          "settings": {
+            "label": "Week 14–16+",
+            "l1": "Most women are close to their goal and switch to keeping it off."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "settings": {
+        "kicker": "Week by week",
+        "heading": "What hardworking women are achieving",
+        "fine": "Individual results vary. Based on taking Clock-In and Clock-Out daily with a reasonable diet.*"
+      }
     }
   },
   "order": [
     "main",
+    "proof",
+    "journey",
     "reviews",
     "band",
     "feature",
