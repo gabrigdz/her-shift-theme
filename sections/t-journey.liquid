@@ -61,7 +61,8 @@
     function paint() {
       raf = 0;
       var lr = list.getBoundingClientRect();
-      var anchor = window.innerHeight * 0.6;
+      var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      var anchor = vh * 0.6;
       var p = (anchor - (lr.top + top0)) / len;
       p = p < 0 ? 0 : p > 1 ? 1 : p;
       fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
