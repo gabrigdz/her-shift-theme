@@ -163,7 +163,7 @@ html.is-scrolling main{pointer-events:none}
 .t-ann__set{display:flex;align-items:center;flex:none}
 .t-ann__set span{display:block;padding:9px 0;font:700 14px/18px var(--fb);white-space:nowrap}
 .t-ann__set i{font-style:normal;padding:0 18px;font-size:11px;opacity:.85}
-.t-ann--mq:hover .t-ann__mq{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.t-ann--mq:hover .t-ann__mq{animation-play-state:paused}}
 @keyframes hs-mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.t-ann__mq{animation-duration:120s}}
 /* v18 square gallery + lightbox */
