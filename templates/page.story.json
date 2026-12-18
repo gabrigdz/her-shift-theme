@@ -1,0 +1,131 @@
+{
+  "layout": "hs-tn",
+  "sections": {
+    "hero": {
+      "type": "t-story",
+      "settings": {
+        "kicker": "Our story",
+        "heading": "It started with my mom",
+        "text": "<p>Her Shift was built around one woman's 15-hour day. Maybe it looks a lot like yours.</p>",
+        "image_alt": "Photo of Kristina",
+        "caption": "Kristina, my mom and the reason Her Shift exists",
+        "part": "hero"
+      }
+    },
+    "story": {
+      "type": "t-story",
+      "settings": {
+        "part": "chapters"
+      },
+      "blocks": {
+        "b0": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Her day started at 7 and ended at 10",
+            "text": "<p>My mom, Kristina, works in a company canteen. She's there by seven. She runs the team, tells everyone what needs doing, preps the food herself, serves the whole lunch rush and cleans up after it.</p><p>Around four she gets home. That's when her second shift starts. Cooking so we had something to eat. Laundry. Cleaning. Taking the car in to get the tires changed. My dad usually got home around seven. Mom was done around ten at night, and by then she was too tired for anything but sleep.</p><p>Somewhere in all of that, there was <strong>no time left for her.</strong></p>"
+          }
+        },
+        "b1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "She tried everything",
+            "text": "<p>It's not that she didn't care about her body. She cared a lot. She joined a gym, and honestly, it worked. But every hour at the gym was an hour taken from somewhere else. From the house. From us kids. So she had to stop.</p><p>Then she tried intermittent fasting, where you only eat within a set window, for example eight hours a day, and don't eat the rest of the time. Later she tried an even stricter rule: nothing to eat after 4 pm. Shift over, kitchen closed. It left her drained, tired and foggy at the job she still had to show up for the next morning.</p><p>She tried the fat burners you find on Amazon, too. None of them did anything. Weak doses, vague labels, big promises.</p><p>Every method moved the scale a little. Every one of them cost too much time or too much of her energy. <strong>Nothing was made for a woman living her life.</strong></p>"
+          }
+        },
+        "b2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Then we noticed something",
+            "text": "<p>We spent months researching. And one thing kept coming up, something I already knew from home. Whenever I helped my mom around the house, I'd be sweating within the hour. That stuff is hard work.</p><p>A hardworking woman's day, at work and at home, already is a workout. Hours on her feet. Lifting, carrying, rushing. She doesn't need another hour at the gym. She needs the hours she already puts in to count.</p><p>That became Clock-In. A supplement can't do the work for you, and Clock-In doesn't pretend to. It's built to work with the shift you're already doing, so <strong>your workday becomes your workout.</strong></p>"
+          }
+        },
+        "b3": {
+          "type": "chapter",
+          "settings": {
+            "heading": "The part nobody talks about",
+            "text": "<p>Mom started taking Clock-In and felt the difference fast. She was more focused at work, had more energy through the day and felt lighter by the end of her shift.</p><p>Then came the evenings. She'd get home, eat a normal dinner, and a few hours later the cravings hit. Not real hunger. The kind that shows up when you're tired, bored or finally sitting down after a long day, and your brain goes looking for a reward. One evening like that can undo a whole day of progress.</p><p>So we made a second product. Clock-Out is taken with or right after your post-shift meal and is made to quiet those cravings before they take over. Together, Clock-In and Clock-Out became <strong>The 12-Hour Stack.</strong> Not every woman struggles with evening cravings. But if you do, or you want to reach your goal faster, the stack is what we recommend.</p>"
+          }
+        },
+        "b4": {
+          "type": "stat",
+          "settings": {
+            "num": "14 lbs",
+            "text": "That's what my mom lost in her first month with Her Shift. And her body was only getting started."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "values": {
+      "type": "t-story",
+      "settings": {
+        "kicker": "What we stand for",
+        "heading": "Made by us, for women like her",
+        "text": "<p><strong>Why \"Her Shift\"?</strong> Because it's built around her shift. And because it marks a shift for her: the moment she starts putting herself first again.</p>",
+        "part": "values"
+      },
+      "blocks": {
+        "b0": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Honest doses",
+            "text": "<p>Every ingredient and every milligram is on the label. If it's in there, you'll know exactly how much.</p>"
+          }
+        },
+        "b1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Always getting better",
+            "text": "<p>We keep working on our formula and keep refining it to make it as good as it can possibly be.</p>"
+          }
+        },
+        "b2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Premium, but within reach",
+            "text": "<p>Premium ingredients cost more to make. We still keep our price where a hardworking woman can actually afford it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "community": {
+      "type": "t-story",
+      "settings": {
+        "kicker": "The Her Shift community",
+        "heading": "You do the work nobody claps for",
+        "text": "<p>Nobody hands out medals for a double shift followed by dinner, dishes and laundry. Here, we do.</p><p>Her Shift is a community of hardworking women who cheer each other on, share their progress and celebrate every win, big or small. A safe space, <strong>built with hardworking women, for hardworking women.</strong></p><p>And we're just getting started.</p>",
+        "part": "community"
+      }
+    },
+    "end": {
+      "type": "t-story",
+      "settings": {
+        "text": "<p>If any of this sounds like your day, you're exactly who we made Her Shift for. Thank you for being here.</p>",
+        "caption": "Gabriel, founder of Her Shift and Kristina's son",
+        "btn1": "Shop The 12-Hour Stack",
+        "btn1_url": "/products/the-12-hour-stack",
+        "btn2": "Read the 90-Day Shift Promise",
+        "btn2_url": "/pages/shift-promise",
+        "part": "end"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "values",
+    "community",
+    "end"
+  ]
+}

@@ -1,0 +1,51 @@
+/* Her Shift v14: About us / Our story (sections/t-story.liquid) */
+.hst{--s-hp:#FF2D87;--s-rt:#C8005F;--s-p:#FFEAF2;--s-y:#FFE38A;--s-ink:#111;--s-mute:#4A4A4A;position:relative;overflow-x:clip;padding:56px 0;font-family:var(--fb);color:var(--s-ink)}
+.t main>.shopify-section:has(>.hst--hero),.t main>.shopify-section:has(>.hst--values){background:#FFEAF2}
+.t main>.shopify-section:has(>.hst--chapters),.t main>.shopify-section:has(>.hst--end){background:#fff}
+.t main>.shopify-section:has(>.hst--community){background:#FF2D87}
+.t main .hst__k{margin:0 0 8px;font:700 14px/20px var(--fb);color:var(--s-rt)}
+.t .hst__h1{margin:0;font-family:var(--fh);font-weight:400;font-size:36px;line-height:40px;color:var(--s-hp);text-wrap:balance}
+.t .hst__h2{margin:0 0 16px;font-family:var(--fh);font-weight:400;font-size:26px;line-height:30px;color:var(--s-hp);text-wrap:balance}
+.hst__h2--c{text-align:center}
+.hst__lead p,.t main .hst__lead p{margin:16px 0 0;font:400 18px/28px var(--fb);color:var(--s-ink)}
+.hst__hero{display:grid;gap:32px;align-items:center}
+.hst__photo{margin:0}
+.hst__img,.hst__ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.hst__ph{display:grid;place-items:center;border:2px dashed rgba(200,0,95,.3);background:#fff;font:700 16px/22px var(--fb);color:var(--s-rt)}
+.t main .hst__cap{margin:8px 0 0;font:400 14px/20px var(--fb);color:var(--s-mute);text-align:center}
+.hst__read{max-width:640px;margin:0 auto}
+.hst__ch+.hst__ch,.hst__stat+.hst__ch,.hst__ch+.hst__stat{margin-top:40px}
+.hst__rte p,.t main .hst__rte p{margin:0 0 16px;font:400 17px/28px var(--fb);color:var(--s-ink)}
+.hst__rte p:last-child{margin-bottom:0}
+.hst__rte strong{font-weight:700;background:linear-gradient(transparent 60%,var(--s-y) 60%)}
+.hst__stat{padding:28px 24px;border-radius:20px;background:var(--s-hp);text-align:center}
+.t main .hst__num{margin:0;font-family:var(--fh);font-size:64px;line-height:64px;color:var(--s-y)}
+.t main .hst__st{margin:12px auto 0;max-width:420px;font:700 17px/24px var(--fb);color:#fff}
+.hst__hd{max-width:640px;margin:0 auto 24px;text-align:center}
+.hst__vals{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.hst__val{padding:24px;border-radius:16px;background:#fff;border:1px solid rgba(200,0,95,.12)}
+.hst__vn{display:grid;place-items:center;width:36px;height:36px;margin-bottom:12px;border-radius:50%;background:var(--s-y);font-family:var(--fh);font-size:16px;line-height:1}
+.t main .hst__vt{margin:0 0 6px;font:700 19px/24px var(--fb)!important;color:var(--s-ink)}
+.hst__vp p,.t main .hst__vp p{margin:0;font:400 16px/24px var(--fb);color:var(--s-mute)}
+.hst__name{max-width:640px;margin:28px auto 0;text-align:center}
+.hst__name p,.t main .hst__name p{margin:0;font:400 17px/26px var(--fb);color:var(--s-ink)}
+.hst__name strong{color:var(--s-rt)}
+.hst--community{padding:64px 0}
+.hst__com{max-width:640px;margin:0 auto;text-align:center}
+.hst--community .hst__k{color:var(--s-y)}
+.t .hst--community .hst__h2{color:var(--s-p);font-size:30px;line-height:34px}
+.hst--community .hst__rte p,.t main .hst--community .hst__rte p{color:#fff}
+.hst--community .hst__rte strong{background:none;color:var(--s-y)}
+.hst__end{max-width:640px;margin:0 auto;text-align:center}
+.t main .hst__sig{margin:16px 0 0;font:700 18px/24px var(--fb);color:var(--s-rt)}
+.hst__ctas{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:28px}
+.hst__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--s-hp);color:#fff!important;font:700 17px/1 var(--fb);text-decoration:none;position:relative;overflow:hidden}
+.hst__lnk{font:700 15px/20px var(--fb);color:var(--s-rt)!important;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:990px){
+  .hst{padding:88px 0}
+  .hst__hero{grid-template-columns:1.1fr .9fr;gap:64px}
+  .t .hst__h1{font-size:56px;line-height:60px}
+  .t .hst__h2{font-size:34px;line-height:38px}
+  .hst__vals{grid-template-columns:repeat(3,1fr);gap:20px}
+  .t main .hst__num{font-size:88px;line-height:88px}
+}
