@@ -155,3 +155,28 @@ html.is-scrolling main{pointer-events:none}
 .t--product .pd-b__img--2 img.pd-b__pk+img{margin-left:-16px}
 .t--product .pd-b__sub{white-space:normal}
 .t--product .pd-b__save{white-space:nowrap}
+/* v18 mobile menu above overlay */
+#shopify-section-t-header:has(.hs-drawer.is-open){z-index:101}
+/* v18 announcement marquee (moves left to right) */
+.t-ann--mq{overflow:hidden;padding:0}
+.t-ann__mq{display:flex;width:max-content;animation:hs-mq 38s linear infinite}
+.t-ann__set{display:flex;align-items:center;flex:none}
+.t-ann__set span{display:block;padding:9px 0;font:700 14px/18px var(--fb);white-space:nowrap}
+.t-ann__set i{font-style:normal;padding:0 18px;font-size:11px;opacity:.85}
+.t-ann--mq:hover .t-ann__mq{animation-play-state:paused}
+@keyframes hs-mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.t-ann__mq{animation-duration:120s}}
+/* v18 square gallery + lightbox */
+.t--product .pd-gal .t-gal__main{aspect-ratio:1/1}
+.t--product .pd-gal .t-gal__slide>img{object-fit:contain;background:#fff;cursor:zoom-in}
+.hs-lb{position:fixed;inset:0;z-index:200;background:rgba(17,17,17,.94);display:none}
+.hs-lb.is-on{display:block}
+.hs-lb__tr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.hs-lb__tr::-webkit-scrollbar{display:none}
+.hs-lb__s{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:center;padding:56px 12px}
+.hs-lb__s img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff}
+.hs-lb__x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font:700 22px/44px var(--fb);cursor:pointer;z-index:1}
+.hs-lb__n{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font:700 14px/20px var(--fb)}
+.hs-lb__a{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font:700 20px/44px var(--fb);cursor:pointer;z-index:1}
+.hs-lb__a--p{left:12px}.hs-lb__a--n{right:12px}
+@media(max-width:749px){.hs-lb__a{display:none}}

@@ -43,5 +43,6 @@
 </main>
 {% section 't-footer' %}
 {% render 'hs-cart-drawer' %}
+{%- if template.name == 'product' -%}<script src="{{ 'hs-lightbox.js' | asset_url }}" defer></script>{%- endif -%}
 </body>
 </html>
