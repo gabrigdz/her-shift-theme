@@ -49,3 +49,4 @@
   .hst__vals{grid-template-columns:repeat(3,1fr);gap:20px}
   .t main .hst__num{font-size:88px;line-height:88px}
 }
+.t main .hst--community .hst__k{color:#FFE38A}
