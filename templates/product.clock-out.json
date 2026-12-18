@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "hs-tn",
   "sections": {
@@ -50,14 +59,16 @@
             "icon": "utensils"
           }
         },
-        "p1m": {
+        "p3m": {
           "type": "plan",
           "settings": {
-            "value": "1-Month Supply",
-            "days": 30,
-            "title": "1 month",
-            "sub_t": "Try it once",
-            "gifts": false,
+            "value": "3-Month Supply",
+            "days": 90,
+            "title": "3 months",
+            "sub_t": "3 packs",
+            "badge": "Best value",
+            "note": "",
+            "gifts": true,
             "selected": false
           }
         },
@@ -68,21 +79,23 @@
             "days": 60,
             "title": "2 months",
             "sub_t": "2 packs",
+            "badge": "Most popular",
+            "note": "",
             "gifts": false,
-            "selected": true,
-            "badge": "Most popular"
+            "selected": true
           }
         },
-        "p3m": {
+        "p1m": {
           "type": "plan",
           "settings": {
-            "value": "3-Month Supply",
-            "days": 90,
-            "title": "3 months",
-            "sub_t": "3 packs",
-            "gifts": true,
-            "selected": false,
-            "badge": "Best value"
+            "value": "1-Month Supply",
+            "days": 30,
+            "title": "1 month",
+            "sub_t": "Try it once",
+            "badge": "",
+            "note": "",
+            "gifts": false,
+            "selected": false
           }
         },
         "g1": {
@@ -114,14 +127,23 @@
       "settings": {
         "short_name": "Clock-Out",
         "headline": "Craving blocker for hardworking women",
+        "plan_option": "Supply",
         "plan_heading": "Choose your plan",
         "gifts_line": "Your free gifts",
+        "mode_heading": "Subscribe or buy once",
+        "sub_note": "Delivered on your plan's schedule. Skip, pause or cancel anytime.",
         "promise_name": "90-Day Shift Promise",
         "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
-        "ba_title": "Real women, real shifts",
         "stack": "the-12-hour-stack",
         "stack_text": "The Promise covers Clock-In and Clock-Out taken together.",
         "stack_cta": "Get both in The 12-Hour Stack",
+        "batch_pct": 89,
+        "batch_text": "Current batch: [pct]% sold",
+        "demo_rating": "4.7",
+        "demo_reviews": "10,000+ reviews",
+        "wins_title": "Transformation Winners",
+        "ba_title": "Real women, real shifts",
+        "ba_demo": true,
         "ba_b1": "shopify://shop_images/hs-ba-1-before.png",
         "ba_a1": "shopify://shop_images/hs-ba-1-after.png",
         "ba_b2": "shopify://shop_images/hs-ba-2-before.png",
@@ -241,7 +263,8 @@
           "type": "milestone",
           "settings": {
             "label": "Week 14–16+",
-            "l1": "Most women are close to their goal and switch to keeping it off."
+            "l1": "Most women are close to their goal and switch to keeping it off.",
+            "l2": ""
           }
         }
       },
@@ -268,7 +291,8 @@
             "name": "Lauren K.",
             "role": "Night nurse",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r02": {
@@ -279,7 +303,8 @@
             "name": "Gina F.",
             "role": "Server",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r03": {
@@ -290,7 +315,8 @@
             "name": "Rosa M.",
             "role": "Mom with 2 jobs",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r04": {
@@ -301,7 +327,8 @@
             "name": "Ashley N.",
             "role": "CNA",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r05": {
@@ -312,7 +339,8 @@
             "name": "Brittany S.",
             "role": "Cashier",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r06": {
@@ -323,7 +351,8 @@
             "name": "Tiff O.",
             "role": "Server, closing",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r07": {
@@ -334,7 +363,8 @@
             "name": "Dana V.",
             "role": "Warehouse picker",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r08": {
@@ -345,7 +375,8 @@
             "name": "Nicole J.",
             "role": "Teacher",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r09": {
@@ -356,7 +387,8 @@
             "name": "Patrice L.",
             "role": "CNA",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r10": {
@@ -367,7 +399,8 @@
             "name": "Amber R.",
             "role": "ER tech",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r11": {
@@ -378,7 +411,8 @@
             "name": "Yesenia D.",
             "role": "Mom with 2 jobs",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r12": {
@@ -389,7 +423,8 @@
             "name": "Megan H.",
             "role": "Retail associate",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r13": {
@@ -400,7 +435,8 @@
             "name": "Keisha W.",
             "role": "Night nurse",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r14": {
@@ -411,7 +447,8 @@
             "name": "Laura P.",
             "role": "CNA",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r15": {
@@ -422,7 +459,8 @@
             "name": "Jasmine T.",
             "role": "Cashier",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r16": {
@@ -433,7 +471,8 @@
             "name": "Christine M.",
             "role": "Server",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         }
       },
@@ -457,28 +496,18 @@
       ],
       "settings": {
         "demo": true,
+        "scheme": "white",
         "heading": "What hardworking women are saying",
         "tabs_label": "Reviews by topic",
         "label_taste": "Taste",
         "label_benefits": "Benefits",
         "label_ingredients": "Ingredients",
         "label_results": "Results",
-        "fine": "Results vary",
-        "scheme": "white"
+        "fine": "Results vary"
       }
     },
     "why": {
       "type": "t-whyhs",
-      "settings": {
-        "scheme": "light",
-        "kicker": "Why Her Shift",
-        "heading": "Why not just grab one off Amazon?",
-        "sub": "Most fat burners only think about the workday. The real damage happens after it, when you are tired, home and hungry.",
-        "c_title": "Her Shift vs a typical store-bought fat burner",
-        "c_us": "Her Shift",
-        "c_them": "Typical fat burner",
-        "c_rows": "Built for the post-shift hour | Not timed at all\nDay + night system | One pill for everything\n90-day, 20 lb money-back promise | Rarely\nFree gifts on 3 months | No"
-      },
       "blocks": {
         "r0": {
           "type": "r",
@@ -527,11 +556,20 @@
         "r2",
         "r3",
         "r4"
-      ]
+      ],
+      "settings": {
+        "scheme": "light",
+        "kicker": "Why Her Shift",
+        "heading": "Why not just grab one off Amazon?",
+        "sub": "Most fat burners only think about the workday. The real damage happens after it, when you are tired, home and hungry.",
+        "c_title": "Her Shift vs a typical store-bought fat burner",
+        "c_us": "Her Shift",
+        "c_them": "Typical fat burner",
+        "c_rows": "Built for the post-shift hour | Not timed at all\nDay + night system | One pill for everything\n90-day, 20 lb money-back promise | Rarely\nFree gifts on 3 months | No"
+      }
     },
     "stats": {
       "type": "t-bigstats",
-      "settings": {},
       "blocks": {
         "s0": {
           "type": "stat",
@@ -559,15 +597,13 @@
         "s0",
         "s1",
         "s2"
-      ]
+      ],
+      "settings": {
+        "heading": ""
+      }
     },
     "howto": {
       "type": "t-use",
-      "settings": {
-        "heading": "How to use Clock-Out",
-        "sub": "",
-        "tip": "Take it every day, days off included, together with Clock-In for the 90-Day Shift Promise."
-      },
       "blocks": {
         "u0": {
           "type": "step",
@@ -601,7 +637,58 @@
         "u0",
         "u1",
         "u2"
-      ]
+      ],
+      "settings": {
+        "heading": "How to use Clock-Out",
+        "sub": "",
+        "tip": "Take it every day, days off included, together with Clock-In for the 90-Day Shift Promise."
+      }
+    },
+    "17976042790b4f2b06": {
+      "type": "_blocks",
+      "blocks": {
+        "judge_me_reviews_all_reviews_page_ingiVd": {
+          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "max_width": 1200,
+            "review_source": "all",
+            "show_all_reviews_in_same_tab": false,
+            "show_first": "product",
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_all_reviews_page_ingiVd"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
@@ -611,6 +698,7 @@
     "wall",
     "why",
     "stats",
-    "howto"
+    "howto",
+    "17976042790b4f2b06"
   ]
 }

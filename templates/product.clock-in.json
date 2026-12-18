@@ -59,14 +59,16 @@
             "icon": "bolt"
           }
         },
-        "p1m": {
+        "p3m": {
           "type": "plan",
           "settings": {
-            "value": "1-Month Supply",
-            "days": 30,
-            "title": "1 month",
-            "sub_t": "Try it once",
-            "gifts": false,
+            "value": "3-Month Supply",
+            "days": 90,
+            "title": "3 months",
+            "sub_t": "3 packs",
+            "badge": "Best value",
+            "note": "",
+            "gifts": true,
             "selected": false
           }
         },
@@ -77,21 +79,23 @@
             "days": 60,
             "title": "2 months",
             "sub_t": "2 packs",
+            "badge": "Most popular",
+            "note": "",
             "gifts": false,
-            "selected": true,
-            "badge": "Most popular"
+            "selected": true
           }
         },
-        "p3m": {
+        "p1m": {
           "type": "plan",
           "settings": {
-            "value": "3-Month Supply",
-            "days": 90,
-            "title": "3 months",
-            "sub_t": "3 packs",
-            "gifts": true,
-            "selected": false,
-            "badge": "Best value"
+            "value": "1-Month Supply",
+            "days": 30,
+            "title": "1 month",
+            "sub_t": "Try it once",
+            "badge": "",
+            "note": "",
+            "gifts": false,
+            "selected": false
           }
         },
         "g1": {
@@ -123,165 +127,29 @@
       "settings": {
         "short_name": "Clock-In",
         "headline": "Fat burner for hardworking women",
+        "plan_option": "Supply",
         "plan_heading": "Choose your plan",
         "gifts_line": "Your free gifts",
+        "mode_heading": "Subscribe or buy once",
+        "sub_note": "Delivered on your plan's schedule. Skip, pause or cancel anytime.",
         "promise_name": "90-Day Shift Promise",
         "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
-        "ba_title": "Real women, real shifts",
         "stack": "the-12-hour-stack",
         "stack_text": "The Promise covers Clock-In and Clock-Out taken together.",
         "stack_cta": "Get both in The 12-Hour Stack",
+        "batch_pct": 89,
+        "batch_text": "Current batch: [pct]% sold",
+        "demo_rating": "4.7",
+        "demo_reviews": "10,000+ reviews",
+        "wins_title": "Transformation Winners",
+        "ba_title": "Real women, real shifts",
+        "ba_demo": true,
         "ba_b1": "shopify://shop_images/hs-ba-1-before.png",
         "ba_a1": "shopify://shop_images/hs-ba-1-after.png",
         "ba_b2": "shopify://shop_images/hs-ba-2-before.png",
         "ba_a2": "shopify://shop_images/hs-ba-2-after.png",
         "ba_b3": "shopify://shop_images/hs-ba-3-before.png",
         "ba_a3": "shopify://shop_images/hs-ba-3-after.png"
-      }
-    },
-    "ingredients": {
-      "type": "t-ingredients",
-      "blocks": {
-        "i1": {
-          "type": "i",
-          "settings": {
-            "group": "Fewer cravings",
-            "icon": "grain",
-            "name": "Resistant dextrin (fiber)",
-            "dose": "5 g",
-            "text": "Fiber that helps you stay full between breaks*"
-          }
-        },
-        "i2": {
-          "type": "i",
-          "settings": {
-            "group": "Fewer cravings",
-            "icon": "leaf",
-            "name": "Gymnema sylvestre",
-            "dose": "250 mg",
-            "text": "Helps take the edge off sugar cravings*"
-          }
-        },
-        "i3": {
-          "type": "i",
-          "settings": {
-            "group": "Fewer cravings",
-            "icon": "mineral",
-            "name": "Chromium",
-            "dose": "36 mcg",
-            "text": "Helps curb cravings and afternoon energy dips*"
-          }
-        },
-        "i4": {
-          "type": "i",
-          "settings": {
-            "group": "Fewer cravings",
-            "icon": "fruit",
-            "name": "African mango extract",
-            "dose": "300 mg",
-            "text": "Supports a steadier appetite and steadier energy*"
-          }
-        },
-        "i5": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "leaf",
-            "name": "Green tea leaf extract",
-            "dose": "500 mg",
-            "text": "Helps your body use stored fat for fuel*"
-          }
-        },
-        "i6": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "seed",
-            "name": "Grains of paradise",
-            "dose": "40 mg",
-            "text": "Supports calorie burn through the day*"
-          }
-        },
-        "i7": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "citrus",
-            "name": "Synephrine",
-            "dose": "30 mg",
-            "text": "Supports your metabolism and daily energy*"
-          }
-        },
-        "i8": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "flower",
-            "name": "Dandelion root extract",
-            "dose": "50 mg",
-            "text": "Helps with bloating and water weight*"
-          }
-        },
-        "i9": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "pepper",
-            "name": "Piperine",
-            "dose": "5 mg",
-            "text": "Black pepper extract that helps you absorb the rest*"
-          }
-        },
-        "i10": {
-          "type": "i",
-          "settings": {
-            "group": "Clean energy",
-            "icon": "cup",
-            "name": "Caffeine",
-            "dose": "100 mg",
-            "text": "Wake-up energy and focus for early starts*"
-          }
-        },
-        "i11": {
-          "type": "i",
-          "settings": {
-            "group": "Clean energy",
-            "icon": "leaf",
-            "name": "L-theanine",
-            "dose": "100 mg",
-            "text": "Smooths out the caffeine, so no jitters*"
-          }
-        },
-        "i12": {
-          "type": "i",
-          "settings": {
-            "group": "Clean energy",
-            "icon": "bolt",
-            "name": "Ornithine",
-            "dose": "500 mg",
-            "text": "Helps you push through fatigue on long shifts*"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4",
-        "i5",
-        "i6",
-        "i7",
-        "i8",
-        "i9",
-        "i10",
-        "i11",
-        "i12"
-      ],
-      "settings": {
-        "title": "The 12 ingredients that",
-        "title_hl": "carry your shift",
-        "sub": "Every dose shown, nothing hidden",
-        "note": "Clock-In has 100 mg caffeine per serving, about one cup of coffee."
       }
     },
     "proof": {
@@ -395,7 +263,8 @@
           "type": "milestone",
           "settings": {
             "label": "Week 14–16+",
-            "l1": "Most women are close to their goal and switch to keeping it off."
+            "l1": "Most women are close to their goal and switch to keeping it off.",
+            "l2": ""
           }
         }
       },
@@ -411,6 +280,152 @@
         "fine": "Individual results vary. Based on taking Clock-In and Clock-Out daily with a reasonable diet.*"
       }
     },
+    "ingredients": {
+      "type": "t-ingredients",
+      "blocks": {
+        "i1": {
+          "type": "i",
+          "settings": {
+            "group": "Fewer cravings",
+            "icon": "grain",
+            "dose": "5 g",
+            "name": "Resistant dextrin (fiber)",
+            "text": "Fiber that helps you stay full between breaks*"
+          }
+        },
+        "i2": {
+          "type": "i",
+          "settings": {
+            "group": "Fewer cravings",
+            "icon": "leaf",
+            "dose": "250 mg",
+            "name": "Gymnema sylvestre",
+            "text": "Helps take the edge off sugar cravings*"
+          }
+        },
+        "i3": {
+          "type": "i",
+          "settings": {
+            "group": "Fewer cravings",
+            "icon": "mineral",
+            "dose": "36 mcg",
+            "name": "Chromium",
+            "text": "Helps curb cravings and afternoon energy dips*"
+          }
+        },
+        "i4": {
+          "type": "i",
+          "settings": {
+            "group": "Fewer cravings",
+            "icon": "fruit",
+            "dose": "300 mg",
+            "name": "African mango extract",
+            "text": "Supports a steadier appetite and steadier energy*"
+          }
+        },
+        "i5": {
+          "type": "i",
+          "settings": {
+            "group": "Metabolism",
+            "icon": "leaf",
+            "dose": "500 mg",
+            "name": "Green tea leaf extract",
+            "text": "Helps your body use stored fat for fuel*"
+          }
+        },
+        "i6": {
+          "type": "i",
+          "settings": {
+            "group": "Metabolism",
+            "icon": "seed",
+            "dose": "40 mg",
+            "name": "Grains of paradise",
+            "text": "Supports calorie burn through the day*"
+          }
+        },
+        "i7": {
+          "type": "i",
+          "settings": {
+            "group": "Metabolism",
+            "icon": "citrus",
+            "dose": "30 mg",
+            "name": "Synephrine",
+            "text": "Supports your metabolism and daily energy*"
+          }
+        },
+        "i8": {
+          "type": "i",
+          "settings": {
+            "group": "Metabolism",
+            "icon": "flower",
+            "dose": "50 mg",
+            "name": "Dandelion root extract",
+            "text": "Helps with bloating and water weight*"
+          }
+        },
+        "i9": {
+          "type": "i",
+          "settings": {
+            "group": "Metabolism",
+            "icon": "pepper",
+            "dose": "5 mg",
+            "name": "Piperine",
+            "text": "Black pepper extract that helps you absorb the rest*"
+          }
+        },
+        "i10": {
+          "type": "i",
+          "settings": {
+            "group": "Clean energy",
+            "icon": "cup",
+            "dose": "100 mg",
+            "name": "Caffeine",
+            "text": "Wake-up energy and focus for early starts*"
+          }
+        },
+        "i11": {
+          "type": "i",
+          "settings": {
+            "group": "Clean energy",
+            "icon": "leaf",
+            "dose": "100 mg",
+            "name": "L-theanine",
+            "text": "Smooths out the caffeine, so no jitters*"
+          }
+        },
+        "i12": {
+          "type": "i",
+          "settings": {
+            "group": "Clean energy",
+            "icon": "bolt",
+            "dose": "500 mg",
+            "name": "Ornithine",
+            "text": "Helps you push through fatigue on long shifts*"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8",
+        "i9",
+        "i10",
+        "i11",
+        "i12"
+      ],
+      "settings": {
+        "title": "The 12 ingredients that",
+        "title_hl": "carry your shift",
+        "sub": "Every dose shown, nothing hidden",
+        "label_note": "",
+        "note": "Clock-In has 100 mg caffeine per serving, about one cup of coffee."
+      }
+    },
     "wall": {
       "type": "t-wall",
       "blocks": {
@@ -422,7 +437,8 @@
             "name": "Tasha R.",
             "role": "ER nurse",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r02": {
@@ -433,7 +449,8 @@
             "name": "Marisol G.",
             "role": "Breakfast server",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r03": {
@@ -444,7 +461,8 @@
             "name": "Kayla M.",
             "role": "Server",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r04": {
@@ -455,7 +473,8 @@
             "name": "Denise P.",
             "role": "CNA",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r05": {
@@ -466,7 +485,8 @@
             "name": "Brianna T.",
             "role": "Server, doubles",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r06": {
@@ -477,7 +497,8 @@
             "name": "Jess L.",
             "role": "Night nurse",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r07": {
@@ -488,7 +509,8 @@
             "name": "Renee D.",
             "role": "Warehouse picker",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r08": {
@@ -499,7 +521,8 @@
             "name": "Alicia W.",
             "role": "Teacher, mom of 2",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r09": {
@@ -510,7 +533,8 @@
             "name": "Monique H.",
             "role": "Cashier",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r10": {
@@ -521,7 +545,8 @@
             "name": "Hannah C.",
             "role": "Medical assistant",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r11": {
@@ -532,7 +557,8 @@
             "name": "Carmen S.",
             "role": "Retail closer",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r12": {
@@ -543,7 +569,8 @@
             "name": "Kim B.",
             "role": "CNA",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r13": {
@@ -554,7 +581,8 @@
             "name": "Shay N.",
             "role": "ICU nurse",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         },
         "r14": {
@@ -565,7 +593,8 @@
             "name": "Lupe A.",
             "role": "Server",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r15": {
@@ -576,7 +605,8 @@
             "name": "Tonya F.",
             "role": "Warehouse lead",
             "stars": true,
-            "tape": false
+            "tape": false,
+            "only_handle": ""
           }
         },
         "r16": {
@@ -587,7 +617,8 @@
             "name": "Erin K.",
             "role": "Home health aide",
             "stars": true,
-            "tape": true
+            "tape": true,
+            "only_handle": ""
           }
         }
       },
@@ -611,6 +642,7 @@
       ],
       "settings": {
         "demo": true,
+        "scheme": "hot",
         "heading": "What hardworking women are saying",
         "tabs_label": "Reviews by topic",
         "label_taste": "Taste",
@@ -622,16 +654,6 @@
     },
     "why": {
       "type": "t-whyhs",
-      "settings": {
-        "scheme": "white",
-        "kicker": "Why Her Shift",
-        "heading": "Why not just grab one off Amazon?",
-        "sub": "Most fat burners are made for people with a free hour for the gym. Her Shift is made for women who are on their feet 12 hours a day.",
-        "c_title": "Her Shift vs a typical store-bought fat burner",
-        "c_us": "Her Shift",
-        "c_them": "Typical fat burner",
-        "c_rows": "Every dose on the label | Often hidden in blends\nBuilt for 12-hour shifts | Made for the gym\nDay + night system | One pill for everything\n90-day, 20 lb money-back promise | Rarely\nFree gifts on 3 months | No"
-      },
       "blocks": {
         "r0": {
           "type": "r",
@@ -689,11 +711,20 @@
         "r3",
         "r4",
         "r5"
-      ]
+      ],
+      "settings": {
+        "scheme": "white",
+        "kicker": "Why Her Shift",
+        "heading": "Why not just grab one off Amazon?",
+        "sub": "Most fat burners are made for people with a free hour for the gym. Her Shift is made for women who are on their feet 12 hours a day.",
+        "c_title": "Her Shift vs a typical store-bought fat burner",
+        "c_us": "Her Shift",
+        "c_them": "Typical fat burner",
+        "c_rows": "Every dose on the label | Often hidden in blends\nBuilt for 12-hour shifts | Made for the gym\nDay + night system | One pill for everything\n90-day, 20 lb money-back promise | Rarely\nFree gifts on 3 months | No"
+      }
     },
     "stats": {
       "type": "t-bigstats",
-      "settings": {},
       "blocks": {
         "s0": {
           "type": "stat",
@@ -721,15 +752,13 @@
         "s0",
         "s1",
         "s2"
-      ]
+      ],
+      "settings": {
+        "heading": ""
+      }
     },
     "howto": {
       "type": "t-use",
-      "settings": {
-        "heading": "How to use Clock-In",
-        "sub": "",
-        "tip": "Pair it with Clock-Out after your post-shift meal. The 90-Day Shift Promise covers both taken together."
-      },
       "blocks": {
         "u0": {
           "type": "step",
@@ -763,7 +792,58 @@
         "u0",
         "u1",
         "u2"
-      ]
+      ],
+      "settings": {
+        "heading": "How to use Clock-In",
+        "sub": "",
+        "tip": "Pair it with Clock-Out after your post-shift meal. The 90-Day Shift Promise covers both taken together."
+      }
+    },
+    "17976042644e8d624c": {
+      "type": "_blocks",
+      "blocks": {
+        "judge_me_reviews_all_reviews_page_qUmGVK": {
+          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "max_width": 1200,
+            "review_source": "all",
+            "show_all_reviews_in_same_tab": false,
+            "show_first": "product",
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_all_reviews_page_qUmGVK"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
@@ -774,6 +854,7 @@
     "wall",
     "why",
     "stats",
-    "howto"
+    "howto",
+    "17976042644e8d624c"
   ]
 }
