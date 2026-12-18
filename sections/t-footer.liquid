@@ -32,7 +32,20 @@
     <div class="t-ft__legal">
       <p>* {{ settings.hs_fda }}</p>
       <p>Results vary. The {{ settings.hs_promise_title | default: '90-Day Shift Promise' }} has <a href="/pages/shift-promise">full terms</a>.</p>
-      <div class="t-ft__bot"><span>&copy; {{ 'now' | date: '%Y' }} Her Shift</span><span class="t-ft__pay">{%- for type in shop.enabled_payment_types limit: 7 -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</span></div>
+      <div class="t-ft__bot"><span>&copy; {{ 'now' | date: '%Y' }} Her Shift</span>
+        {%- if localization.available_countries.size > 1 -%}
+        {%- form 'localization', id: 'HsLoc', class: 't-ft__loc' -%}
+          <label for="HsLocSel" class="visually-hidden">Country / currency</label>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <select id="HsLocSel" name="country_code" onchange="this.form.submit()">
+            {%- for c in localization.available_countries -%}
+            <option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} ({{ c.currency.iso_code }} {{ c.currency.symbol }})</option>
+            {%- endfor -%}
+          </select>
+          <input type="hidden" name="return_to" value="{{ request.path }}">
+          <noscript><button type="submit">Update</button></noscript>
+        {%- endform -%}
+        {%- endif -%}<span class="t-ft__pay">{%- for type in shop.enabled_payment_types limit: 7 -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</span></div>
     </div>
   </div>
 </footer>

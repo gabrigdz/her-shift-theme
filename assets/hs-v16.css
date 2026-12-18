@@ -180,3 +180,9 @@ html.is-scrolling main{pointer-events:none}
 .hs-lb__a{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font:700 20px/44px var(--fb);cursor:pointer;z-index:1}
 .hs-lb__a--p{left:12px}.hs-lb__a--n{right:12px}
 @media(max-width:749px){.hs-lb__a{display:none}}
+/* v19 footer country/currency selector */
+.t-ft__loc{display:inline-flex;align-items:center;gap:6px;position:relative}
+.t-ft__loc select{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid currentColor;border-radius:999px;padding:8px 32px 8px 12px;font:700 14px/18px var(--fb);color:inherit;cursor:pointer;max-width:260px}
+.t-ft__loc::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.t-ft__loc select option{color:#111}
+.t-ft__bot{flex-wrap:wrap;gap:12px}
