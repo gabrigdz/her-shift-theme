@@ -63,7 +63,7 @@
             "sub_t": "2 of each",
             "badge": "Most popular",
             "note": "",
-            "gifts": false,
+            "gifts": true,
             "selected": true
           }
         },
@@ -83,13 +83,8 @@
         "g1": {
           "type": "gift",
           "settings": {
-            "title": "Mystery gift"
-          }
-        },
-        "g2": {
-          "type": "gift",
-          "settings": {
-            "title": "Shift meal guide"
+            "title": "Shaker",
+            "image": "shopify://shop_images/hs-shaker.png"
           }
         }
       },
@@ -101,8 +96,7 @@
         "p3m",
         "p2m",
         "p1m",
-        "g1",
-        "g2"
+        "g1"
       ],
       "settings": {
         "short_name": "The 12-Hour Stack",
@@ -130,7 +124,12 @@
         "ba_a2": "shopify://shop_images/hs-ba-2-after.png",
         "ba_b3": "shopify://shop_images/hs-ba-3-before.png",
         "ba_a3": "shopify://shop_images/hs-ba-3-after.png",
-        "pack_img": "shopify://shop_images/hs-pack-stack.png"
+        "pack_img": "shopify://shop_images/hs-pack-stack.png",
+        "upsell": [
+          "clock-in",
+          "clock-out"
+        ],
+        "upsell_title": "Want just one?"
       }
     },
     "proof": {
