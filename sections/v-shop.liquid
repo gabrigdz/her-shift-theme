@@ -36,7 +36,7 @@
                 <input type="radio" name="v-plan-{{ block.id }}" value="{{ v.id }}"{% if i == 3 %} checked{% endif %}
                   data-price="{{ v.price | money_without_trailing_zeros }}"
                   data-cmp="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_without_trailing_zeros }}{% endif %}"
-                  data-note="{% if i == 2 and gap > 0 %}{% elsif i == 3 %}2 free gifts included{% endif %}">
+                  data-note="{% if i == 2 and gap > 0 %}{% elsif i == 3 %}Free shaker included{% endif %}">
                 <span class="v-plan__m">{{ i }} {% if i == 1 %}month{% else %}months{% endif %}</span>
                 <span class="v-plan__p">{{ pm | money_without_trailing_zeros }}/mo</span>
               </label>
@@ -48,7 +48,7 @@
             <p class="v-pc__price">
               <strong data-v-pc-price>{{ dv.price | money_without_trailing_zeros }}</strong>
               <s data-v-pc-cmp>{% if dv.compare_at_price > dv.price %}{{ dv.compare_at_price | money_without_trailing_zeros }}{% endif %}</s>
-              <span data-v-pc-pm>2 free gifts included</span>
+              <span data-v-pc-pm>Free shaker included</span>
             </p>
             <button type="button" class="v-btn v-pc__atc" data-hs-add="{{ dv.id }}">{{ s.cta }}</button>
           </div>
