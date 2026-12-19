@@ -203,3 +203,8 @@ html.is-scrolling main{pointer-events:none}
 .pd-up__g--2 .pd-up__c{grid-template-columns:48px minmax(0,1fr);row-gap:8px}
 .pd-up__g--2 .pd-up__img{width:48px;height:48px}
 .pd-up__g--2 .pd-up__btn{grid-column:1/-1;text-align:center}
+.pd-up__g--2{grid-template-columns:1fr 1fr}
+.pd-up__g--2 .pd-up__c{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:10px}
+.pd-up__g--2 .pd-up__img{width:44px;height:44px}
+.pd-up__g--2 .pd-up__b{font-size:11px;line-height:14px}
+.pd-up__g--2 .pd-up__b strong{font-size:13px}
