@@ -1,10 +1,10 @@
 {%- comment -%}
-  Package cards for the buy box (Buy 2 Get 1 Free, Buy 3 Get 2 Free, 1 box).
+  Package cards for the buy box (Clock-In bundles, 12-Hour Stack).
   Render: {% render 'hs-packs', section: section, p: product, plan_idx: plan_idx, ship_min: ship_min, has_sp: has_sp %}
   One card per "plan" block with a "boxes" number. The script in t-main-product.liquid reads the data-* attributes
   and updates prices. The gifts shown here are added to the cart by her-shift.js (HS_CFG.gifts, see hs-gifts-cfg).
 {%- endcomment -%}
-{%- assign s = section.settings -%}
+{%- assign s = section.settings -%}{%- assign unit = s.unit | default: 'box' -%}
 {%- capture star -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z" fill="currentColor"/></svg>{%- endcapture -%}
 <div class="pd-bundles pk-list" role="radiogroup" aria-labelledby="PdPlans-{{ section.id }}">
 {%- for block in section.blocks -%}{%- if block.type == 'plan' -%}
@@ -40,7 +40,8 @@
       </span>
       <span class="pk__facts">
         <span class="pk__save" data-pd-save{% if sv == 0 %} hidden{% endif %}>You save {{ sv | money_without_trailing_zeros }}</span>
-        <span class="pk__per">{% if n > 1 %}<b data-pd-pm data-suf=" per box">{{ pr | times: 1.0 | divided_by: n | round | money_without_trailing_zeros }} per box</b> · {% endif %}{{ d }} days{% if b.sub_t != blank %} · {{ b.sub_t }}{% endif %}</span>
+        <span class="pk__per">{% if n > 1 %}<b data-pd-pm data-suf=" per {{ unit | escape }}">{{ pr | times: 1.0 | divided_by: n | round | money_without_trailing_zeros }} per {{ unit }}</b> · {% endif %}{{ d }} days{% if b.sub_t != blank %} · {{ b.sub_t }}{% endif %}</span>
+        {%- if b.note != blank -%}<span class="pk__note">{{ b.note }}</span>{%- endif -%}
       </span>
     </span>
     {%- if gn > 0 -%}

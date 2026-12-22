@@ -1,4 +1,4 @@
-/* Package cards on Clock-In (Buy 2 Get 1 Free, Buy 3 Get 2 Free, 1 box). Loaded only on /products/clock-in. */
+/* Package cards on Clock-In and The 12-Hour Stack. Loaded only on those two product templates. */
 .pk-list{--y:#FFD21F;--y2:#FFE45C;--hp:#FF2D87;--rt:#C8005F;--ink:#111;grid-template-columns:minmax(0,1fr);gap:28px!important;padding-top:10px}
 .t--product .pk{margin:0;border:3px solid #FF8FBE;border-radius:20px;background:#fff;box-shadow:0 4px 0 #FF8FBE;overflow:visible;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
 .t--product .pk:hover{transform:translateY(-2px)}
@@ -24,6 +24,7 @@
 .pk__save{padding:0 10px;border-radius:8px;background:var(--rt);color:#fff;font:800 14px/26px var(--fb)}
 .pk__per{font:500 15px/22px var(--fb);color:#2B2B2B}
 .pk__per b{font-weight:800}
+.pk__note{flex-basis:100%;font:500 15px/20px var(--fb);color:#2B2B2B}
 
 /* boxes: paid ones, then the free ones with a sticker */
 .pk__boxes{display:flex;align-items:flex-end;min-width:0;padding-left:2px}
@@ -74,12 +75,12 @@
 .pk:not(.is-on) .pk-credit{flex:none;transform:scale(.34)}
 
 /* purchase type and button in the same colours */
-.t--sfx-clock-in .pd-m{border-width:3px;border-color:#FF8FBE}
-.t--product.t--sfx-clock-in .pd-m.is-on{border-color:var(--v16-hp);background:#FFF0A3}
-.t--product.t--sfx-clock-in .pd-m__save{background:#C8005F;color:#fff;font-weight:800}
-.t--product.t--sfx-clock-in .pd-m__p b{font-size:20px;color:#111}
-.t--product.t--sfx-clock-in .pd-m__n{color:#3F3F3F}
-.t--product.t--sfx-clock-in .t-atc.pd-atc{min-height:64px;background:linear-gradient(180deg,#FF5BA3 0%,#FF2D87 50%,#EC1573 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 5px 0 #C8005F,0 14px 26px -4px rgba(255,45,135,.5);font-size:21px;font-weight:800;text-shadow:0 1px 2px rgba(120,0,55,.45)}
+.t--product .pd--pk .pd-m{border-width:3px;border-color:#FF8FBE}
+.t--product .pd--pk .pd-m.is-on{border-color:var(--v16-hp);background:#FFF0A3}
+.t--product .pd--pk .pd-m__save{background:#C8005F;color:#fff;font-weight:800}
+.t--product .pd--pk .pd-m__p b{font-size:20px;color:#111}
+.t--product .pd--pk .pd-m__n{color:#3F3F3F}
+.t--product .pd--pk .t-atc.pd-atc{min-height:64px;background:linear-gradient(180deg,#FF5BA3 0%,#FF2D87 50%,#EC1573 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 5px 0 #C8005F,0 14px 26px -4px rgba(255,45,135,.5);font-size:21px;font-weight:800;text-shadow:0 1px 2px rgba(120,0,55,.45)}
 
 @media(max-width:374px){.pk__box{width:58px}.pk--5 .pk__box{width:46px}.pk--5 .pk__box+.pk__box{margin-left:-15px}.pk__price b{font-size:27px}.pk__t{font-size:18px}}
 @media(min-width:480px){.pk__box{width:84px}.pk--5 .pk__box{width:68px}.pk--5 .pk__box+.pk__box{margin-left:-17px}.pk--g4 .pk__gl{grid-template-columns:repeat(4,minmax(0,1fr))}.pk__t{font-size:24px;line-height:30px}}
