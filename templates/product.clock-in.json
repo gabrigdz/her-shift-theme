@@ -264,86 +264,73 @@
         "i1": {
           "type": "i",
           "settings": {
-            "group": "Fewer cravings",
-            "icon": "grain",
-            "dose": "5 g",
-            "name": "Resistant dextrin (fiber)",
-            "text": "Fiber that helps you stay full between breaks*"
+            "product": "in",
+            "group": "Cravings & bloat",
+            "icon": "fruit",
+            "dose": "50 mg",
+            "name": "African mango extract",
+            "text": "Supports a steadier appetite*"
           }
         },
         "i2": {
           "type": "i",
           "settings": {
-            "group": "Fewer cravings",
-            "icon": "leaf",
-            "dose": "250 mg",
-            "name": "Gymnema sylvestre",
-            "text": "Helps take the edge off sugar cravings*"
+            "product": "in",
+            "group": "Cravings & bloat",
+            "icon": "fruit",
+            "dose": "50 mg",
+            "name": "Garcinia cambogia",
+            "text": "Helps you feel satisfied with less*"
           }
         },
         "i3": {
           "type": "i",
           "settings": {
-            "group": "Fewer cravings",
-            "icon": "mineral",
-            "dose": "36 mcg",
-            "name": "Chromium",
-            "text": "Helps curb cravings and afternoon energy dips*"
+            "product": "in",
+            "group": "Metabolism",
+            "icon": "drop",
+            "dose": "500 mg",
+            "name": "Acetyl L-carnitine",
+            "text": "Helps your body use fat for energy*"
           }
         },
         "i4": {
           "type": "i",
           "settings": {
-            "group": "Fewer cravings",
-            "icon": "fruit",
-            "dose": "300 mg",
-            "name": "African mango extract",
-            "text": "Supports a steadier appetite and steadier energy*"
+            "product": "in",
+            "group": "Metabolism",
+            "icon": "leaf",
+            "dose": "50 mg",
+            "name": "Green tea leaf extract",
+            "text": "Supports your metabolism on shift*"
           }
         },
         "i5": {
           "type": "i",
           "settings": {
-            "group": "Metabolism",
-            "icon": "leaf",
-            "dose": "500 mg",
-            "name": "Green tea leaf extract",
-            "text": "Helps your body use stored fat for fuel*"
-          }
-        },
-        "i6": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "seed",
-            "dose": "40 mg",
-            "name": "Grains of paradise",
-            "text": "Supports calorie burn through the day*"
-          }
-        },
-        "i7": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "citrus",
-            "dose": "30 mg",
-            "name": "Synephrine",
-            "text": "Supports your metabolism and daily energy*"
-          }
-        },
-        "i8": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
+            "product": "in",
+            "group": "Cravings & bloat",
             "icon": "flower",
             "dose": "50 mg",
             "name": "Dandelion root extract",
             "text": "Helps with bloating and water weight*"
           }
         },
-        "i9": {
+        "i6": {
           "type": "i",
           "settings": {
+            "product": "in",
+            "group": "Metabolism",
+            "icon": "citrus",
+            "dose": "30 mg",
+            "name": "Synephrine",
+            "text": "Supports calorie burn and daily energy*"
+          }
+        },
+        "i7": {
+          "type": "i",
+          "settings": {
+            "product": "in",
             "group": "Metabolism",
             "icon": "pepper",
             "dose": "5 mg",
@@ -351,9 +338,21 @@
             "text": "Black pepper extract that helps you absorb the rest*"
           }
         },
-        "i10": {
+        "i8": {
           "type": "i",
           "settings": {
+            "product": "in",
+            "group": "Clean energy",
+            "icon": "bolt",
+            "dose": "500 mg",
+            "name": "Ornithine",
+            "text": "Helps you push through fatigue on long shifts*"
+          }
+        },
+        "i9": {
+          "type": "i",
+          "settings": {
+            "product": "in",
             "group": "Clean energy",
             "icon": "cup",
             "dose": "100 mg",
@@ -361,9 +360,10 @@
             "text": "Wake-up energy and focus for early starts*"
           }
         },
-        "i11": {
+        "i10": {
           "type": "i",
           "settings": {
+            "product": "in",
             "group": "Clean energy",
             "icon": "leaf",
             "dose": "100 mg",
@@ -371,14 +371,15 @@
             "text": "Smooths out the caffeine, so no jitters*"
           }
         },
-        "i12": {
+        "i11": {
           "type": "i",
           "settings": {
+            "product": "in",
             "group": "Clean energy",
-            "icon": "bolt",
-            "dose": "500 mg",
-            "name": "Ornithine",
-            "text": "Helps you push through fatigue on long shifts*"
+            "icon": "leaf",
+            "dose": "5 mg",
+            "name": "Menthol",
+            "text": "A cool, fresh kick in every sip"
           }
         }
       },
@@ -393,14 +394,12 @@
         "i8",
         "i9",
         "i10",
-        "i11",
-        "i12"
+        "i11"
       ],
       "settings": {
-        "title": "The 12 ingredients that",
+        "title": "The 11 ingredients that",
         "title_hl": "carry your shift",
         "sub": "Every dose shown, nothing hidden",
-        "label_note": "",
         "note": "Clock-In has 100 mg caffeine per serving, about one cup of coffee."
       }
     },
@@ -646,7 +645,7 @@
           "settings": {
             "icon": "label",
             "title": "Full doses, all on the label",
-            "text": "12 ingredients, every milligram listed. No proprietary blends hiding tiny doses behind a fancy name."
+            "text": "11 ingredients, every milligram listed. No proprietary blends hiding tiny doses behind a fancy name."
           }
         },
         "r2": {

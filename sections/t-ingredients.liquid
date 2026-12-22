@@ -1,8 +1,8 @@
 {%- assign s = section.settings -%}
-{%- comment -%} Ingredient panels (cravings / metabolism / energy), three groups. Mobile: swipe panels with tab chips; desktop: three columns. {%- endcomment -%}
-{%- assign groups = '' -%}
-{%- for block in section.blocks -%}{%- assign gk = block.settings.group | append: '||' -%}{%- unless groups contains gk -%}{%- assign groups = groups | append: gk -%}{%- endunless -%}{%- endfor -%}
-{%- assign gl = groups | split: '||' -%}
+{%- comment -%} Ingredient panels in groups, per product (the Stack gets a product switch). Mobile: swipe panels with tab chips; desktop: three columns. {%- endcomment -%}
+{%- assign prods = '' -%}
+{%- for block in section.blocks -%}{%- assign pk = block.settings.product | default: 'in' -%}{%- unless prods contains pk -%}{%- assign prods = prods | append: pk | append: ',' -%}{%- endunless -%}{%- endfor -%}
+{%- assign pl = prods | split: ',' -%}
 <section class="hsi" id="ingredients" data-hsi>
   <div class="hsi__wrap">
     <header class="hsi__hd">
@@ -10,6 +10,16 @@
       {%- if s.sub != blank -%}<p class="hsi__sub">{{ s.sub }}</p>{%- endif -%}
       {%- if s.label_note != blank -%}<p class="hsi__soon">{{ s.label_note }}</p>{%- endif -%}
     </header>
+    {%- if pl.size > 1 -%}
+    <div class="hsi__pick" role="group" aria-label="Choose a product">
+      {%- for pr in pl -%}<button type="button" class="hsi__pbtn" data-hsi-pick="{{ pr }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{% if pr == 'out' %}Clock-Out{% else %}Clock-In{% endif %}</button>{%- endfor -%}
+    </div>
+    {%- endif -%}
+    {%- for pr in pl -%}
+    {%- assign groups = '' -%}
+    {%- for block in section.blocks -%}{%- assign bp = block.settings.product | default: 'in' -%}{%- if bp == pr -%}{%- assign gk = block.settings.group | append: '||' -%}{%- unless groups contains gk -%}{%- assign groups = groups | append: gk -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
+    {%- assign gl = groups | split: '||' -%}
+    <div class="hsi__set" data-hsi-set="{{ pr }}"{% unless forloop.first %} hidden{% endunless %}>
     {%- if gl.size > 1 -%}
     <div class="hsi__tabs" role="tablist" aria-label="Ingredient groups">
       {%- for g in gl -%}<button type="button" class="hsi__tab" role="tab" data-hsi-tab="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ g }}</button>{%- endfor -%}
@@ -17,11 +27,11 @@
     {%- endif -%}
     <div class="hsi__track" data-hsi-track>
       {%- for g in gl -%}
-      {%- assign n = 0 -%}{%- for block in section.blocks -%}{%- if block.settings.group == g -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      {%- assign n = 0 -%}{%- for block in section.blocks -%}{%- assign bp = block.settings.product | default: 'in' -%}{%- if block.settings.group == g and bp == pr -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
       <div class="hsi__panel" data-hsi-panel role="group" aria-label="{{ g | escape }}">
         <div class="hsi__ptop"><h3 class="hsi__gt">{{ g }}</h3><span class="hsi__count">{{ n }} ingredients</span></div>
         <ul class="hsi__list" role="list">
-          {%- for block in section.blocks -%}{%- if block.settings.group == g -%}
+          {%- for block in section.blocks -%}{%- assign bp = block.settings.product | default: 'in' -%}{%- if block.settings.group == g and bp == pr -%}
           {%- assign b = block.settings -%}
           <li class="hsi__item" {{ block.shopify_attributes }}>
             <span class="hsi__img" aria-hidden="true">
@@ -54,20 +64,37 @@
       </div>
       {%- endfor -%}
     </div>
-    {%- if s.note != blank -%}<p class="hsi__note">{{ s.note }}</p>{%- endif -%}
+    {%- assign nt = s.note -%}{%- if pr == 'out' -%}{%- assign nt = s.note_out -%}{%- endif -%}
+    {%- if nt != blank -%}<p class="hsi__note">{{ nt }}</p>{%- endif -%}
+    </div>
+    {%- endfor -%}
   </div>
 </section>
 <script>
 (function(){
   var root=document.currentScript.previousElementSibling;if(!root||!root.hasAttribute('data-hsi'))return;
-  var track=root.querySelector('[data-hsi-track]'),tabs=[].slice.call(root.querySelectorAll('[data-hsi-tab]')),panels=[].slice.call(root.querySelectorAll('[data-hsi-panel]'));
-  if(!track||!tabs.length)return;
-  function setActive(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false')})}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){var p=panels[i];if(!p)return;track.scrollTo({left:p.offsetLeft-track.offsetLeft,behavior:'smooth'});setActive(i)})});
-  var raf;track.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var x=track.scrollLeft,best=0,d=1e9;panels.forEach(function(p,k){var dd=Math.abs(p.offsetLeft-track.offsetLeft-x);if(dd<d){d=dd;best=k}});setActive(best)})},{passive:true});
+  var sets=[].slice.call(root.querySelectorAll('[data-hsi-set]')),picks=[].slice.call(root.querySelectorAll('[data-hsi-pick]'));
+  sets.forEach(function(set){
+    var track=set.querySelector('[data-hsi-track]'),tabs=[].slice.call(set.querySelectorAll('[data-hsi-tab]')),panels=[].slice.call(set.querySelectorAll('[data-hsi-panel]'));
+    if(!track||!tabs.length)return;
+    function setActive(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false')})}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){var p=panels[i];if(!p)return;track.scrollTo({left:p.offsetLeft-panels[0].offsetLeft,behavior:'smooth'});setActive(i)})});
+    var raf;track.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var x=track.scrollLeft,best=0,d=1e9;panels.forEach(function(p,k){var dd=Math.abs(p.offsetLeft-panels[0].offsetLeft-x);if(dd<d){d=dd;best=k}});setActive(best)})},{passive:true});
+  });
+  function pick(v){
+    if(!sets.some(function(s){return s.getAttribute('data-hsi-set')===v}))return;
+    sets.forEach(function(s){s.hidden=s.getAttribute('data-hsi-set')!==v});
+    picks.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-hsi-pick')===v?'true':'false')});
+  }
+  picks.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-hsi-pick'))})});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#ingredients"]');if(!a)return;
+    e.preventDefault();var v=a.getAttribute('data-hsi-go');if(v)pick(v);
+    root.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
 })();
 </script>
 {% schema %}
-{"name":"T Ingredients","settings":[{"type":"text","id":"title","label":"Title","default":"The 12 ingredients that"},{"type":"text","id":"title_hl","label":"Highlight","default":"carry your shift"},{"type":"text","id":"sub","label":"Subline","default":"Every dose shown. Nothing hidden."},{"type":"text","id":"label_note","label":"Small line under subline"},{"type":"text","id":"note","label":"Footnote"}],
-"blocks":[{"type":"i","name":"Ingredient","settings":[{"type":"text","id":"group","label":"Group","default":"Metabolism"},{"type":"image_picker","id":"image","label":"Image (optional, replaces icon)"},{"type":"select","id":"icon","label":"Icon","default":"leaf","options":[{"value":"leaf","label":"Leaf"},{"value":"grain","label":"Grain"},{"value":"mineral","label":"Mineral"},{"value":"fruit","label":"Fruit"},{"value":"seed","label":"Seeds"},{"value":"citrus","label":"Citrus"},{"value":"flower","label":"Flower"},{"value":"pepper","label":"Pepper"},{"value":"cup","label":"Cup"},{"value":"bolt","label":"Bolt"},{"value":"drop","label":"Drop"}]},{"type":"text","id":"dose","label":"Dose","default":"500 mg"},{"type":"text","id":"name","label":"Name","default":"Ingredient"},{"type":"text","id":"text","label":"Effect","default":"What it does"}]}],"presets":[{"name":"T Ingredients"}]}
+{"name":"T Ingredients","settings":[{"type":"text","id":"title","label":"Title","default":"The ingredients that"},{"type":"text","id":"title_hl","label":"Highlight","default":"carry your shift"},{"type":"text","id":"sub","label":"Subline","default":"Every dose shown. Nothing hidden."},{"type":"text","id":"label_note","label":"Small line under subline"},{"type":"text","id":"note","label":"Footnote"},{"type":"textarea","id":"note_out","label":"Footnote Clock-Out"}],
+"blocks":[{"type":"i","name":"Ingredient","settings":[{"type":"select","id":"product","label":"Product","default":"in","options":[{"value":"in","label":"Clock-In"},{"value":"out","label":"Clock-Out"}]},{"type":"text","id":"group","label":"Group","default":"Metabolism"},{"type":"image_picker","id":"image","label":"Image (optional, replaces icon)"},{"type":"select","id":"icon","label":"Icon","default":"leaf","options":[{"value":"leaf","label":"Leaf"},{"value":"grain","label":"Grain"},{"value":"mineral","label":"Mineral"},{"value":"fruit","label":"Fruit"},{"value":"seed","label":"Seeds"},{"value":"citrus","label":"Citrus"},{"value":"flower","label":"Flower"},{"value":"pepper","label":"Pepper"},{"value":"cup","label":"Cup"},{"value":"bolt","label":"Bolt"},{"value":"drop","label":"Drop"}]},{"type":"text","id":"dose","label":"Dose","default":"500 mg"},{"type":"text","id":"name","label":"Name","default":"Ingredient"},{"type":"text","id":"text","label":"Effect","default":"What it does"}]}],"presets":[{"name":"T Ingredients"}]}
 {% endschema %}

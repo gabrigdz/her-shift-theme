@@ -666,12 +666,134 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
+    },
+    "ingredients": {
+      "type": "t-ingredients",
+      "blocks": {
+        "o1": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Fewer cravings",
+            "icon": "leaf",
+            "dose": "600 mg",
+            "name": "Trim Taste Cutting Blend",
+            "text": "Made to take the edge off snack cravings*"
+          }
+        },
+        "o2": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Fewer cravings",
+            "icon": "leaf",
+            "dose": "300 mg",
+            "name": "Yerba mate extract",
+            "text": "Helps you feel full after your meal*"
+          }
+        },
+        "o3": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Fewer cravings",
+            "icon": "seed",
+            "dose": "100 mg",
+            "name": "5-HTP",
+            "text": "Supports a calmer appetite in the evening*"
+          }
+        },
+        "o4": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Sugar cravings",
+            "icon": "flower",
+            "dose": "300 mg",
+            "name": "Berberine HCl",
+            "text": "Supports a healthy metabolism*"
+          }
+        },
+        "o5": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Sugar cravings",
+            "icon": "mineral",
+            "dose": "200 mcg",
+            "name": "Chromium picolinate",
+            "text": "Helps your body handle carbs and sugar*"
+          }
+        },
+        "o6": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Sugar cravings",
+            "icon": "grain",
+            "dose": "100 mg",
+            "name": "Cinnamon bark extract",
+            "text": "Supports you when the sweet tooth hits*"
+          }
+        },
+        "o7": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Gut comfort",
+            "icon": "grain",
+            "dose": "500 mg",
+            "name": "Fructooligosaccharides (FOS)",
+            "text": "Prebiotic fiber that feeds good gut bacteria*"
+          }
+        },
+        "o8": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Gut comfort",
+            "icon": "mineral",
+            "dose": "200 mg",
+            "name": "Magnesium (as citrate)",
+            "text": "Supports normal muscle function after a long shift*"
+          }
+        },
+        "o9": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Gut comfort",
+            "icon": "flower",
+            "dose": "50 mg",
+            "name": "Ginger extract",
+            "text": "Helps your stomach settle after a meal*"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "o7",
+        "o8",
+        "o9"
+      ],
+      "settings": {
+        "title": "The 9 ingredients that",
+        "title_hl": "close the kitchen",
+        "sub": "The amount per stick, straight from the label",
+        "note_out": "Yerba mate naturally contains caffeine. Clock-Out also contains 5-HTP and berberine: if you take antidepressants, diabetes medication or any other medicine, or if you are pregnant or nursing, ask your doctor first."
+      }
     }
   },
   "order": [
     "main",
     "proof",
     "journey",
+    "ingredients",
     "wall",
     "why",
     "stats",
