@@ -33,29 +33,16 @@ function applyGifts(c){
  var p=d.upd?api((C.routes&&C.routes.update)||'/cart/update.js',{updates:d.upd}):Promise.resolve();
  return p.then(function(){return d.add.length?api((C.routes&&C.routes.add)||'/cart/add.js',{items:d.add}):null}).then(getCart).then(function(x){x._synced=true;return x});
 }
-/* Shopify may put the discount on a shaker she buys on top instead of on the gift line. Same total, so only
-   count a gift as charged when fewer units are free than there are gifts. */
-function giftCharged(c){
- return c.items.some(function(g){if(!isGift(g)||!g.final_line_price)return false;var off=0,need=0;
-  c.items.forEach(function(it){if(it.variant_id!==g.variant_id)return;off+=it.original_line_price-it.final_line_price;if(isGift(it))need+=it.original_line_price});
-  return off<need});
-}
-/* Then show the free price on the gift line and the paid price on the line she bought. */
-function moveFree(c){
- c.items.forEach(function(g){if(!isGift(g)||!g.final_line_price)return;
-  c.items.forEach(function(it){if(isGift(it)||it.variant_id!==g.variant_id)return;var m=Math.min(g.final_line_price,it.original_line_price-it.final_line_price);it.final_line_price+=m;g.final_line_price-=m})});
-}
 function syncGifts(c){
  if(!(C.gifts&&C.gifts.length)&&!c.items.some(isGift))return c;
  return applyGifts(c).then(function(x){
   /* never charge for a gift: if the discount is off, take the gifts out again */
-  if(giftCharged(x)){giftsOff=true;return applyGifts(x)}
+  if(x.items.some(function(it){return isGift(it)&&it.final_line_price>0})){giftsOff=true;return applyGifts(x)}
   return x}).then(function(x){if(x._synced&&document.querySelector('.p-cart'))location.reload();return x}).catch(function(){return getCart()});
 }
 HS.add=add;HS.refresh=refresh;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
 function render(c){
- moveFree(c);
  var gn=0;c.items.forEach(function(it){if(isGift(it))gn+=it.quantity});var cnt=c.item_count-gn;
  $$('[data-hs-count]').forEach(function(el){el.textContent=cnt;el.setAttribute('data-n',cnt)});
  var box=$('#HsCart');if(!box)return;
@@ -65,7 +52,7 @@ function render(c){
  if(!c.item_count){list.innerHTML='';empty.hidden=false;ft.hidden=true}else{empty.hidden=true;ft.hidden=false;
   list.innerHTML=c.items.map(function(it){var cmp=it.original_line_price>it.final_line_price?'<s>'+money(it.original_line_price)+'</s>':'';var v=(it.variant_title&&it.variant_title!=='Default Title')?it.variant_title:'';var sp=it.selling_plan_allocation?it.selling_plan_allocation.selling_plan.name:'';
   var img=it.image?'<img src="'+it.image.replace(/(\.[a-z]+)(\?|$)/i,'$1$2')+(it.image.indexOf('?')>-1?'&':'?')+'width=200" alt="" loading="lazy">':'';
-  if(isGift(it))return '<li class="hs-item hs-item--gift"><span class="hs-item__img">'+img+'</span><div><span class="hs-item__t">'+esc(it.product_title)+(it.quantity>1?' &times; '+it.quantity:'')+'</span><div class="hs-item__p"><b class="hs-free">FREE</b><s>'+money(it.original_line_price)+'</s></div></div></li>';
+  if(isGift(it))return '<li class="hs-item hs-item--gift"><span class="hs-item__img">'+img+'</span><div><span class="hs-item__t">'+esc(it.product_title.replace(' (free gift)',''))+(it.quantity>1?' &times; '+it.quantity:'')+'</span><div class="hs-item__p"><b class="hs-free">FREE</b><s>'+money(it.original_line_price)+'</s></div></div></li>';
   return '<li class="hs-item"><a class="hs-item__img" href="'+it.url+'">'+img+'</a><div><div class="hs-item__top"><a class="hs-item__t" href="'+it.url+'">'+esc(it.product_title)+'</a><button class="hs-rm" data-hs-rm="'+it.key+'">'+esc(C.t.remove)+'</button></div>'+(v?'<div class="hs-item__v">'+esc(v)+'</div>':'')+(sp?'<div class="hs-item__v">'+esc(sp)+'</div>':'')+'<div class="hs-item__p">'+money(it.final_line_price)+cmp+'</div><div class="hs-qty"><button aria-label="-" data-hs-q="'+it.key+'" data-q="'+(it.quantity-1)+'">&minus;</button><span>'+it.quantity+'</span><button aria-label="+" data-hs-q="'+it.key+'" data-q="'+(it.quantity+1)+'">+</button></div></div></li>'}).join('');
   var sub=$('[data-hs-sub]',box);sub&&(sub.textContent=money(c.total_price));
   var sv=c.original_total_price-c.total_price;$$('[data-hs-cmpsave]',box).forEach(function(){});

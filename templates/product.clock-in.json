@@ -54,7 +54,7 @@
             "paid": 2,
             "gifts": false,
             "selected": true,
-            "every": 2
+            "every": 3
           }
         },
         "p5b": {
@@ -70,7 +70,7 @@
             "paid": 3,
             "gifts": false,
             "selected": false,
-            "every": 3
+            "every": 5
           }
         },
         "p1b": {
