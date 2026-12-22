@@ -2171,7 +2171,7 @@
         "type": "number",
         "id": "hs_free_ship",
         "label": "Free shipping from (USD, 0 = off)",
-        "default": 75
+        "default": 65
       },
       {
         "type": "product",
