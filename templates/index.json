@@ -96,7 +96,7 @@
         "best": "Best value",
         "cta": "Add to cart",
         "more": "Details",
-        "note": "Free shipping from $65. The 90-Day Shift Promise covers Clock-In and Clock-Out taken together."
+        "note": "Free shipping from $65. The 90-Day Shift Promise covers every product, single or as a Stack."
       }
     },
     "night": {
@@ -216,10 +216,10 @@
         "image": "shopify://shop_images/hs-apron-off.png",
         "days": 90,
         "title": "The 90-Day Shift Promise",
-        "text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Results vary.",
+        "text": "Take Clock-In, Clock-Out or both daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Results vary.",
         "s1": "Photo your scale on day 1",
-        "s2": "Take both daily for 90 days",
-        "s3": "Not down 20 lbs? Send your day-90 photo for a full refund",
+        "s2": "Take your product daily for 90 days",
+        "s3": "Not down 20 lbs? Send both photos for a full refund",
         "cta": "Start with the 12-Hour Stack",
         "cta_url": "",
         "link": "Read the full terms",
@@ -251,14 +251,14 @@
           "type": "q",
           "settings": {
             "q": "Which one should I start with?",
-            "a": "<p>Gets tired and snacky on shift? Start with Clock-In. Fine at work but raids the kitchen after? Start with Clock-Out. Want the 90-Day Shift Promise? It covers the two together, so take the 12-Hour Stack.</p>"
+            "a": "<p>Gets tired and snacky on shift? Start with Clock-In. Fine at work but raids the kitchen after? Start with Clock-Out. Want the full routine? Take the 12-Hour Stack. The 90-Day Shift Promise covers all three.</p>"
           }
         },
         "q6": {
           "type": "q",
           "settings": {
             "q": "How does the Shift Promise work?",
-            "a": "<p>Take Clock-In and Clock-Out daily for 90 days. Photograph your scale on day 1 and day 90. Not down at least 20 lbs? Send both photos and we refund your order in full, opened packs included. Results vary. <a href=\"/pages/shift-promise\">Full terms</a></p>"
+            "a": "<p>Take Clock-In, Clock-Out or both daily for 90 days. Photograph your scale on day 1 and day 90. Not down at least 20 lbs? Send both photos and we refund your order in full, opened packs included. Results vary. <a href=\"/pages/shift-promise\">Full terms</a></p>"
           }
         },
         "q2": {

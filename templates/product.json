@@ -109,7 +109,7 @@
         "promise_name": "90-Day Shift Promise",
         "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
         "stack": "",
-        "stack_text": "The Promise covers Clock-In and Clock-Out taken together.",
+        "stack_text": "The Promise covers each product on its own, or both together.",
         "stack_cta": "Get both in The 12-Hour Stack",
         "batch_pct": 89,
         "batch_text": "Current batch: [pct]% sold",

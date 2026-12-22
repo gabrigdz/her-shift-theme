@@ -107,9 +107,9 @@
         "mode_heading": "Subscribe or buy once",
         "sub_note": "Renews automatically. Minimum 2 orders, then cancel anytime.",
         "promise_name": "90-Day Shift Promise",
-        "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
+        "promise_short": "Take Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
         "stack": "the-12-hour-stack",
-        "stack_text": "The Promise covers Clock-In and Clock-Out taken together.",
+        "stack_text": "The Promise covers each product on its own, or both together.",
         "stack_cta": "Get both in The 12-Hour Stack",
         "batch_pct": 89,
         "batch_text": "Current batch: [pct]% sold",
@@ -516,7 +516,7 @@
           "settings": {
             "icon": "shield",
             "title": "The 90-Day Shift Promise",
-            "text": "Take both daily for 90 days. Not down 20 lbs? Full refund, opened packs included."
+            "text": "Take Clock-Out daily for 90 days. Not down 20 lbs? Full refund, opened packs included."
           }
         },
         "r4": {
@@ -619,7 +619,7 @@
       "settings": {
         "heading": "How to use Clock-Out",
         "sub": "",
-        "tip": "Take it every day, days off included, together with Clock-In for the 90-Day Shift Promise."
+        "tip": "Take it every day, days off included. The 90-Day Shift Promise covers Clock-Out on its own, too."
       }
     },
     "17976042790b4f2b06": {
