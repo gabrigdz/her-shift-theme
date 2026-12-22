@@ -1,0 +1,12 @@
+{%- comment -%}
+  Free gifts per Clock-In package, read by her-shift.js. Biggest package first.
+  They cost $0 through two automatic discounts in Shopify ("Free gifts: Clock-In Buy 2, Get 1 Free" / "... Buy 3, Get 2 Free").
+  Each discount only applies when ALL gifts of its package are in the cart.
+{%- endcomment -%}
+{%- assign ci = all_products['clock-in'] -%}
+{%- assign g_sh = all_products['her-shift-shaker'].variants.first -%}
+{%- assign g_sc = all_products['her-shift-pink-scrunchie'].variants.first -%}
+{%- assign g_mx = all_products['her-shift-mixer'].variants.first -%}
+{%- assign v5 = nil -%}{%- assign v3 = nil -%}
+{%- for v in ci.variants -%}{%- if v.title contains '5-Month' -%}{%- assign v5 = v -%}{%- elsif v.title contains '3-Month' -%}{%- assign v3 = v -%}{%- endif -%}{%- endfor -%}
+[{%- if v5 and g_sh.available and g_sc.available and g_mx.available -%}{"v":{{ v5.id }},"g":[{{ g_sh.id }},{{ g_sc.id }},{{ g_mx.id }}]}{%- if v3 -%},{%- endif -%}{%- endif -%}{%- if v3 and g_sh.available and g_sc.available -%}{"v":{{ v3.id }},"g":[{{ g_sh.id }},{{ g_sc.id }}]}{%- endif -%}]

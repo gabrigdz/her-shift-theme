@@ -23,8 +23,9 @@
 {{ 'hs-v13.css' | asset_url | stylesheet_tag }}
 {{ 'hs-v14-story.css' | asset_url | stylesheet_tag }}
 {{ 'hs-v16.css' | asset_url | stylesheet_tag }}
+{%- if template.name == 'product' and template.suffix == 'clock-in' -%}{{ 'hs-v20-packs.css' | asset_url | stylesheet_tag }}{%- endif -%}
 <script>document.documentElement.className+=' v-js';</script>
-<script>window.HS_CFG={moneyFormat:{{ shop.money_format | json }},freeShip:{{ settings.hs_free_ship | default: 0 | json }},routes:{add:"{{ routes.cart_add_url }}.js",change:"{{ routes.cart_change_url }}.js",cart:"{{ routes.cart_url }}.js"},t:{add:"Add to cart",added:"Added",soldout:"Sold out",unavailable:"Unavailable",remove:"Remove",checkout:"Checkout",perDay:"/day",save:"Total savings [x] ([p]%)",shipAway:"You're [x] away from free shipping",shipDone:"Free shipping unlocked"}};</script>
+<script>window.HS_CFG={gifts:{% render 'hs-gifts-cfg' %},moneyFormat:{{ shop.money_format | json }},freeShip:{{ settings.hs_free_ship | default: 0 | json }},routes:{add:"{{ routes.cart_add_url }}.js",change:"{{ routes.cart_change_url }}.js",cart:"{{ routes.cart_url }}.js",update:"{{ routes.cart_update_url }}.js"},t:{add:"Add to cart",added:"Added",soldout:"Sold out",unavailable:"Unavailable",remove:"Remove",checkout:"Checkout",perDay:"/day",save:"Total savings [x] ([p]%)",shipAway:"You're [x] away from free shipping",shipDone:"Free shipping unlocked"}};</script>
 <script src="{{ 'her-shift.js' | asset_url }}" defer></script>
 <script src="{{ 'her-shift-tn.js' | asset_url }}" defer></script>
 {%- if template.name == 'index' -%}
