@@ -638,7 +638,7 @@
         "u0": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-meal.png",
+            "image": "shopify://shop_images/hs-howto-clock-out-1.jpg",
             "ph": "Photo coming soon",
             "title": "Eat your post-shift meal",
             "text": "Have your normal meal after work. No special diet needed."
@@ -647,7 +647,7 @@
         "u1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-kitchen-after-shift.png",
+            "image": "shopify://shop_images/hs-howto-clock-out-2.jpg",
             "ph": "Photo coming soon",
             "title": "Take one serving of Clock-Out",
             "text": "Right after the meal, add one stick to your shaker. Less water tastes stronger, more is lighter. We recommend filling the whole shaker."
@@ -656,7 +656,7 @@
         "u2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-mom-sofa.png",
+            "image": "shopify://shop_images/hs-howto-clock-out-3.jpg",
             "ph": "Photo coming soon",
             "title": "Skip the snack spiral",
             "text": "Cravings stay quiet, so the calories your shift burned stay burned."
