@@ -12,12 +12,39 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeD()});
 /* cart */
 function api(url,body){return fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','Accept':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
 function add(items){return api((C.routes&&C.routes.add)||'/cart/add.js',{items:items}).then(function(){return refresh(true)})}
-function change(key,q){return api((C.routes&&C.routes.change)||'/cart/change.js',{id:key,quantity:q}).then(render)}
-function refresh(open){return api((C.routes&&C.routes.cart)||'/cart.js').then(function(c){render(c);if(open)openD('HsCart');return c})}
+function change(key,q){return api((C.routes&&C.routes.change)||'/cart/change.js',{id:key,quantity:q}).then(syncGifts).then(function(c){render(c);return c})}
+function getCart(){return api((C.routes&&C.routes.cart)||'/cart.js')}
+function refresh(open){return getCart().then(syncGifts).then(function(c){render(c);if(open)openD('HsCart');return c})}
+/* Free gifts of the Clock-In packages (HS_CFG.gifts, biggest package first). Keeps the gift lines equal to the
+   package in the cart. The $0 price comes from an automatic Shopify discount. Two different packages in one cart
+   get the gifts of the bigger one, because Shopify applies only one of the two discounts then. */
+function isGift(it){return !!(it.properties&&it.properties._gift)}
+var giftsOff=false;
+function giftDiff(c){
+ var want={};
+ if(!giftsOff)(C.gifts||[]).some(function(p){var q=0;c.items.forEach(function(it){if(!isGift(it)&&it.variant_id===p.v)q+=it.quantity});if(!q)return false;p.g.forEach(function(id){want[id]=q});return true});
+ var upd={},n=0;
+ c.items.forEach(function(it){if(!isGift(it))return;var w=want[it.variant_id]||0;delete want[it.variant_id];if(it.quantity!==w){upd[it.key]=w;n++}});
+ var add=Object.keys(want).map(function(id){return{id:parseInt(id,10),quantity:want[id],properties:{_gift:'1'}}});
+ return{upd:n?upd:null,add:add};
+}
+function applyGifts(c){
+ var d=giftDiff(c);if(!d.upd&&!d.add.length)return Promise.resolve(c);
+ var p=d.upd?api((C.routes&&C.routes.update)||'/cart/update.js',{updates:d.upd}):Promise.resolve();
+ return p.then(function(){return d.add.length?api((C.routes&&C.routes.add)||'/cart/add.js',{items:d.add}):null}).then(getCart).then(function(x){x._synced=true;return x});
+}
+function syncGifts(c){
+ if(!(C.gifts&&C.gifts.length)&&!c.items.some(isGift))return c;
+ return applyGifts(c).then(function(x){
+  /* never charge for a gift: if the discount is off, take the gifts out again */
+  if(x.items.some(function(it){return isGift(it)&&it.final_line_price>0})){giftsOff=true;return applyGifts(x)}
+  return x}).then(function(x){if(x._synced&&document.querySelector('.p-cart'))location.reload();return x}).catch(function(){return getCart()});
+}
 HS.add=add;HS.refresh=refresh;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
 function render(c){
- $$('[data-hs-count]').forEach(function(el){el.textContent=c.item_count;el.setAttribute('data-n',c.item_count)});
+ var gn=0;c.items.forEach(function(it){if(isGift(it))gn+=it.quantity});var cnt=c.item_count-gn;
+ $$('[data-hs-count]').forEach(function(el){el.textContent=cnt;el.setAttribute('data-n',cnt)});
  var box=$('#HsCart');if(!box)return;
  var list=$('[data-hs-items]',box),empty=$('[data-hs-empty]',box),ft=$('[data-hs-ft]',box);
  var thr=parseInt(C.freeShip||0,10)*100;var bar=$('[data-hs-shipbar]',box),msg=$('[data-hs-shipmsg]',box);
@@ -25,6 +52,7 @@ function render(c){
  if(!c.item_count){list.innerHTML='';empty.hidden=false;ft.hidden=true}else{empty.hidden=true;ft.hidden=false;
   list.innerHTML=c.items.map(function(it){var cmp=it.original_line_price>it.final_line_price?'<s>'+money(it.original_line_price)+'</s>':'';var v=(it.variant_title&&it.variant_title!=='Default Title')?it.variant_title:'';var sp=it.selling_plan_allocation?it.selling_plan_allocation.selling_plan.name:'';
   var img=it.image?'<img src="'+it.image.replace(/(\.[a-z]+)(\?|$)/i,'$1$2')+(it.image.indexOf('?')>-1?'&':'?')+'width=200" alt="" loading="lazy">':'';
+  if(isGift(it))return '<li class="hs-item hs-item--gift"><span class="hs-item__img">'+img+'</span><div><span class="hs-item__t">'+esc(it.product_title)+(it.quantity>1?' &times; '+it.quantity:'')+'</span><div class="hs-item__p"><b class="hs-free">FREE</b><s>'+money(it.original_line_price)+'</s></div></div></li>';
   return '<li class="hs-item"><a class="hs-item__img" href="'+it.url+'">'+img+'</a><div><div class="hs-item__top"><a class="hs-item__t" href="'+it.url+'">'+esc(it.product_title)+'</a><button class="hs-rm" data-hs-rm="'+it.key+'">'+esc(C.t.remove)+'</button></div>'+(v?'<div class="hs-item__v">'+esc(v)+'</div>':'')+(sp?'<div class="hs-item__v">'+esc(sp)+'</div>':'')+'<div class="hs-item__p">'+money(it.final_line_price)+cmp+'</div><div class="hs-qty"><button aria-label="-" data-hs-q="'+it.key+'" data-q="'+(it.quantity-1)+'">&minus;</button><span>'+it.quantity+'</span><button aria-label="+" data-hs-q="'+it.key+'" data-q="'+(it.quantity+1)+'">+</button></div></div></li>'}).join('');
   var sub=$('[data-hs-sub]',box);sub&&(sub.textContent=money(c.total_price));
   var sv=c.original_total_price-c.total_price;$$('[data-hs-cmpsave]',box).forEach(function(){});

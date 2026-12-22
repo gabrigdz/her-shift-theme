@@ -1,0 +1,74 @@
+{%- comment -%}
+  Package cards for the buy box (Buy 2 Get 1 Free, Buy 3 Get 2 Free, 1 box).
+  Render: {% render 'hs-packs', section: section, p: product, plan_idx: plan_idx, ship_min: ship_min, has_sp: has_sp %}
+  One card per "plan" block with a "boxes" number. The script in t-main-product.liquid reads the data-* attributes
+  and updates prices. The gifts shown here are added to the cart by her-shift.js (HS_CFG.gifts, see hs-gifts-cfg).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- capture star -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z" fill="currentColor"/></svg>{%- endcapture -%}
+<div class="pd-bundles pk-list" role="radiogroup" aria-labelledby="PdPlans-{{ section.id }}">
+{%- for block in section.blocks -%}{%- if block.type == 'plan' -%}
+  {%- assign b = block.settings -%}
+  {%- assign pv = nil -%}
+  {%- for v in p.variants -%}{%- if v.options[plan_idx] contains b.value -%}{%- assign pv = v -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- if pv -%}
+  {%- assign n = b.boxes | at_least: 1 -%}{%- assign paid = b.paid | default: n -%}{%- assign d = b.days | at_least: 1 -%}
+  {%- assign pr = pv.price -%}{%- assign cmp = pv.compare_at_price | default: 0 -%}
+  {%- assign off = 0 -%}{%- if cmp > pr -%}{%- assign off = cmp | minus: pr | times: 100.0 | divided_by: cmp | round -%}{%- endif -%}
+  {%- assign sv = cmp | minus: pr | at_least: 0 -%}
+  {%- assign ship = false -%}{%- if ship_min > 0 and pr >= ship_min -%}{%- assign ship = true -%}{%- endif -%}
+  {%- assign sp_id = '' -%}{%- assign sp_pr = '' -%}
+  {%- if has_sp and pv.selling_plan_allocations.size > 0 -%}{%- assign sp_id = pv.selling_plan_allocations[0].selling_plan.id -%}{%- assign sp_pr = pv.selling_plan_allocations[0].price -%}{%- endif -%}
+  {%- assign key = n | append: '' -%}
+  {%- assign gn = 0 -%}{%- if ship -%}{%- assign gn = 1 -%}{%- endif -%}
+  {%- for gb in section.blocks -%}{%- if gb.type == 'gift' -%}{%- assign gf = gb.settings.packs | split: ',' -%}{%- if gf contains key -%}{%- assign gn = gn | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+  <label class="pd-b pd-plan pk pk--{{ n }}{% if b.selected %} is-on hs-shine{% endif %}" data-pd-plan data-v="{{ pv.id }}" data-price="{{ pr }}" data-cmp="{{ cmp }}" data-avail="{% if pv.available %}1{% else %}0{% endif %}" data-sp="{{ sp_id }}" data-spp="{{ sp_pr }}" data-mo="{{ n }}" data-d="{{ d }}" data-label="{{ b.title | escape }}" {{ block.shopify_attributes }}>
+    <input type="radio" class="pd-b__in" name="pd-plan-{{ section.id }}" value="{{ pv.id }}" {% if b.selected %}checked{% endif %}>
+    {%- if b.badge != blank -%}<span class="pk__badge">{{ b.badge }}</span>{%- endif -%}
+    <span class="pk__burst" data-pd-off{% if off == 0 %} hidden{% endif %}>{{ off }}% OFF</span>
+    <span class="pk__main">
+      <span class="pk__head">
+        <span class="pd-rad" aria-hidden="true"></span>
+        <strong class="pk__t">{{ b.title }}</strong>
+      </span>
+      <span class="pk__row">
+        <span class="pk__boxes" aria-hidden="true">
+          {%- assign pk_img = s.pack_img | default: p.featured_image -%}
+          {%- if pk_img -%}{%- for i in (1..n) -%}<span class="pk__box{% if i > paid %} pk__box--free{% endif %}">{{ pk_img | image_url: width: 240 | image_tag: alt: '', loading: 'lazy' }}{%- if i > paid -%}<i>FREE</i>{%- endif -%}</span>{%- endfor -%}{%- endif -%}
+        </span>
+        <span class="pk__price"><b data-pd-pr>{{ pr | money_without_trailing_zeros }}</b><s data-pd-ref{% unless cmp > pr %} hidden{% endunless %}>{{ cmp | money_without_trailing_zeros }}</s></span>
+      </span>
+      <span class="pk__facts">
+        <span class="pk__save" data-pd-save{% if sv == 0 %} hidden{% endif %}>You save {{ sv | money_without_trailing_zeros }}</span>
+        <span class="pk__per">{% if n > 1 %}<b data-pd-pm data-suf=" per box">{{ pr | times: 1.0 | divided_by: n | round | money_without_trailing_zeros }} per box</b> · {% endif %}{{ d }} days{% if b.sub_t != blank %} · {{ b.sub_t }}{% endif %}</span>
+      </span>
+    </span>
+    {%- if gn > 0 -%}
+    <span class="pk__gifts">
+      <span class="pk__gh">{{ star }}<span>{% if gn == 1 %}Free gift{% else %}{{ gn }} free gifts{% endif %}<em> included</em></span>{{ star }}</span>
+      <span class="pk__gl">
+        {%- for gb in section.blocks -%}{%- if gb.type == 'gift' -%}{%- assign gs = gb.settings -%}{%- assign gf = gs.packs | split: ',' -%}{%- if gf contains key -%}
+        <span class="pk-g pk-g--{{ gs.kind }}" {{ gb.shopify_attributes }}>
+          <span class="pk-g__m" aria-hidden="true">
+            {%- if gs.kind == 'pdf' -%}<span class="pk-pdf"><em>90</em><small>DAY PLAN</small></span>
+            {%- elsif gs.kind == 'credit' -%}<span class="pk-credit"><em>$10</em><small>CREDIT</small></span>
+            {%- elsif gs.image -%}{{ gs.image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+          </span>
+          <span class="pk-g__t">{{ gs.title }}</span>
+          <span class="pk-g__p">{%- if gs.product.price > 0 -%}<s>{{ gs.product.price | money_without_trailing_zeros }}</s> {% endif -%}<b>FREE</b></span>
+        </span>
+        {%- endif -%}{%- endif -%}{%- endfor -%}
+        {%- if ship -%}
+        <span class="pk-g pk-g--ship">
+          <span class="pk-g__m" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M3 9a4 4 0 0 1 4-4h31v30H7a4 4 0 0 1-4-4z" fill="#FF2D87"/><path d="M38 14h11.5a4 4 0 0 1 3.2 1.6l7.5 10a4 4 0 0 1 .8 2.4v3a4 4 0 0 1-4 4H38z" fill="#C8005F"/><path d="M43 18h6l5 7.5H43z" fill="#fff"/><path d="M8 11h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="16" cy="37" r="6.5" fill="#111"/><circle cx="16" cy="37" r="2.5" fill="#fff"/><circle cx="48" cy="37" r="6.5" fill="#111"/><circle cx="48" cy="37" r="2.5" fill="#fff"/></svg></span>
+          <span class="pk-g__t">Shipping</span>
+          <span class="pk-g__p"><b>FREE</b></span>
+        </span>
+        {%- endif -%}
+      </span>
+    </span>
+    {%- endif -%}
+  </label>
+  {%- endif -%}
+{%- endif -%}{%- endfor -%}
+</div>

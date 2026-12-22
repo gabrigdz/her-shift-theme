@@ -221,3 +221,10 @@ html.is-scrolling main{pointer-events:none}
 .t--product .pd-bens__i{width:26px;height:26px}
 .t--product .pd-bens__i svg{width:16px;height:16px}
 }
+
+/* free gift lines in the cart drawer */
+.hs-item--gift{grid-template-columns:56px 1fr;align-items:center;padding:10px 0}
+.hs-item--gift .hs-item__img{width:56px;height:56px}
+.hs-item--gift .hs-item__p{display:flex;align-items:center;gap:8px}
+.hs-item--gift .hs-item__p s{margin:0}
+.hs-free{padding:2px 8px;border-radius:6px;background:#FFD21F;color:#111;font:800 13px/18px var(--fb)}

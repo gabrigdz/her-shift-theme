@@ -17,11 +17,15 @@
           <a class="p-line__t" href="{{ item.url }}">{{ item.product.title }}</a>
           {%- unless item.product.has_only_default_variant -%}<p class="p-line__v">{{ item.variant.title }}</p>{%- endunless -%}
           {%- if item.selling_plan_allocation -%}<p class="p-line__v">{{ item.selling_plan_allocation.selling_plan.name }}</p>{%- endif -%}
+          {%- if item.properties._gift -%}
+          <input type="hidden" name="updates[]" value="{{ item.quantity }}"><p class="p-line__v"><b>Free gift</b>{% if item.quantity > 1 %} × {{ item.quantity }}{% endif %}</p>
+          {%- else -%}
           <div class="p-qty">
             <label class="t-skip" for="Q-{{ forloop.index }}">Quantity</label>
             <input id="Q-{{ forloop.index }}" type="number" inputmode="numeric" name="updates[]" value="{{ item.quantity }}" min="0" onchange="this.form.submit()">
             <a class="p-line__rm" href="{{ item.url_to_remove }}">Remove<span class="v-vh"> {{ item.product.title }}</span></a>
           </div>
+          {%- endif -%}
         </div>
         <span class="h-price">{{ item.final_line_price | money }}{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}</span>
       </div>
