@@ -1,11 +1,12 @@
 {%- comment -%}
   Free gifts per Clock-In / Clock-Out package, read by her-shift.js. Biggest package first. "v": variant ids of that package.
   They cost $0 through two automatic discounts in Shopify ("Free gifts: Buy 2, Get 1 Free" / "Free gifts: Buy 3, Get 2 Free").
+  The gifts are their own unlisted products ("... (free gift)"), so a shaker she buys on top never takes the discount of a gift.
   Each discount only applies when ALL gifts of its package are in the cart.
 {%- endcomment -%}
-{%- assign g_sh = all_products['her-shift-shaker'].variants.first -%}
-{%- assign g_sc = all_products['her-shift-pink-scrunchie'].variants.first -%}
-{%- assign g_mx = all_products['her-shift-mixer'].variants.first -%}
+{%- assign g_sh = all_products['her-shift-shaker-free-gift'].variants.first -%}
+{%- assign g_sc = all_products['her-shift-pink-scrunchie-free-gift'].variants.first -%}
+{%- assign g_mx = all_products['her-shift-mixer-free-gift'].variants.first -%}
 {%- assign v5 = '' -%}{%- assign v3 = '' -%}
 {%- assign hs = 'clock-in,clock-out' | split: ',' -%}
 {%- for h in hs -%}
