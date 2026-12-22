@@ -105,7 +105,7 @@
         "s1": {
           "type": "s",
           "settings": {
-            "image": "shopify://shop_images/hs-laces.png",
+            "image": "shopify://shop_images/hs-day-1-clock-in.jpg",
             "time": "6:45 AM",
             "title": "Clock in",
             "text": "Take Clock-In before you head out. Steady energy for the long haul.*"
@@ -114,16 +114,16 @@
         "s2": {
           "type": "s",
           "settings": {
-            "image": "shopify://shop_images/hs-break.png",
+            "image": "shopify://shop_images/hs-day-2-hour-eight.jpg",
             "time": "3:00 PM",
             "title": "Hour eight",
-            "text": "The vending machine calls. You walk past it and grab your water."
+            "text": "The vending machine calls. You walk past it and grab your shaker."
           }
         },
         "s3": {
           "type": "s",
           "settings": {
-            "image": "shopify://shop_images/hs-meal.png",
+            "image": "shopify://shop_images/hs-day-3-clock-out.jpg",
             "time": "7:45 PM",
             "title": "Meal, then Clock-Out",
             "text": "Eat your meal at home, then take Clock-Out. The snack attack doesn't get a chance.*"
@@ -132,7 +132,7 @@
         "s4": {
           "type": "s",
           "settings": {
-            "image": "shopify://shop_images/hs-goal-cravings.png",
+            "image": "shopify://shop_images/hs-day-4-bed.jpg",
             "time": "10:00 PM",
             "title": "Bed, no snack run",
             "text": "The fridge stays closed. You did it again."
@@ -229,7 +229,7 @@
     "founder": {
       "type": "v-founder",
       "settings": {
-        "image": "shopify://shop_images/hs-mom-sofa.png",
+        "image": "shopify://shop_images/hs-founders-gabriel-kristina.jpg",
         "kicker": "Why Her Shift exists",
         "title": "It started with my mom",
         "text": "She worked long days and came home with nothing left for herself. She wasn't happy with her body, and nothing she tried was made for a life like hers. So we built it, together with a manufacturer, for every woman who gives her whole day away.",
