@@ -105,7 +105,7 @@
         "plan_heading": "Choose your plan",
         "gifts_line": "Your free gifts",
         "mode_heading": "Subscribe or buy once",
-        "sub_note": "Delivered on your plan's schedule. Skip, pause or cancel anytime.",
+        "sub_note": "Renews automatically. Minimum 2 orders, then cancel anytime.",
         "promise_name": "90-Day Shift Promise",
         "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
         "stack": "",
@@ -271,7 +271,8 @@
             "icon": "fruit",
             "dose": "50 mg",
             "name": "African mango extract",
-            "text": "Supports a steadier appetite*"
+            "text": "Supports a steadier appetite*",
+            "photo": "hs-ing-african-mango.webp"
           }
         },
         "i2": {
@@ -282,7 +283,8 @@
             "icon": "fruit",
             "dose": "50 mg",
             "name": "Garcinia cambogia",
-            "text": "Helps you feel satisfied with less*"
+            "text": "Helps you feel satisfied with less*",
+            "photo": "hs-ing-garcinia.webp"
           }
         },
         "i3": {
@@ -293,7 +295,8 @@
             "icon": "drop",
             "dose": "500 mg",
             "name": "Acetyl L-carnitine",
-            "text": "Helps your body use fat for energy*"
+            "text": "Helps your body use fat for energy*",
+            "photo": "hs-ing-carnitine.webp"
           }
         },
         "i4": {
@@ -304,7 +307,8 @@
             "icon": "leaf",
             "dose": "50 mg",
             "name": "Green tea leaf extract",
-            "text": "Supports your metabolism on shift*"
+            "text": "Supports your metabolism on shift*",
+            "photo": "hs-ing-green-tea.webp"
           }
         },
         "i5": {
@@ -315,7 +319,8 @@
             "icon": "flower",
             "dose": "50 mg",
             "name": "Dandelion root extract",
-            "text": "Helps with bloating and water weight*"
+            "text": "Helps with bloating and water weight*",
+            "photo": "hs-ing-dandelion.webp"
           }
         },
         "i6": {
@@ -326,7 +331,8 @@
             "icon": "citrus",
             "dose": "30 mg",
             "name": "Synephrine",
-            "text": "Supports calorie burn and daily energy*"
+            "text": "Supports calorie burn and daily energy*",
+            "photo": "hs-ing-synephrine.webp"
           }
         },
         "i7": {
@@ -337,7 +343,8 @@
             "icon": "pepper",
             "dose": "5 mg",
             "name": "Piperine",
-            "text": "Black pepper extract that helps you absorb the rest*"
+            "text": "Black pepper extract that helps you absorb the rest*",
+            "photo": "hs-ing-piperine.webp"
           }
         },
         "i8": {
@@ -348,7 +355,8 @@
             "icon": "bolt",
             "dose": "500 mg",
             "name": "Ornithine",
-            "text": "Helps you push through fatigue on long shifts*"
+            "text": "Helps you push through fatigue on long shifts*",
+            "photo": "hs-ing-ornithine.webp"
           }
         },
         "i9": {
@@ -359,7 +367,8 @@
             "icon": "cup",
             "dose": "100 mg",
             "name": "Caffeine",
-            "text": "Wake-up energy and focus for early starts*"
+            "text": "Wake-up energy and focus for early starts*",
+            "photo": "hs-ing-caffeine.webp"
           }
         },
         "i10": {
@@ -370,7 +379,8 @@
             "icon": "leaf",
             "dose": "100 mg",
             "name": "L-theanine",
-            "text": "Smooths out the caffeine, so no jitters*"
+            "text": "Smooths out the caffeine, so no jitters*",
+            "photo": "hs-ing-l-theanine.webp"
           }
         },
         "i11": {
@@ -381,7 +391,8 @@
             "icon": "leaf",
             "dose": "5 mg",
             "name": "Menthol",
-            "text": "A cool, fresh kick in every sip"
+            "text": "A cool, fresh kick in every sip",
+            "photo": "hs-ing-menthol.webp"
           }
         },
         "o1": {
@@ -392,7 +403,8 @@
             "icon": "leaf",
             "dose": "600 mg",
             "name": "Trim Taste Cutting Blend",
-            "text": "Made to take the edge off snack cravings*"
+            "text": "Made to take the edge off snack cravings*",
+            "photo": "hs-ing-trim-taste.webp"
           }
         },
         "o2": {
@@ -403,7 +415,8 @@
             "icon": "leaf",
             "dose": "300 mg",
             "name": "Yerba mate extract",
-            "text": "Helps you feel full after your meal*"
+            "text": "Helps you feel full after your meal*",
+            "photo": "hs-ing-yerba-mate.webp"
           }
         },
         "o3": {
@@ -414,7 +427,8 @@
             "icon": "seed",
             "dose": "100 mg",
             "name": "5-HTP",
-            "text": "Supports a calmer appetite in the evening*"
+            "text": "Supports a calmer appetite in the evening*",
+            "photo": "hs-ing-5-htp.webp"
           }
         },
         "o4": {
@@ -425,7 +439,8 @@
             "icon": "flower",
             "dose": "300 mg",
             "name": "Berberine HCl",
-            "text": "Supports a healthy metabolism*"
+            "text": "Supports a healthy metabolism*",
+            "photo": "hs-ing-berberine.webp"
           }
         },
         "o5": {
@@ -436,7 +451,8 @@
             "icon": "mineral",
             "dose": "200 mcg",
             "name": "Chromium picolinate",
-            "text": "Helps your body handle carbs and sugar*"
+            "text": "Helps your body handle carbs and sugar*",
+            "photo": "hs-ing-chromium.webp"
           }
         },
         "o6": {
@@ -447,7 +463,8 @@
             "icon": "grain",
             "dose": "100 mg",
             "name": "Cinnamon bark extract",
-            "text": "Supports you when the sweet tooth hits*"
+            "text": "Supports you when the sweet tooth hits*",
+            "photo": "hs-ing-cinnamon.webp"
           }
         },
         "o7": {
@@ -458,7 +475,8 @@
             "icon": "grain",
             "dose": "500 mg",
             "name": "Fructooligosaccharides (FOS)",
-            "text": "Prebiotic fiber that feeds good gut bacteria*"
+            "text": "Prebiotic fiber that feeds good gut bacteria*",
+            "photo": "hs-ing-fos.webp"
           }
         },
         "o8": {
@@ -469,7 +487,8 @@
             "icon": "mineral",
             "dose": "200 mg",
             "name": "Magnesium (as citrate)",
-            "text": "Supports normal muscle function after a long shift*"
+            "text": "Supports normal muscle function after a long shift*",
+            "photo": "hs-ing-magnesium.webp"
           }
         },
         "o9": {
@@ -480,7 +499,8 @@
             "icon": "flower",
             "dose": "50 mg",
             "name": "Ginger extract",
-            "text": "Helps your stomach settle after a meal*"
+            "text": "Helps your stomach settle after a meal*",
+            "photo": "hs-ing-ginger.webp"
           }
         }
       },
