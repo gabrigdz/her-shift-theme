@@ -48,3 +48,11 @@
 
 .t main .hsi__note{max-width:720px;margin:24px auto 0;text-align:center;font:400 14px/20px var(--fb);color:var(--i-mute)}
 @media(max-width:374px){.hsi__tab{padding:8px;font-size:13px}}
+
+/* product switch (Stack) */
+.hsi{scroll-margin-top:72px}
+.hsi__set[hidden]{display:none}
+.hsi__pick{display:flex;width:fit-content;gap:4px;margin:0 auto 16px;padding:4px;border-radius:999px;background:#fff}
+.hsi__pbtn{min-height:44px;padding:8px 24px;border:0;border-radius:999px;background:transparent;font:700 16px/24px var(--fb);color:var(--i-ink);cursor:pointer;transition:background .2s var(--i-e),color .2s var(--i-e)}
+.hsi__pbtn[aria-pressed="true"]{background:var(--i-ink);color:#fff}
+.hsi__pbtn:focus-visible{outline:2px solid var(--i-ink);outline-offset:2px}

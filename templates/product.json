@@ -266,86 +266,73 @@
         "i1": {
           "type": "i",
           "settings": {
-            "group": "Fewer cravings",
-            "icon": "grain",
-            "dose": "5 g",
-            "name": "Resistant dextrin (fiber)",
-            "text": "Fiber that helps you stay full between breaks*"
+            "product": "in",
+            "group": "Cravings & bloat",
+            "icon": "fruit",
+            "dose": "50 mg",
+            "name": "African mango extract",
+            "text": "Supports a steadier appetite*"
           }
         },
         "i2": {
           "type": "i",
           "settings": {
-            "group": "Fewer cravings",
-            "icon": "leaf",
-            "dose": "250 mg",
-            "name": "Gymnema sylvestre",
-            "text": "Helps take the edge off sugar cravings*"
+            "product": "in",
+            "group": "Cravings & bloat",
+            "icon": "fruit",
+            "dose": "50 mg",
+            "name": "Garcinia cambogia",
+            "text": "Helps you feel satisfied with less*"
           }
         },
         "i3": {
           "type": "i",
           "settings": {
-            "group": "Fewer cravings",
-            "icon": "mineral",
-            "dose": "36 mcg",
-            "name": "Chromium",
-            "text": "Helps curb cravings and afternoon energy dips*"
+            "product": "in",
+            "group": "Metabolism",
+            "icon": "drop",
+            "dose": "500 mg",
+            "name": "Acetyl L-carnitine",
+            "text": "Helps your body use fat for energy*"
           }
         },
         "i4": {
           "type": "i",
           "settings": {
-            "group": "Fewer cravings",
-            "icon": "fruit",
-            "dose": "300 mg",
-            "name": "African mango extract",
-            "text": "Supports a steadier appetite and steadier energy*"
+            "product": "in",
+            "group": "Metabolism",
+            "icon": "leaf",
+            "dose": "50 mg",
+            "name": "Green tea leaf extract",
+            "text": "Supports your metabolism on shift*"
           }
         },
         "i5": {
           "type": "i",
           "settings": {
-            "group": "Metabolism",
-            "icon": "leaf",
-            "dose": "500 mg",
-            "name": "Green tea leaf extract",
-            "text": "Helps your body use stored fat for fuel*"
-          }
-        },
-        "i6": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "seed",
-            "dose": "40 mg",
-            "name": "Grains of paradise",
-            "text": "Supports calorie burn through the day*"
-          }
-        },
-        "i7": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
-            "icon": "citrus",
-            "dose": "30 mg",
-            "name": "Synephrine",
-            "text": "Supports your metabolism and daily energy*"
-          }
-        },
-        "i8": {
-          "type": "i",
-          "settings": {
-            "group": "Metabolism",
+            "product": "in",
+            "group": "Cravings & bloat",
             "icon": "flower",
             "dose": "50 mg",
             "name": "Dandelion root extract",
             "text": "Helps with bloating and water weight*"
           }
         },
-        "i9": {
+        "i6": {
           "type": "i",
           "settings": {
+            "product": "in",
+            "group": "Metabolism",
+            "icon": "citrus",
+            "dose": "30 mg",
+            "name": "Synephrine",
+            "text": "Supports calorie burn and daily energy*"
+          }
+        },
+        "i7": {
+          "type": "i",
+          "settings": {
+            "product": "in",
             "group": "Metabolism",
             "icon": "pepper",
             "dose": "5 mg",
@@ -353,9 +340,21 @@
             "text": "Black pepper extract that helps you absorb the rest*"
           }
         },
-        "i10": {
+        "i8": {
           "type": "i",
           "settings": {
+            "product": "in",
+            "group": "Clean energy",
+            "icon": "bolt",
+            "dose": "500 mg",
+            "name": "Ornithine",
+            "text": "Helps you push through fatigue on long shifts*"
+          }
+        },
+        "i9": {
+          "type": "i",
+          "settings": {
+            "product": "in",
             "group": "Clean energy",
             "icon": "cup",
             "dose": "100 mg",
@@ -363,9 +362,10 @@
             "text": "Wake-up energy and focus for early starts*"
           }
         },
-        "i11": {
+        "i10": {
           "type": "i",
           "settings": {
+            "product": "in",
             "group": "Clean energy",
             "icon": "leaf",
             "dose": "100 mg",
@@ -373,14 +373,114 @@
             "text": "Smooths out the caffeine, so no jitters*"
           }
         },
-        "i12": {
+        "i11": {
           "type": "i",
           "settings": {
+            "product": "in",
             "group": "Clean energy",
-            "icon": "bolt",
+            "icon": "leaf",
+            "dose": "5 mg",
+            "name": "Menthol",
+            "text": "A cool, fresh kick in every sip"
+          }
+        },
+        "o1": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Fewer cravings",
+            "icon": "leaf",
+            "dose": "600 mg",
+            "name": "Trim Taste Cutting Blend",
+            "text": "Made to take the edge off snack cravings*"
+          }
+        },
+        "o2": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Fewer cravings",
+            "icon": "leaf",
+            "dose": "300 mg",
+            "name": "Yerba mate extract",
+            "text": "Helps you feel full after your meal*"
+          }
+        },
+        "o3": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Fewer cravings",
+            "icon": "seed",
+            "dose": "100 mg",
+            "name": "5-HTP",
+            "text": "Supports a calmer appetite in the evening*"
+          }
+        },
+        "o4": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Sugar cravings",
+            "icon": "flower",
+            "dose": "300 mg",
+            "name": "Berberine HCl",
+            "text": "Supports a healthy metabolism*"
+          }
+        },
+        "o5": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Sugar cravings",
+            "icon": "mineral",
+            "dose": "200 mcg",
+            "name": "Chromium picolinate",
+            "text": "Helps your body handle carbs and sugar*"
+          }
+        },
+        "o6": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Sugar cravings",
+            "icon": "grain",
+            "dose": "100 mg",
+            "name": "Cinnamon bark extract",
+            "text": "Supports you when the sweet tooth hits*"
+          }
+        },
+        "o7": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Gut comfort",
+            "icon": "grain",
             "dose": "500 mg",
-            "name": "Ornithine",
-            "text": "Helps you push through fatigue on long shifts*"
+            "name": "Fructooligosaccharides (FOS)",
+            "text": "Prebiotic fiber that feeds good gut bacteria*"
+          }
+        },
+        "o8": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Gut comfort",
+            "icon": "mineral",
+            "dose": "200 mg",
+            "name": "Magnesium (as citrate)",
+            "text": "Supports normal muscle function after a long shift*"
+          }
+        },
+        "o9": {
+          "type": "i",
+          "settings": {
+            "product": "out",
+            "group": "Gut comfort",
+            "icon": "flower",
+            "dose": "50 mg",
+            "name": "Ginger extract",
+            "text": "Helps your stomach settle after a meal*"
           }
         }
       },
@@ -396,14 +496,22 @@
         "i9",
         "i10",
         "i11",
-        "i12"
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "o7",
+        "o8",
+        "o9"
       ],
       "settings": {
         "title": "What's in",
-        "title_hl": "Clock-In",
-        "sub": "All 12 ingredients, every dose shown",
-        "label_note": "Clock-Out's full label is on its way",
-        "note": "Clock-In has 100 mg caffeine per serving, about one cup of coffee."
+        "title_hl": "your Stack",
+        "sub": "Pick a product to see what is in it",
+        "note": "Clock-In has 100 mg caffeine per serving, about one cup of coffee.",
+        "note_out": "Yerba mate naturally contains caffeine. Clock-Out also contains 5-HTP and berberine: if you take antidepressants, diabetes medication or any other medicine, or if you are pregnant or nursing, ask your doctor first."
       }
     },
     "wall": {
@@ -648,7 +756,7 @@
           "settings": {
             "icon": "label",
             "title": "Full doses, all on the label",
-            "text": "Clock-In's 12 ingredients, every milligram listed. No proprietary blends hiding tiny doses behind a fancy name."
+            "text": "Clock-In's 11 ingredients and Clock-Out's 9, each one listed with its amount per stick."
           }
         },
         "r2": {
