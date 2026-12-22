@@ -105,7 +105,7 @@
         "plan_heading": "Choose your plan",
         "gifts_line": "Your free gifts",
         "mode_heading": "Subscribe or buy once",
-        "sub_note": "Delivered on your plan's schedule. Skip, pause or cancel anytime.",
+        "sub_note": "Renews automatically. Minimum 2 orders, then cancel anytime.",
         "promise_name": "90-Day Shift Promise",
         "promise_short": "Take Clock-In and Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
         "stack": "the-12-hour-stack",
@@ -678,7 +678,8 @@
             "icon": "leaf",
             "dose": "600 mg",
             "name": "Trim Taste Cutting Blend",
-            "text": "Made to take the edge off snack cravings*"
+            "text": "Made to take the edge off snack cravings*",
+            "photo": "hs-ing-trim-taste.webp"
           }
         },
         "o2": {
@@ -689,7 +690,8 @@
             "icon": "leaf",
             "dose": "300 mg",
             "name": "Yerba mate extract",
-            "text": "Helps you feel full after your meal*"
+            "text": "Helps you feel full after your meal*",
+            "photo": "hs-ing-yerba-mate.webp"
           }
         },
         "o3": {
@@ -700,7 +702,8 @@
             "icon": "seed",
             "dose": "100 mg",
             "name": "5-HTP",
-            "text": "Supports a calmer appetite in the evening*"
+            "text": "Supports a calmer appetite in the evening*",
+            "photo": "hs-ing-5-htp.webp"
           }
         },
         "o4": {
@@ -711,7 +714,8 @@
             "icon": "flower",
             "dose": "300 mg",
             "name": "Berberine HCl",
-            "text": "Supports a healthy metabolism*"
+            "text": "Supports a healthy metabolism*",
+            "photo": "hs-ing-berberine.webp"
           }
         },
         "o5": {
@@ -722,7 +726,8 @@
             "icon": "mineral",
             "dose": "200 mcg",
             "name": "Chromium picolinate",
-            "text": "Helps your body handle carbs and sugar*"
+            "text": "Helps your body handle carbs and sugar*",
+            "photo": "hs-ing-chromium.webp"
           }
         },
         "o6": {
@@ -733,7 +738,8 @@
             "icon": "grain",
             "dose": "100 mg",
             "name": "Cinnamon bark extract",
-            "text": "Supports you when the sweet tooth hits*"
+            "text": "Supports you when the sweet tooth hits*",
+            "photo": "hs-ing-cinnamon.webp"
           }
         },
         "o7": {
@@ -744,7 +750,8 @@
             "icon": "grain",
             "dose": "500 mg",
             "name": "Fructooligosaccharides (FOS)",
-            "text": "Prebiotic fiber that feeds good gut bacteria*"
+            "text": "Prebiotic fiber that feeds good gut bacteria*",
+            "photo": "hs-ing-fos.webp"
           }
         },
         "o8": {
@@ -755,7 +762,8 @@
             "icon": "mineral",
             "dose": "200 mg",
             "name": "Magnesium (as citrate)",
-            "text": "Supports normal muscle function after a long shift*"
+            "text": "Supports normal muscle function after a long shift*",
+            "photo": "hs-ing-magnesium.webp"
           }
         },
         "o9": {
@@ -766,7 +774,8 @@
             "icon": "flower",
             "dose": "50 mg",
             "name": "Ginger extract",
-            "text": "Helps your stomach settle after a meal*"
+            "text": "Helps your stomach settle after a meal*",
+            "photo": "hs-ing-ginger.webp"
           }
         }
       },

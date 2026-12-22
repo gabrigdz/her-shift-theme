@@ -56,3 +56,5 @@
 .t .hs-faq__a .hs-faq__ing{list-style:none;margin:0 0 12px;padding:0}
 .t .hs-faq__ing li{display:flex;justify-content:space-between;gap:16px;margin:0;padding:4px 0;border-bottom:1px solid rgba(17,17,17,.1)}
 .t .hs-faq__ing b{white-space:nowrap;font-weight:700}
+.t .hs-faq__a .hs-faq__steps{list-style:disc;margin:0 0 8px;padding:0 0 0 20px}
+.t .hs-faq__steps li{margin:0 0 4px}
