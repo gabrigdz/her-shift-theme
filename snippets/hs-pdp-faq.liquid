@@ -33,10 +33,10 @@
       <p>Not down 20 lbs after 90 days? You get a full refund, opened packs included.</p>
       <ul class="hs-faq__steps">
         <li><strong>Day 1:</strong> take a photo of your scale.</li>
-        <li><strong>Day 1 to 90:</strong> take Clock-In and Clock-Out every day, days off included.</li>
+        <li><strong>Day 1 to 90:</strong> take {% if h == 'the-12-hour-stack' %}Clock-In and Clock-Out{% elsif h == 'clock-out' %}Clock-Out{% else %}Clock-In{% endif %} every day, days off included.</li>
         <li><strong>Day 90:</strong> take a second scale photo. Not down 20 lbs? Email us both photos within 14 days and we refund you in full.</li>
       </ul>
-      <p>The guarantee covers both products taken together. <a href="/pages/shift-promise">Read the full Shift Promise</a></p>
+      <p>{% if h == 'the-12-hour-stack' %}The guarantee covers the whole Stack.{% else %}The guarantee covers {% if h == 'clock-out' %}Clock-Out{% else %}Clock-In{% endif %} on its own. You don't need to buy the other product.{% endif %} <a href="/pages/shift-promise">Read the full Shift Promise</a></p>
       <p class="hs-faq__fine">Individual results vary.*</p>
     </div>
   </details>

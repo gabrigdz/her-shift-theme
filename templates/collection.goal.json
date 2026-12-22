@@ -11,10 +11,10 @@
         "image": "shopify://shop_images/hs-apron-off.png",
         "days": 90,
         "title": "The 90-Day Shift Promise",
-        "text": "Take Clock-In and Clock-Out daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Results vary.",
+        "text": "Take Clock-In, Clock-Out or both daily for 90 days. Not down at least 20 lbs? We refund your order in full, opened packs included. Results vary.",
         "s1": "Photo your scale on day 1",
-        "s2": "Take both daily for 90 days",
-        "s3": "Not down 20 lbs? Send your day-90 photo for a full refund",
+        "s2": "Take your product daily for 90 days",
+        "s3": "Not down 20 lbs? Send both photos for a full refund",
         "link": "Read the full terms",
         "link_url": "/pages/shift-promise"
       }
