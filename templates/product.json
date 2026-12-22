@@ -51,7 +51,10 @@
             "badge": "Best value",
             "note": "Covers all 90 days of the Shift Promise",
             "gifts": true,
-            "selected": false
+            "selected": false,
+            "boxes": 3,
+            "paid": 3,
+            "every": 3
           }
         },
         "p2m": {
@@ -64,7 +67,10 @@
             "badge": "Most popular",
             "note": "",
             "gifts": true,
-            "selected": false
+            "selected": false,
+            "boxes": 2,
+            "paid": 2,
+            "every": 2
           }
         },
         "p1m": {
@@ -77,14 +83,20 @@
             "badge": "",
             "note": "",
             "gifts": false,
-            "selected": true
+            "selected": true,
+            "boxes": 1,
+            "paid": 1,
+            "every": 1
           }
         },
         "g1": {
           "type": "gift",
           "settings": {
             "title": "Shaker",
-            "image": "shopify://shop_images/hs-shaker.png"
+            "image": "shopify://shop_images/h_14.png",
+            "packs": "2,3",
+            "kind": "image",
+            "product": "her-shift-shaker"
           }
         }
       },
@@ -102,7 +114,7 @@
         "short_name": "The 12-Hour Stack",
         "headline": "Fat burner + craving blocker",
         "plan_option": "Supply",
-        "plan_heading": "Choose your plan",
+        "plan_heading": "Pick your bundle",
         "gifts_line": "Your free gifts",
         "mode_heading": "Subscribe or buy once",
         "sub_note": "Renews automatically. Minimum 2 orders, then cancel anytime.",
@@ -129,7 +141,8 @@
           "clock-in",
           "clock-out"
         ],
-        "upsell_title": "Want just one?"
+        "upsell_title": "Want just one?",
+        "unit": "month"
       }
     },
     "proof": {
