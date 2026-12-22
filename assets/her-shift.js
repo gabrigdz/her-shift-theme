@@ -15,14 +15,14 @@ function add(items){return api((C.routes&&C.routes.add)||'/cart/add.js',{items:i
 function change(key,q){return api((C.routes&&C.routes.change)||'/cart/change.js',{id:key,quantity:q}).then(syncGifts).then(function(c){render(c);return c})}
 function getCart(){return api((C.routes&&C.routes.cart)||'/cart.js')}
 function refresh(open){return getCart().then(syncGifts).then(function(c){render(c);if(open)openD('HsCart');return c})}
-/* Free gifts of the Clock-In packages (HS_CFG.gifts, biggest package first). Keeps the gift lines equal to the
+/* Free gifts of the Clock-In and Clock-Out packages (HS_CFG.gifts, biggest package first). Keeps the gift lines equal to the
    package in the cart. The $0 price comes from an automatic Shopify discount. Two different packages in one cart
    get the gifts of the bigger one, because Shopify applies only one of the two discounts then. */
 function isGift(it){return !!(it.properties&&it.properties._gift)}
 var giftsOff=false;
 function giftDiff(c){
  var want={};
- if(!giftsOff)(C.gifts||[]).some(function(p){var q=0;c.items.forEach(function(it){if(!isGift(it)&&it.variant_id===p.v)q+=it.quantity});if(!q)return false;p.g.forEach(function(id){want[id]=q});return true});
+ if(!giftsOff)(C.gifts||[]).some(function(p){var q=0;c.items.forEach(function(it){if(!isGift(it)&&p.v.indexOf(it.variant_id)>-1)q+=it.quantity});if(!q)return false;p.g.forEach(function(id){want[id]=q});return true});
  var upd={},n=0;
  c.items.forEach(function(it){if(!isGift(it))return;var w=want[it.variant_id]||0;delete want[it.variant_id];if(it.quantity!==w){upd[it.key]=w;n++}});
  var add=Object.keys(want).map(function(id){return{id:parseInt(id,10),quantity:want[id],properties:{_gift:'1'}}});
@@ -33,16 +33,29 @@ function applyGifts(c){
  var p=d.upd?api((C.routes&&C.routes.update)||'/cart/update.js',{updates:d.upd}):Promise.resolve();
  return p.then(function(){return d.add.length?api((C.routes&&C.routes.add)||'/cart/add.js',{items:d.add}):null}).then(getCart).then(function(x){x._synced=true;return x});
 }
+/* Shopify may put the discount on a shaker she buys on top instead of on the gift line. Same total, so only
+   count a gift as charged when fewer units are free than there are gifts. */
+function giftCharged(c){
+ return c.items.some(function(g){if(!isGift(g)||!g.final_line_price)return false;var off=0,need=0;
+  c.items.forEach(function(it){if(it.variant_id!==g.variant_id)return;off+=it.original_line_price-it.final_line_price;if(isGift(it))need+=it.original_line_price});
+  return off<need});
+}
+/* Then show the free price on the gift line and the paid price on the line she bought. */
+function moveFree(c){
+ c.items.forEach(function(g){if(!isGift(g)||!g.final_line_price)return;
+  c.items.forEach(function(it){if(isGift(it)||it.variant_id!==g.variant_id)return;var m=Math.min(g.final_line_price,it.original_line_price-it.final_line_price);it.final_line_price+=m;g.final_line_price-=m})});
+}
 function syncGifts(c){
  if(!(C.gifts&&C.gifts.length)&&!c.items.some(isGift))return c;
  return applyGifts(c).then(function(x){
   /* never charge for a gift: if the discount is off, take the gifts out again */
-  if(x.items.some(function(it){return isGift(it)&&it.final_line_price>0})){giftsOff=true;return applyGifts(x)}
+  if(giftCharged(x)){giftsOff=true;return applyGifts(x)}
   return x}).then(function(x){if(x._synced&&document.querySelector('.p-cart'))location.reload();return x}).catch(function(){return getCart()});
 }
 HS.add=add;HS.refresh=refresh;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
 function render(c){
+ moveFree(c);
  var gn=0;c.items.forEach(function(it){if(isGift(it))gn+=it.quantity});var cnt=c.item_count-gn;
  $$('[data-hs-count]').forEach(function(el){el.textContent=cnt;el.setAttribute('data-n',cnt)});
  var box=$('#HsCart');if(!box)return;

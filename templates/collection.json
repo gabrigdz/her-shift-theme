@@ -6,9 +6,12 @@
       "blocks": {
         "s": {"type": "p", "settings": {"handle": "the-12-hour-stack", "stripe": "stack", "tag": "Both in one", "when": "Before and after your shift", "text": "Clock-In before your shift, Clock-Out after your meal at home. Both ends of the day in one order."}},
         "i": {"type": "p", "settings": {"handle": "clock-in", "stripe": "in", "when": "Before your shift", "text": "Supports fat burning while you work, with steady energy and no crash.*"}},
-        "o": {"type": "p", "settings": {"handle": "clock-out", "stripe": "out", "when": "After your meal at home", "text": "Made to block the after-shift snack attack, so the couch doesn't undo your shift.*"}}
+        "o": {"type": "p", "settings": {"handle": "clock-out", "stripe": "out", "when": "After your meal at home", "text": "Made to block the after-shift snack attack, so the couch doesn't undo your shift.*"}},
+        "sh": {"type": "p", "settings": {"handle": "her-shift-shaker", "img2": true, "stripe": "in", "when": "For your sticks", "text": "Add cold water and 1 stick, close the lid and shake."}},
+        "sc": {"type": "p", "settings": {"handle": "her-shift-pink-scrunchie", "stripe": "in", "when": "For your hair", "text": "A pink scrunchie to keep your hair out of the way on shift."}},
+        "mx": {"type": "p", "settings": {"handle": "her-shift-mixer", "img2": true, "stripe": "in", "when": "For drinks and milk", "text": "A handheld mixer with two whisk heads. Stirs your stick into water or froths milk."}}
       },
-      "block_order": ["s", "i", "o"],
+      "block_order": ["s", "i", "o", "sh", "sc", "mx"],
       "settings": {"title": "Shop all", "text": "Two steps for the two ends of your shift. Start with one, or get both as The 12-Hour Stack.", "note": "Free shipping from $65", "goals_title": "Shop by goal"}
     },
     "shift": {

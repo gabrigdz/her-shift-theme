@@ -12,7 +12,8 @@
       <article class="v-pc{% if b.stripe == 'stack' %} v-pc--hi{% endif %}" data-v-pc {{ block.shopify_attributes }}>
         <a class="v-pc__media" href="{{ pr.url }}" tabindex="-1" aria-hidden="true">
           {%- if b.tag != blank -%}<span class="v-pc__badge">{{ b.tag }}</span>{%- endif -%}
-          {%- if pr.featured_image -%}{{ pr.featured_image | image_url: width: 900 | image_tag: alt: '', loading: 'lazy', sizes: '(min-width: 990px) 30vw, 90vw' }}{%- endif -%}
+          {%- assign pimg = pr.featured_image -%}{%- if b.img2 and pr.images.size > 1 -%}{%- assign pimg = pr.images[1] -%}{%- endif -%}
+          {%- if pimg -%}{{ pimg | image_url: width: 900 | image_tag: alt: '', loading: 'lazy', sizes: '(min-width: 990px) 30vw, 90vw' }}{%- endif -%}
         </a>
         <div class="v-pc__b">
           {%- if b.when != blank -%}<p class="v-pc__when">{{ b.when }}</p>{%- endif -%}
@@ -23,7 +24,7 @@
           {%- if v1 or v2 or v3 -%}
           <fieldset class="v-pc__plans">
             <legend class="v-vh">Choose your plan for {{ pr.title }}</legend>
-            {%- comment -%} v5 only exists on Clock-In (Buy 2 Get 1 Free / Buy 3 Get 2 Free): label by boxes there {%- endcomment -%}
+            {%- comment -%} v5 only exists on Clock-In and Clock-Out (Buy 2 Get 1 Free / Buy 3 Get 2 Free): label by boxes there {%- endcomment -%}
               {%- for m in (1..5) -%}
               {%- case m -%}{%- when 1 -%}{%- assign v = v1 -%}{%- when 2 -%}{%- assign v = v2 -%}{%- when 3 -%}{%- assign v = v3 -%}{%- when 5 -%}{%- assign v = v5 -%}{%- else -%}{%- assign v = nil -%}{%- endcase -%}
               {%- if v -%}{%- assign pm = v.price | divided_by: m -%}
@@ -95,6 +96,7 @@
 {"type":"text","id":"tag","label":"Badge"},
 {"type":"text","id":"when","label":"Timing","default":"Before your shift"},
 {"type":"textarea","id":"text","label":"Text"},
+{"type":"checkbox","id":"img2","label":"Use the second product image","default":false},
 {"type":"header","content":"Not used any more"},
 {"type":"text","id":"f_title","label":"Fallback title (unused)"},
 {"type":"text","id":"f_price","label":"Fallback price (unused)"},

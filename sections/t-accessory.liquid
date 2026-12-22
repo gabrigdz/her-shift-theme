@@ -1,0 +1,36 @@
+{%- comment -%} Simple product page for the shaker, scrunchie and mixer. Text comes from the product description in Shopify. {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<section class="h-sec ac" aria-labelledby="ac-h-{{ section.id }}"><div class="t-pw ac__g">
+  <div class="ac__media">
+    {%- for m in product.media limit: 3 -%}
+      <span class="ac__img{% if forloop.first %} ac__img--1{% endif %}">
+        {%- if forloop.first -%}{{ m | image_url: width: 1200 | image_tag: alt: product.title, loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 46vw, 92vw' }}
+        {%- else -%}{{ m | image_url: width: 1200 | image_tag: alt: '', loading: 'lazy', sizes: '(min-width: 990px) 46vw, 92vw' }}{%- endif -%}
+      </span>
+    {%- endfor -%}
+  </div>
+  <div class="ac__b">
+    <h1 class="h-h1" id="ac-h-{{ section.id }}">{{ product.title }}</h1>
+    <p class="ac__p"><b>{{ v.price | money }}</b>{%- if v.compare_at_price > v.price -%}<s>{{ v.compare_at_price | money }}</s>{%- endif -%}</p>
+    {%- if product.description != blank -%}<div class="ac__t">{{ product.description }}</div>{%- endif -%}
+    {%- if v.available -%}
+    <button type="button" class="t-atc hs-shine" data-hs-add="{{ v.id }}">Add to cart</button>
+    {%- else -%}
+    <button type="button" class="t-atc" disabled>Sold out</button>
+    {%- endif -%}
+    {%- if s.gift_t != blank -%}
+    <div class="ac__gift">
+      <p class="ac__gt">{{ s.gift_t }}</p>
+      <p>{% if product.handle == 'her-shift-mixer' %}{{ s.gift_5 }}{% else %}{{ s.gift_3 }}{% endif %}</p>
+      <p class="ac__gl"><a href="/products/clock-in">Clock-In</a><a href="/products/clock-out">Clock-Out</a></p>
+    </div>
+    {%- endif -%}
+  </div>
+</div></section>
+{% schema %}
+{"name":"T Accessory","settings":[
+{"type":"text","id":"gift_t","label":"Gift box heading","default":"Get it free"},
+{"type":"text","id":"gift_3","label":"Gift text (shaker, scrunchie)","default":"Comes free with Buy 2, Get 1 Free and Buy 3, Get 2 Free."},
+{"type":"text","id":"gift_5","label":"Gift text (mixer)","default":"Comes free with Buy 3, Get 2 Free."}]}
+{% endschema %}
