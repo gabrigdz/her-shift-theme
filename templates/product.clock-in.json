@@ -803,7 +803,7 @@
         "u0": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-breakroom.png",
+            "image": "shopify://shop_images/hs-howto-clock-in-1.jpg",
             "ph": "Photo coming soon",
             "title": "Add one stick",
             "text": "Add one stick to your shaker before your shift or on your first break. Less water tastes stronger, more is lighter. We recommend filling the whole shaker."
@@ -812,7 +812,7 @@
         "u1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-laces.png",
+            "image": "shopify://shop_images/hs-howto-clock-in-2.jpg",
             "ph": "Photo coming soon",
             "title": "Shake it up",
             "text": "Shake until the powder is fully dissolved. Using a glass? Stir well with a spoon."
@@ -821,7 +821,7 @@
         "u2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-nurse-hallway.png",
+            "image": "shopify://shop_images/hs-howto-clock-in-3.jpg",
             "ph": "Photo coming soon",
             "title": "Drink and clock in",
             "text": "Best on an empty stomach or with a light meal. Never more than one stick a day."
