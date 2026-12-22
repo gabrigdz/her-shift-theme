@@ -208,3 +208,16 @@ html.is-scrolling main{pointer-events:none}
 .pd-up__g--2 .pd-up__img{width:44px;height:44px}
 .pd-up__g--2 .pd-up__b{font-size:11px;line-height:14px}
 .pd-up__g--2 .pd-up__b strong{font-size:13px}
+
+/* first screen: short titles, more above the fold */
+.t--product .pd-gline{margin:0;font-size:14px;line-height:20px;font-weight:700;color:var(--v16-rt)}
+@media(max-width:749px){
+.t--product .pd-buy{gap:12px}
+.t--product .pd-head{gap:4px}
+.t--product .pd-head .pd-name{display:none}
+.t--product .pd-title{font-size:clamp(24px,7.4vw,32px);text-wrap:wrap}
+.t--product .pd-bens{grid-template-columns:1fr 1fr;gap:8px 10px}
+.t--product .pd-bens li{gap:6px;font-size:13px;line-height:17px}
+.t--product .pd-bens__i{width:26px;height:26px}
+.t--product .pd-bens__i svg{width:16px;height:16px}
+}

@@ -64,7 +64,7 @@
             "badge": "Most popular",
             "note": "",
             "gifts": true,
-            "selected": true
+            "selected": false
           }
         },
         "p1m": {
@@ -77,7 +77,7 @@
             "badge": "",
             "note": "",
             "gifts": false,
-            "selected": false
+            "selected": true
           }
         },
         "g1": {
@@ -100,7 +100,7 @@
       ],
       "settings": {
         "short_name": "The 12-Hour Stack",
-        "headline": "The 12-Hour Stack for hardworking women",
+        "headline": "Fat burner + craving blocker",
         "plan_option": "Supply",
         "plan_heading": "Choose your plan",
         "gifts_line": "Your free gifts",
@@ -680,7 +680,7 @@
           "settings": {
             "icon": "box",
             "title": "Straight from us",
-            "text": "Shipped direct from Her Shift, never from a random reseller. Free shipping from $75."
+            "text": "Shipped direct from Her Shift, never from a random reseller. Free shipping from $65."
           }
         }
       },

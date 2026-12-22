@@ -72,6 +72,7 @@
         {%- assign dr_pct = dr | times: 20 | at_most: 100 | at_least: 0 -%}
         <p class="pd-rate pd-rate--demo"><span class="pd-stars" aria-hidden="true"><i style="width:{{ dr_pct }}%"></i></span><b>{{ s.demo_rating }}</b><span class="pd-rate__sep" aria-hidden="true">|</span><span class="pd-rate__n">{{ s.demo_reviews }}</span></p>
       {%- endif -%}
+      <p class="pd-gline">Down 20 lbs in 90 days or full refund*</p>
       <p class="pd-name">{{ s.short_name | default: p.title }}</p>
       <h1 class="pd-title">{{ s.headline | default: p.title }}</h1>
     </div>
