@@ -22,7 +22,7 @@
   {%- assign key = n | append: '' -%}
   {%- assign gn = 0 -%}{%- if ship -%}{%- assign gn = 1 -%}{%- endif -%}
   {%- for gb in section.blocks -%}{%- if gb.type == 'gift' -%}{%- assign gf = gb.settings.packs | split: ',' -%}{%- if gf contains key -%}{%- assign gn = gn | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
-  <label class="pd-b pd-plan pk pk--{{ n }}{% if b.selected %} is-on hs-shine{% endif %}" data-pd-plan data-v="{{ pv.id }}" data-price="{{ pr }}" data-cmp="{{ cmp }}" data-avail="{% if pv.available %}1{% else %}0{% endif %}" data-sp="{{ sp_id }}" data-spp="{{ sp_pr }}" data-mo="{{ n }}" data-d="{{ d }}" data-label="{{ b.title | escape }}" {{ block.shopify_attributes }}>
+  <label class="pd-b pd-plan pk pk--{{ n }} pk--g{{ gn }}{% if b.selected %} is-on hs-shine{% endif %}" data-pd-plan data-v="{{ pv.id }}" data-price="{{ pr }}" data-cmp="{{ cmp }}" data-avail="{% if pv.available %}1{% else %}0{% endif %}" data-sp="{{ sp_id }}" data-spp="{{ sp_pr }}" data-mo="{{ n }}" data-every="{{ b.every | default: n }}" data-d="{{ d }}" data-label="{{ b.title | escape }}" {{ block.shopify_attributes }}>
     <input type="radio" class="pd-b__in" name="pd-plan-{{ section.id }}" value="{{ pv.id }}" {% if b.selected %}checked{% endif %}>
     {%- if b.badge != blank -%}<span class="pk__badge">{{ b.badge }}</span>{%- endif -%}
     <span class="pk__burst" data-pd-off{% if off == 0 %} hidden{% endif %}>{{ off }}% OFF</span>
