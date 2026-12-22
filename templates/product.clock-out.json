@@ -41,50 +41,98 @@
             "icon": "utensils"
           }
         },
-        "p3m": {
+        "p3b": {
           "type": "plan",
           "settings": {
             "value": "3-Month Supply",
             "days": 90,
-            "title": "3 months",
-            "sub_t": "3 packs",
-            "badge": "Best value",
+            "title": "Buy 2, Get 1 Free",
+            "sub_t": "",
+            "badge": "Our pick",
             "note": "",
-            "gifts": true,
-            "selected": false
+            "boxes": 3,
+            "paid": 2,
+            "gifts": false,
+            "selected": true,
+            "every": 2
           }
         },
-        "p2m": {
+        "p5b": {
           "type": "plan",
           "settings": {
-            "value": "2-Month Supply",
-            "days": 60,
-            "title": "2 months",
-            "sub_t": "2 packs",
-            "badge": "Most popular",
+            "value": "5-Month Supply",
+            "days": 150,
+            "title": "Buy 3, Get 2 Free",
+            "sub_t": "",
+            "badge": "Best value",
             "note": "",
+            "boxes": 5,
+            "paid": 3,
             "gifts": false,
-            "selected": true
+            "selected": false,
+            "every": 3
           }
         },
-        "p1m": {
+        "p1b": {
           "type": "plan",
           "settings": {
             "value": "1-Month Supply",
             "days": 30,
-            "title": "1 month",
-            "sub_t": "Try it once",
+            "title": "1 Box",
+            "sub_t": "",
             "badge": "",
             "note": "",
+            "boxes": 1,
+            "paid": 1,
             "gifts": false,
-            "selected": false
+            "selected": false,
+            "every": 1
           }
         },
         "g1": {
           "type": "gift",
           "settings": {
             "title": "Shaker",
-            "image": "shopify://shop_images/hs-shaker.png"
+            "packs": "3,5",
+            "kind": "image",
+            "image": "shopify://shop_images/h_14.png",
+            "product": "her-shift-shaker"
+          }
+        },
+        "g2": {
+          "type": "gift",
+          "settings": {
+            "title": "Pink Scrunchie",
+            "packs": "3,5",
+            "kind": "image",
+            "image": "shopify://shop_images/hs-gift-scrunchie.png",
+            "product": "her-shift-pink-scrunchie"
+          }
+        },
+        "g3": {
+          "type": "gift",
+          "settings": {
+            "title": "Pink Milk Frother",
+            "packs": "5",
+            "kind": "image",
+            "image": "shopify://shop_images/h_15.png",
+            "product": "her-shift-mixer"
+          }
+        },
+        "g4": {
+          "type": "gift",
+          "settings": {
+            "title": "90-Day Shift Plan (PDF)",
+            "packs": "0",
+            "kind": "pdf"
+          }
+        },
+        "g5": {
+          "type": "gift",
+          "settings": {
+            "title": "$10 Store Credit",
+            "packs": "0",
+            "kind": "credit"
           }
         }
       },
@@ -93,19 +141,23 @@
         "b2",
         "b3",
         "b4",
-        "p3m",
-        "p2m",
-        "p1m",
-        "g1"
+        "p3b",
+        "p5b",
+        "p1b",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5"
       ],
       "settings": {
         "short_name": "Clock-Out",
         "headline": "Craving blocker for women",
         "plan_option": "Supply",
-        "plan_heading": "Choose your plan",
+        "plan_heading": "Pick your bundle",
         "gifts_line": "Your free gifts",
         "mode_heading": "Subscribe or buy once",
-        "sub_note": "Renews automatically. Minimum 2 orders, then cancel anytime.",
+        "sub_note": "Renews automatically. Minimum 2 orders, then cancel anytime. Free gifts come with your first order.",
         "promise_name": "90-Day Shift Promise",
         "promise_short": "Take Clock-Out daily for 90 days. Not down 20 lbs? Full refund.",
         "stack": "the-12-hour-stack",
@@ -543,7 +595,7 @@
         "c_title": "Clock-Out vs a typical store-bought craving blocker",
         "c_us": "Clock-Out",
         "c_them": "Typical craving blocker",
-        "c_rows": "Timed for your post-shift meal | Not timed at all\nMade for after-work snack attacks | Generic appetite claims\nPairs with Clock-In for day + night | Works alone\n90-day, 20 lb money-back promise | Rarely\nFree shaker on 3 months | No"
+        "c_rows": "Timed for your post-shift meal | Not timed at all\nMade for after-work snack attacks | Generic appetite claims\nPairs with Clock-In for day + night | Works alone\n90-day, 20 lb money-back promise | Rarely\nFree gifts with 3 boxes or more | No"
       }
     },
     "stats": {

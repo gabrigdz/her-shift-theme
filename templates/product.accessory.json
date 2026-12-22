@@ -1,0 +1,65 @@
+{
+  "layout": "hs-tn",
+  "sections": {
+    "main": {
+      "type": "t-accessory",
+      "settings": {
+        "gift_t": "Get it free",
+        "gift_3": "Comes free with Buy 2, Get 1 Free and Buy 3, Get 2 Free.",
+        "gift_5": "Comes free with Buy 3, Get 2 Free."
+      }
+    },
+    "shop": {
+      "type": "v-shop",
+      "blocks": {
+        "s": {
+          "type": "p",
+          "settings": {
+            "product": "the-12-hour-stack",
+            "when": "Before and after your shift",
+            "text": "Clock-In and Clock-Out together. The whole shift, covered.*",
+            "badge": "Both in one",
+            "featured": true
+          }
+        },
+        "i": {
+          "type": "p",
+          "settings": {
+            "product": "clock-in",
+            "when": "Before your shift",
+            "text": "Helps you burn fat while you work, with steady energy and no crash.*",
+            "badge": "",
+            "featured": false
+          }
+        },
+        "o": {
+          "type": "p",
+          "settings": {
+            "product": "clock-out",
+            "when": "After your meal at home",
+            "text": "Blocks the after-shift snack attack, so the couch doesn't undo your shift.*",
+            "badge": "",
+            "featured": false
+          }
+        }
+      },
+      "block_order": [
+        "s",
+        "i",
+        "o"
+      ],
+      "settings": {
+        "kicker": "",
+        "title": "Pick your shift",
+        "best": "Best value",
+        "cta": "Add to cart",
+        "more": "Details",
+        "note": "Free shipping from $65. The 90-Day Shift Promise covers every product, single or as a Stack."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shop"
+  ]
+}

@@ -1,4 +1,4 @@
-/* Package cards on Clock-In and The 12-Hour Stack. Loaded only on those two product templates. */
+/* Package cards on Clock-In, Clock-Out and The 12-Hour Stack. Loaded only on those product templates. */
 .pk-list{--y:#FFD21F;--y2:#FFE45C;--hp:#FF2D87;--rt:#C8005F;--ink:#111;grid-template-columns:minmax(0,1fr);gap:28px!important;padding-top:10px}
 .t--product .pk{margin:0;border:3px solid #FF8FBE;border-radius:20px;background:#fff;box-shadow:0 4px 0 #FF8FBE;overflow:visible;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
 .t--product .pk:hover{transform:translateY(-2px)}
