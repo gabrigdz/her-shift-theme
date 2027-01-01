@@ -682,7 +682,7 @@
       ],
       "settings": {
         "demo": true,
-        "scheme": "hot",
+        "scheme": "white",
         "heading": "What hardworking women are saying",
         "tabs_label": "Reviews by topic",
         "label_taste": "Taste",
@@ -951,10 +951,10 @@
   "order": [
     "main",
     "proof",
-    "journey",
-    "ingredients",
-    "wall",
     "why",
+    "journey",
+    "wall",
+    "ingredients",
     "stats",
     "howto",
     "17976042644e8d624c"

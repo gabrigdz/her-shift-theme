@@ -40,14 +40,14 @@
     </ul>
     {%- assign tried = section.blocks | where: 'type', 'x' -%}
     {%- if tried.size > 0 -%}
-      <div class="hsw">
-        <h3 class="hsw__h">{{ s.w_heading | escape }}</h3>
-        <div class="hsw__cols" aria-hidden="true"><span>{{ s.w_col_a | escape }}</span><span>{{ s.w_col_b | escape }}</span></div>
-        <dl class="hsw__list">
+      <div class="hsnw">
+        <h3 class="hsnw__h">{{ s.w_heading | escape }}</h3>
+        <div class="hsnw__cols" aria-hidden="true"><span>{{ s.w_col_a | escape }}</span><span>{{ s.w_col_b | escape }}</span></div>
+        <dl class="hsnw__list">
           {%- for block in tried -%}
-            <div class="hsw__row" {{ block.shopify_attributes }}>
-              <dt class="hsw__t"><span class="hs13-sr">{{ s.w_col_a | escape }}: </span>{{ block.settings.title | escape }}</dt>
-              <dd class="hsw__d">
+            <div class="hsnw__row" {{ block.shopify_attributes }}>
+              <dt class="hsnw__t"><span class="hs13-sr">{{ s.w_col_a | escape }}: </span>{{ block.settings.title | escape }}</dt>
+              <dd class="hsnw__d">
                 <ol>
                   {%- assign points = block.settings.points | newline_to_br | split: '<br />' -%}
                   {%- for point in points -%}
