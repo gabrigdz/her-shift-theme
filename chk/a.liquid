@@ -1,0 +1,113 @@
+{%- comment -%}
+  Her Shift v13: "Why Her Shift" (PDP, after t-wall). Reasons as blocks + "Why nothing worked" list
+  (what she tried | why it failed, with study links). Styles: assets/hs-v13.css
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign uid = 'hsy-' | append: section.id
+-%}
+<section class="hsy hsy--{{ s.scheme }}" id="{{ uid }}" aria-labelledby="{{ uid }}-h">
+  <div class="hsy__in t-pw">
+    <header class="hsy__hd">
+      {%- if s.kicker != blank -%}<p class="hsy__k">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="hsy__h" id="{{ uid }}-h">{{ s.heading | escape }}</h2>
+      {%- if s.sub != blank -%}<p class="hsy__sub">{{ s.sub | escape }}</p>{%- endif -%}
+    </header>
+    <div class="hsc" data-hsc>
+    <ul class="hsy__grid hsc__track" role="list" tabindex="0" aria-label="{{ s.heading | escape }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'r' -%}{%- continue -%}{%- endif -%}
+        {%- assign b = block.settings -%}
+        <li class="hsy__card hsc__item" {{ block.shopify_attributes }}>
+          <span class="hsy__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              {%- case b.icon -%}
+                {%- when 'shift' -%}<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>
+                {%- when 'label' -%}<path d="M9 3h6v3H9z"/><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 11h6M9 15h4"/>
+                {%- when 'pair' -%}<circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/>
+                {%- when 'shield' -%}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>
+                {%- when 'box' -%}<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>
+                {%- when 'heart' -%}<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
+                {%- else -%}<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+              {%- endcase -%}
+            </svg>
+          </span>
+          <div>
+            <h3 class="hsy__t">{{ b.title | escape }}</h3>
+            <p class="hsy__p">{% render 'hs-mark', text: b.text %}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    </div>
+    {%- assign tried = section.blocks | where: 'type', 'x' -%}
+    {%- if tried.size > 0 -%}
+      <div class="hsnw">
+        <h3 class="hsnw__h">{{ s.w_heading | escape }}</h3>
+        <div class="hsc" data-hsc>
+          <dl class="hsnw__list hsc__track" tabindex="0" aria-label="{{ s.w_heading | escape }}">
+            {%- for block in tried -%}
+              <div class="hsnw__row hsc__item" {{ block.shopify_attributes }}>
+                <dt class="hsnw__t">
+                  <span class="hsnw__ic">{% render 'hs-ico', name: block.settings.icon %}</span>
+                  <span><span class="hsnw__eb">{{ s.w_col_a | escape }}</span>{{ block.settings.title | escape }}</span>
+                </dt>
+                <dd class="hsnw__d">
+                  <p class="hsnw__why">{{ s.w_col_b | escape }}</p>
+                  <ul role="list">
+                    {%- assign points = block.settings.points | newline_to_br | split: '<br />' -%}
+                    {%- for point in points -%}
+                      {%- assign parts = point | strip | split: '|' -%}
+                      {%- assign txt = parts[0] | strip -%}
+                      {%- assign url = parts[1] | strip -%}
+                      {%- assign ico = parts[2] | strip -%}
+                      {%- if txt != blank -%}
+                        <li><span class="hsnw__pi">{% render 'hs-ico', name: ico %}</span><span>{% render 'hs-mark', text: txt %}{% if url != blank %} <a href="{{ url | escape }}" target="_blank" rel="noopener">Source<span class="hs13-sr">: {{ block.settings.title | escape }}, point {{ forloop.index }} (opens in a new tab)</span></a>{% endif %}</span></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.getElementById('{{ uid }}');if(!root)return;
+  root.querySelectorAll('[data-hsc]').forEach(function(c){
+    var t=c.querySelector('.hsc__track'),items=[].slice.call(t.children),cur=0;
+    if(items.length<2)return;
+    var nav=document.createElement('div');nav.className='hsc__nav';
+    function btn(cls,label,to){var b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.onclick=function(){go(to())};nav.appendChild(b);return b}
+    function go(i){var el=items[Math.max(0,Math.min(items.length-1,i))];t.scrollTo({left:el.offsetLeft-(t.clientWidth-el.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+    btn('hsc__arrow hsc__arrow--prev','Previous card',function(){return cur-1});
+    var dots=items.map(function(_,i){return btn('hsc__dot','Card '+(i+1)+' of '+items.length,function(){return i})});
+    btn('hsc__arrow hsc__arrow--next','Next card',function(){return cur+1});
+    c.appendChild(nav);c.classList.add('is-live');
+    function mark(){var mid=t.scrollLeft+t.clientWidth/2,best=1e9;items.forEach(function(el,i){var d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<best){best=d;cur=i}});items.forEach(function(el,i){el.classList.toggle('is-on',i===cur);dots[i].setAttribute('aria-current',i===cur)})}
+    t.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});mark();
+  });
+})();
+</script>
+{% schema %}
+{"name":"T Why Her Shift","settings":[
+{"type":"select","id":"scheme","label":"Background","default":"white","options":[{"value":"white","label":"White"},{"value":"light","label":"Light pink"}]},
+{"type":"text","id":"kicker","label":"Kicker","default":"Why Her Shift"},
+{"type":"text","id":"heading","label":"Heading","default":"Why women stay with Her Shift"},
+{"type":"textarea","id":"sub","label":"Intro"},
+{"type":"text","id":"w_heading","label":"List heading","default":"Why nothing worked for you"},
+{"type":"text","id":"w_col_a","label":"Left column","default":"What you tried"},
+{"type":"text","id":"w_col_b","label":"Right column","default":"Why it didn't work for you"}],
+"blocks":[{"type":"r","name":"Reason","settings":[
+{"type":"select","id":"icon","label":"Icon","default":"bolt","options":[{"value":"shift","label":"Clock"},{"value":"label","label":"Label"},{"value":"pair","label":"Pair"},{"value":"shield","label":"Shield"},{"value":"box","label":"Box"},{"value":"heart","label":"Heart"},{"value":"bolt","label":"Bolt"}]},
+{"type":"text","id":"title","label":"Title","default":"Reason"},
+{"type":"textarea","id":"text","label":"Text"}]},
+{"type":"x","name":"Tried","settings":[
+{"type":"text","id":"title","label":"What she tried"},
+{"type":"textarea","id":"points","label":"Why it failed (one point per line: text | source link | icon name; **highlight**)"}]}],
+"presets":[{"name":"T Why Her Shift"}]}
+{% endschema %}
