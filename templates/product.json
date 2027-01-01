@@ -781,7 +781,7 @@
           "settings": {
             "icon": "shift",
             "title": "Your shift is the workout",
-            "text": "No gym required. Clock-In turns the walking, lifting and rushing you already do at work into fat-burning time."
+            "text": "**No gym required**. Clock-In turns the walking, lifting and rushing you already do at work into fat-burning time."
           }
         },
         "r1": {
@@ -789,7 +789,7 @@
           "settings": {
             "icon": "label",
             "title": "Full doses, all on the label",
-            "text": "Clock-In's 11 ingredients and Clock-Out's 9, each one listed with its amount per stick."
+            "text": "Clock-In's 11 ingredients and Clock-Out's 9, each one listed **with its amount per stick**."
           }
         },
         "r2": {
@@ -797,7 +797,7 @@
           "settings": {
             "icon": "pair",
             "title": "Two products, one system",
-            "text": "Clock-In burns while you work. Clock-Out shuts down cravings after your post-shift meal. Built to work together, not one pill that claims to do everything."
+            "text": "**Clock-In burns while you work**. **Clock-Out shuts down cravings** after your post-shift meal. Built to work together, not one pill that claims to do everything."
           }
         },
         "r3": {
@@ -805,7 +805,7 @@
           "settings": {
             "icon": "heart",
             "title": "Made for women who work shifts",
-            "text": "Timed around a 12-hour shift, not a 9-to-5. Caffeine plus L-theanine for steady energy from clock-in to clock-out."
+            "text": "Timed around a **12-hour shift**, not a 9-to-5. Caffeine plus L-theanine for steady energy from clock-in to clock-out."
           }
         },
         "r4": {
@@ -813,7 +813,7 @@
           "settings": {
             "icon": "shield",
             "title": "The 90-Day Shift Promise",
-            "text": "Take both daily for 90 days. Not down 20 lbs? Full refund, opened packs included."
+            "text": "Take both daily for 90 days. Not down 20 lbs? **Full refund**, opened packs included."
           }
         },
         "r5": {
@@ -821,63 +821,71 @@
           "settings": {
             "icon": "box",
             "title": "Straight from us",
-            "text": "Shipped direct from Her Shift, never from a random reseller. Free shipping from $65."
+            "text": "Shipped direct from Her Shift, **never from a random reseller**. **Free shipping from $65**."
           }
         },
         "x0": {
           "type": "x",
           "settings": {
             "title": "Diets & keto",
-            "points": "Short on sleep, you lose muscle instead of fat. On the same diet, 5.5 hours of sleep instead of 8.5 meant 55% less fat loss and 60% more loss of fat-free mass. | https:\/\/doi.org\/10.7326\/0003-4819-153-7-201010050-00006\nPeople who sleep too little eat about 385 extra calories a day. | https:\/\/doi.org\/10.1038\/ejcn.2016.201\nA full year after a strict diet, hunger hormones are still up. Every old diet makes the next one harder. | https:\/\/doi.org\/10.1056\/NEJMoa1105816"
+            "points": "Short on sleep, **you lose muscle instead of fat**. On the same diet, 5.5 hours of sleep instead of 8.5 meant 55% less fat loss and 60% more loss of fat-free mass. | https:\/\/doi.org\/10.7326\/0003-4819-153-7-201010050-00006 | moon\nPeople who sleep too little eat about **385 extra calories a day**. | https:\/\/doi.org\/10.1038\/ejcn.2016.201 | plate\nA full year after a strict diet, **hunger hormones are still up**. Every old diet makes the next one harder. | https:\/\/doi.org\/10.1056\/NEJMoa1105816 | loop",
+            "icon": "plate"
           }
         },
         "x1": {
           "type": "x",
           "settings": {
             "title": "Fasting",
-            "points": "After your shift you eat late, and late eating makes you hungrier and burns less, even with the same calories. | https:\/\/doi.org\/10.1016\/j.cmet.2022.09.007\nFor night shift workers, fasting was no better than a regular diet, and nearly 1 in 3 people in the study dropped out. | https:\/\/doi.org\/10.1016\/j.ebiom.2025.105803"
+            "points": "After your shift you eat late, and **late eating makes you hungrier and burns less**, even with the same calories. | https:\/\/doi.org\/10.1016\/j.cmet.2022.09.007 | moon\nFor night shift workers, **fasting was no better than a regular diet**, and nearly 1 in 3 people in the study dropped out. | https:\/\/doi.org\/10.1016\/j.ebiom.2025.105803 | scale",
+            "icon": "clock"
           }
         },
         "x2": {
           "type": "x",
           "settings": {
             "title": "The gym",
-            "points": "Past a certain amount of movement, your daily burn hardly rises. Your body saves energy elsewhere. And you are already on your feet for 12 hours. | https:\/\/doi.org\/10.1016\/j.cub.2015.12.046\n24 weeks of training took off just 4.6 lbs, half of what was expected. The people in the study sat a lot before. | https:\/\/doi.org\/10.1249\/MSS.0000000000002689\nTraining made women hungrier, and they ate more. | https:\/\/doi.org\/10.1016\/j.physbeh.2018.11.005"
+            "points": "Past a certain amount of movement, **your daily burn hardly rises**. Your body saves energy elsewhere. And you are already on your feet for 12 hours. | https:\/\/doi.org\/10.1016\/j.cub.2015.12.046 | walk\n24 weeks of training took off **just 4.6 lbs**, half of what was expected. The people in the study sat a lot before. | https:\/\/doi.org\/10.1249\/MSS.0000000000002689 | scale\n**Training made women hungrier**, and they ate more. | https:\/\/doi.org\/10.1016\/j.physbeh.2018.11.005 | plate",
+            "icon": "gym"
           }
         },
         "x3": {
           "type": "x",
           "settings": {
             "title": "Fat burners",
-            "points": "Tested on people in their early to late twenties, often athletic. | https:\/\/doi.org\/10.3390\/nu15224806\nIn menopause, fat burning drops by 32%. So your body is not the body they were tested on. | https:\/\/doi.org\/10.1038\/ijo.2008.25"
+            "points": "Tested on people in their **early to late twenties**, often athletic. | https:\/\/doi.org\/10.3390\/nu15224806 | people\nIn menopause, **fat burning drops by 32%**. So your body is not the body they were tested on. | https:\/\/doi.org\/10.1038\/ijo.2008.25 | fire",
+            "icon": "fire"
           }
         },
         "x4": {
           "type": "x",
           "settings": {
             "title": "Energy drinks & coffee",
-            "points": "A lot of caffeine (400 mg) still disrupts your sleep 6 hours later. | https:\/\/doi.org\/10.5664\/jcsm.3170\nIt turns into a loop: less sleep, more hunger, next can.\nToo little sleep adds fat to the belly in particular. | https:\/\/doi.org\/10.1016\/j.jacc.2022.01.038"
+            "points": "A lot of caffeine (400 mg) still **disrupts your sleep 6 hours later**. | https:\/\/doi.org\/10.5664\/jcsm.3170 | moon\nIt turns into a loop: **less sleep, more hunger, next can**. |  | loop\nToo little sleep adds **fat to the belly** in particular. | https:\/\/doi.org\/10.1016\/j.jacc.2022.01.038 | scale",
+            "icon": "can"
           }
         },
         "x5": {
           "type": "x",
           "settings": {
             "title": "Lymph drops & detox tea",
-            "points": "At most they move water, not fat. One glass of water and it's back.\nWalking is what gets your lymph moving, and you walk all day. That was never your problem."
+            "points": "At most they move **water, not fat**. One glass of water and it's back. |  | drop\nWalking is what gets your lymph moving, and **you walk all day**. That was never your problem. |  | walk",
+            "icon": "drop"
           }
         },
         "x6": {
           "type": "x",
           "settings": {
             "title": "Menopause pills",
-            "points": "They only see your hormones, not your shift. After menopause, nurses working at least 4 night shifts a month were more likely to gain significant weight than those working none: a 27 to 29% higher risk. | https:\/\/doi.org\/10.5271\/sjweh.4185\nMostly made for hot flashes, not for cravings or tiredness."
+            "points": "They only see your hormones, **not your shift**. After menopause, nurses working at least 4 night shifts a month were more likely to gain significant weight than those working none: a 27 to 29% higher risk. | https:\/\/doi.org\/10.5271\/sjweh.4185 | clock\nMostly made for hot flashes, **not for cravings or tiredness**. |  | heat",
+            "icon": "pill"
           }
         },
         "x7": {
           "type": "x",
           "settings": {
             "title": "Weight-loss shots",
-            "points": "One year after stopping, two thirds of the weight was back. | https:\/\/doi.org\/10.1111\/dom.14725\n53% of people without diabetes stop within the first year. | https:\/\/doi.org\/10.1016\/j.eclinm.2026.104388\nThey cost around $300 a month or more, with no end."
+            "points": "One year after stopping, **two thirds of the weight was back**. | https:\/\/doi.org\/10.1111\/dom.14725 | loop\n53% of people without diabetes **stop within the first year**. | https:\/\/doi.org\/10.1016\/j.eclinm.2026.104388 | exit\nThey cost **around $300 a month or more**, with no end. |  | money",
+            "icon": "shot"
           }
         }
       },
