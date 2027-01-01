@@ -93,7 +93,7 @@
           "type": "gift",
           "settings": {
             "title": "Shaker",
-            "image": "shopify://shop_images/h_14.png",
+            "image": "shopify:\/\/shop_images\/h_14.png",
             "packs": "2,3",
             "kind": "image",
             "product": "her-shift-shaker"
@@ -130,13 +130,13 @@
         "wins_title": "Transformation Winners",
         "ba_title": "Real women, real shifts",
         "ba_demo": true,
-        "ba_b1": "shopify://shop_images/hs-ba-1-before.png",
-        "ba_a1": "shopify://shop_images/hs-ba-1-after.png",
-        "ba_b2": "shopify://shop_images/hs-ba-2-before.png",
-        "ba_a2": "shopify://shop_images/hs-ba-2-after.png",
-        "ba_b3": "shopify://shop_images/hs-ba-3-before.png",
-        "ba_a3": "shopify://shop_images/hs-ba-3-after.png",
-        "pack_img": "shopify://shop_images/hs-pack-stack.png",
+        "ba_b1": "shopify:\/\/shop_images\/hs-ba-1-before.png",
+        "ba_a1": "shopify:\/\/shop_images\/hs-ba-1-after.png",
+        "ba_b2": "shopify:\/\/shop_images\/hs-ba-2-before.png",
+        "ba_a2": "shopify:\/\/shop_images\/hs-ba-2-after.png",
+        "ba_b3": "shopify:\/\/shop_images\/hs-ba-3-before.png",
+        "ba_a3": "shopify:\/\/shop_images\/hs-ba-3-after.png",
+        "pack_img": "shopify:\/\/shop_images\/hs-pack-stack.png",
         "upsell": [
           "clock-in",
           "clock-out"
@@ -151,7 +151,7 @@
         "c1": {
           "type": "card",
           "settings": {
-            "combo": "shopify://shop_images/hs-proof-1.jpg",
+            "combo": "shopify:\/\/shop_images\/hs-proof-1.jpg",
             "label": "Down 24 lbs",
             "title": "Down 24 lbs in 6 months",
             "quote": "I'm 56 and I've been a nurse for 30 years. I figured the weight just came with nights and my age. Clock-In before my shift, Clock-Out after my meal at home, and the 2am snacking stopped. 24 lbs down and I don't drag through the second half of a 12 anymore.",
@@ -161,7 +161,7 @@
         "c2": {
           "type": "card",
           "settings": {
-            "combo": "shopify://shop_images/hs-proof-4.jpg",
+            "combo": "shopify:\/\/shop_images\/hs-proof-4.jpg",
             "label": "Down 30 lbs",
             "title": "Down 30 lbs in 6 months",
             "quote": "Nights wrecked my eating, period. Clock-In before I clock in (yes I hear it) and I'm not grazing the break room at 4am anymore. Down 30 in 6 months and my mom noticed before I did.",
@@ -171,7 +171,7 @@
         "c3": {
           "type": "card",
           "settings": {
-            "combo": "shopify://shop_images/hs-proof-5.jpg",
+            "combo": "shopify:\/\/shop_images\/hs-proof-5.jpg",
             "label": "Down 41 lbs",
             "title": "Down 41 lbs in 10 months",
             "quote": "Home health means eating in the car between clients. I take Clock-In in the morning and I stopped crashing at 2pm and pulling into the drive-thru. 10 months, 41 lbs, and I bought leggings in a size I haven't worn since my 30s.",
@@ -181,7 +181,7 @@
         "c4": {
           "type": "card",
           "settings": {
-            "combo": "shopify://shop_images/hs-proof-6.jpg",
+            "combo": "shopify:\/\/shop_images\/hs-proof-6.jpg",
             "label": "Down 22 lbs",
             "title": "Down 22 lbs in 4 months",
             "quote": "honestly thought standing 9 hours at the store would do it lol. it didn't, I was snacking my whole break. Clock-In before work, no 2pm crash, and I skip the food court now. 22 lbs in 4 months, ngl kinda obsessed",
@@ -191,7 +191,7 @@
         "c5": {
           "type": "card",
           "settings": {
-            "combo": "shopify://shop_images/hs-proof-3.jpg",
+            "combo": "shopify:\/\/shop_images\/hs-proof-3.jpg",
             "label": "Down 17 lbs",
             "title": "Down 17 lbs in 12 weeks",
             "quote": "Closing shifts meant dinner at 10pm and then picking at the fridge till midnight. Now I take Clock-Out right after that late meal and I'm done eating for the night. The belly I had for years is finally going.",
@@ -201,7 +201,7 @@
         "c6": {
           "type": "card",
           "settings": {
-            "combo": "shopify://shop_images/hs-proof-2.jpg",
+            "combo": "shopify:\/\/shop_images\/hs-proof-2.jpg",
             "label": "Down 14 lbs",
             "title": "Down 14 lbs in 4 months",
             "quote": "I'm 38 and I work doubles at a diner. Clock-Out after my shift meal is what changed it for me, I'm not standing in front of the pantry at 11 at night anymore. 14 down and my back finally looks like mine again.",
@@ -241,14 +241,14 @@
           "settings": {
             "label": "Weeks 2–4",
             "l1": "Week 2: lighter on your feet, your waistband feels looser.",
-            "l2": "Week 4: down <strong>6–10 lbs</strong> and feeling it."
+            "l2": "Week 4: down <strong>6–10 lbs<\/strong> and feeling it."
           }
         },
         "m3": {
           "type": "milestone",
           "settings": {
             "label": "Weeks 8–12",
-            "l1": "Weeks 8–12: down <strong>15–25 lbs</strong>. Your coworkers start asking what you're doing.",
+            "l1": "Weeks 8–12: down <strong>15–25 lbs<\/strong>. Your coworkers start asking what you're doing.",
             "l2": "Week 12: a real transformation, right in time for your 90-day check-in."
           }
         },
@@ -554,7 +554,7 @@
           "type": "review",
           "settings": {
             "tab": "taste",
-            "text": "Orange one before work, the other after dinner. <strong>Both easy, zero gagging.</strong>",
+            "text": "Orange one before work, the other after dinner. <strong>Both easy, zero gagging.<\/strong>",
             "name": "Andrea C.",
             "role": "Server",
             "stars": true,
@@ -602,7 +602,7 @@
           "type": "review",
           "settings": {
             "tab": "benefits",
-            "text": "Energy on shift, no snack attack when I get home. <strong>That's my whole night fixed.</strong>",
+            "text": "Energy on shift, no snack attack when I get home. <strong>That's my whole night fixed.<\/strong>",
             "name": "Raven J.",
             "role": "CNA",
             "stars": true,
@@ -662,7 +662,7 @@
           "type": "review",
           "settings": {
             "tab": "ingredients",
-            "text": "I looked through both labels before ordering and <strong>nothing scared me off</strong>.",
+            "text": "I looked through both labels before ordering and <strong>nothing scared me off<\/strong>.",
             "name": "Dominique F.",
             "role": "Medical assistant",
             "stars": true,
@@ -698,7 +698,7 @@
           "type": "review",
           "settings": {
             "tab": "results",
-            "text": "<strong>Down 14 lbs in 10 weeks</strong> taking both. Scrubs went down a size.",
+            "text": "<strong>Down 14 lbs in 10 weeks<\/strong> taking both. Scrubs went down a size.",
             "name": "Tanisha B.",
             "role": "Night nurse",
             "stars": true,
@@ -823,6 +823,62 @@
             "title": "Straight from us",
             "text": "Shipped direct from Her Shift, never from a random reseller. Free shipping from $65."
           }
+        },
+        "x0": {
+          "type": "x",
+          "settings": {
+            "title": "Diets & keto",
+            "points": "Short on sleep, you lose muscle instead of fat. On the same diet, 5.5 hours of sleep instead of 8.5 meant 55% less fat loss and 60% more loss of fat-free mass. | https:\/\/doi.org\/10.7326\/0003-4819-153-7-201010050-00006\nPeople who sleep too little eat about 385 extra calories a day. | https:\/\/doi.org\/10.1038\/ejcn.2016.201\nA full year after a strict diet, hunger hormones are still up. Every old diet makes the next one harder. | https:\/\/doi.org\/10.1056\/NEJMoa1105816"
+          }
+        },
+        "x1": {
+          "type": "x",
+          "settings": {
+            "title": "Fasting",
+            "points": "After your shift you eat late, and late eating makes you hungrier and burns less, even with the same calories. | https:\/\/doi.org\/10.1016\/j.cmet.2022.09.007\nFor night shift workers, fasting was no better than a regular diet, and nearly 1 in 3 people in the study dropped out. | https:\/\/doi.org\/10.1016\/j.ebiom.2025.105803"
+          }
+        },
+        "x2": {
+          "type": "x",
+          "settings": {
+            "title": "The gym",
+            "points": "Past a certain amount of movement, your daily burn hardly rises. Your body saves energy elsewhere. And you are already on your feet for 12 hours. | https:\/\/doi.org\/10.1016\/j.cub.2015.12.046\n24 weeks of training took off just 4.6 lbs, half of what was expected. The people in the study sat a lot before. | https:\/\/doi.org\/10.1249\/MSS.0000000000002689\nTraining made women hungrier, and they ate more. | https:\/\/doi.org\/10.1016\/j.physbeh.2018.11.005"
+          }
+        },
+        "x3": {
+          "type": "x",
+          "settings": {
+            "title": "Fat burners",
+            "points": "Tested on people in their early to late twenties, often athletic. | https:\/\/doi.org\/10.3390\/nu15224806\nIn menopause, fat burning drops by 32%. So your body is not the body they were tested on. | https:\/\/doi.org\/10.1038\/ijo.2008.25"
+          }
+        },
+        "x4": {
+          "type": "x",
+          "settings": {
+            "title": "Energy drinks & coffee",
+            "points": "A lot of caffeine (400 mg) still disrupts your sleep 6 hours later. | https:\/\/doi.org\/10.5664\/jcsm.3170\nIt turns into a loop: less sleep, more hunger, next can.\nToo little sleep adds fat to the belly in particular. | https:\/\/doi.org\/10.1016\/j.jacc.2022.01.038"
+          }
+        },
+        "x5": {
+          "type": "x",
+          "settings": {
+            "title": "Lymph drops & detox tea",
+            "points": "At most they move water, not fat. One glass of water and it's back.\nWalking is what gets your lymph moving, and you walk all day. That was never your problem."
+          }
+        },
+        "x6": {
+          "type": "x",
+          "settings": {
+            "title": "Menopause pills",
+            "points": "They only see your hormones, not your shift. After menopause, nurses working at least 4 night shifts a month were more likely to gain significant weight than those working none: a 27 to 29% higher risk. | https:\/\/doi.org\/10.5271\/sjweh.4185\nMostly made for hot flashes, not for cravings or tiredness."
+          }
+        },
+        "x7": {
+          "type": "x",
+          "settings": {
+            "title": "Weight-loss shots",
+            "points": "One year after stopping, two thirds of the weight was back. | https:\/\/doi.org\/10.1111\/dom.14725\n53% of people without diabetes stop within the first year. | https:\/\/doi.org\/10.1016\/j.eclinm.2026.104388\nThey cost around $300 a month or more, with no end."
+          }
         }
       },
       "block_order": [
@@ -831,17 +887,24 @@
         "r2",
         "r3",
         "r4",
-        "r5"
+        "r5",
+        "x0",
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5",
+        "x6",
+        "x7"
       ],
       "settings": {
         "scheme": "white",
         "kicker": "Why Her Shift",
         "heading": "Why not just grab one off Amazon?",
         "sub": "Most fat burners are made for people with a free hour for the gym. Her Shift is made for women who are on their feet 12 hours a day.",
-        "c_title": "The 12-Hour Stack vs a typical store-bought diet pill",
-        "c_us": "The Stack",
-        "c_them": "Typical diet pill",
-        "c_rows": "Covers your shift and the evening after | One part of the day\nEvery dose on the label | Often hidden in blends\nBuilt for 12-hour shifts | Made for the gym\n90-day, 20 lb money-back promise | Rarely\nFree shaker from 2 months | No"
+        "w_heading": "Why nothing worked for you",
+        "w_col_a": "What you tried",
+        "w_col_b": "Why it didn't work for you"
       }
     },
     "stats": {
@@ -884,7 +947,7 @@
         "u0": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-howto-clock-in-1.jpg",
+            "image": "shopify:\/\/shop_images\/hs-howto-clock-in-1.jpg",
             "ph": "Photo coming soon",
             "title": "Before your shift: Clock-In",
             "text": "Add one stick to your shaker before your shift or on your first break. Less water tastes stronger, more is lighter. We recommend filling the whole shaker."
@@ -893,7 +956,7 @@
         "u1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-howto-clock-out-2.jpg",
+            "image": "shopify:\/\/shop_images\/hs-howto-clock-out-2.jpg",
             "ph": "Photo coming soon",
             "title": "After your post-shift meal: Clock-Out",
             "text": "One stick in a full shaker of cold water, right after the meal you eat when you get home."
@@ -902,7 +965,7 @@
         "u2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/hs-promise-scale.png",
+            "image": "shopify:\/\/shop_images\/hs-promise-scale.png",
             "ph": "Photo coming soon",
             "title": "Repeat for 90 days",
             "text": "Snap a scale photo on day 1 and day 90. Not down 20 lbs? Full refund."
@@ -924,7 +987,7 @@
       "type": "_blocks",
       "blocks": {
         "judge_me_reviews_review_widget_xNHNwN": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "type": "shopify:\/\/apps\/judge-me-reviews\/blocks\/review_widget\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {
             "review_data": "real_data",
             "max_width": 1200,
