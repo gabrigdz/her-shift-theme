@@ -652,7 +652,7 @@
         "x7"
       ],
       "settings": {
-        "scheme": "light",
+        "scheme": "white",
         "kicker": "Why Her Shift",
         "heading": "Why not just grab one off Amazon?",
         "sub": "Most fat burners only think about the workday. The real damage happens after it, when you are tired, home and hungry.",
@@ -916,10 +916,10 @@
   "order": [
     "main",
     "proof",
-    "journey",
-    "ingredients",
-    "wall",
     "why",
+    "journey",
+    "wall",
+    "ingredients",
     "stats",
     "howto",
     "17976042790b4f2b06"
