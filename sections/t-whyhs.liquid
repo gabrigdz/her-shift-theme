@@ -1,6 +1,6 @@
 {%- comment -%}
-  Her Shift v13: "Why Her Shift" (PDP, after t-wall). Reasons as blocks + optional comparison table
-  (Her Shift vs a typical store-bought fat burner). Styles: assets/hs-v13.css
+  Her Shift v13: "Why Her Shift" (PDP, after t-wall). Reasons as blocks + "Why nothing worked" list
+  (what she tried | why it failed, with study links). Styles: assets/hs-v13.css
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -15,6 +15,7 @@
     </header>
     <ul class="hsy__grid" role="list">
       {%- for block in section.blocks -%}
+        {%- if block.type != 'r' -%}{%- continue -%}{%- endif -%}
         {%- assign b = block.settings -%}
         <li class="hsy__card" {{ block.shopify_attributes }}>
           <span class="hsy__ic" aria-hidden="true">
@@ -37,26 +38,29 @@
         </li>
       {%- endfor -%}
     </ul>
-    {%- if s.c_rows != blank -%}
-      {%- assign rows = s.c_rows | newline_to_br | split: '<br />' -%}
-      <div class="hsy__cmp">
-        <table class="hsy__tb">
-          {%- assign ct = s.c_title | escape | split: ' vs ' -%}
-          <caption class="hsy__cap">{%- if ct.size > 1 -%}{{ ct[0] }}<span class="hsy__vs">vs</span>{{ ct[1] }}{%- else -%}{{ s.c_title | escape }}{%- endif -%}</caption>
-          <thead><tr><th scope="col"><span class="hs13-sr">Feature</span></th><th scope="col" class="hsy__us"><span class="hsy__win">Winner</span>{{ s.c_us | escape }}</th><th scope="col" class="hsy__them">{{ s.c_them | escape }}</th></tr></thead>
-          <tbody>
-            {%- for r in rows -%}
-              {%- assign parts = r | strip | split: '|' -%}
-              {%- if parts.size > 0 and parts[0] != blank -%}
-              <tr>
-                <th scope="row">{{ parts[0] | strip | escape }}</th>
-                <td class="hsy__us"><span class="hsy__ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="hs13-sr">Yes</span></td>
-                <td class="hsy__no"><span class="hsy__nw"><span class="hsy__x" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>{{ parts[1] | strip | escape }}</span></span></td>
-              </tr>
-              {%- endif -%}
-            {%- endfor -%}
-          </tbody>
-        </table>
+    {%- assign tried = section.blocks | where: 'type', 'x' -%}
+    {%- if tried.size > 0 -%}
+      <div class="hsw">
+        <h3 class="hsw__h">{{ s.w_heading | escape }}</h3>
+        <div class="hsw__cols" aria-hidden="true"><span>{{ s.w_col_a | escape }}</span><span>{{ s.w_col_b | escape }}</span></div>
+        <dl class="hsw__list">
+          {%- for block in tried -%}
+            <div class="hsw__row" {{ block.shopify_attributes }}>
+              <dt class="hsw__t"><span class="hs13-sr">{{ s.w_col_a | escape }}: </span>{{ block.settings.title | escape }}</dt>
+              <dd class="hsw__d">
+                <ol>
+                  {%- assign points = block.settings.points | newline_to_br | split: '<br />' -%}
+                  {%- for point in points -%}
+                    {%- assign parts = point | strip | split: '|' -%}
+                    {%- if parts[0] != blank -%}
+                      <li>{{ parts[0] | strip | escape }}{% if parts[1] != blank %} <a href="{{ parts[1] | strip | escape }}" target="_blank" rel="noopener">Source<span class="hs13-sr">: {{ block.settings.title | escape }}, point {{ forloop.index }} (opens in a new tab)</span></a>{% endif %}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ol>
+              </dd>
+            </div>
+          {%- endfor -%}
+        </dl>
       </div>
     {%- endif -%}
   </div>
@@ -67,13 +71,15 @@
 {"type":"text","id":"kicker","label":"Kicker","default":"Why Her Shift"},
 {"type":"text","id":"heading","label":"Heading","default":"Why women stay with Her Shift"},
 {"type":"textarea","id":"sub","label":"Intro"},
-{"type":"text","id":"c_title","label":"Comparison title","default":"Her Shift vs a typical store-bought fat burner"},
-{"type":"text","id":"c_us","label":"Our column","default":"Her Shift"},
-{"type":"text","id":"c_them","label":"Other column","default":"Typical fat burner"},
-{"type":"textarea","id":"c_rows","label":"Rows (one per line: feature | other column)"}],
+{"type":"text","id":"w_heading","label":"List heading","default":"Why nothing worked for you"},
+{"type":"text","id":"w_col_a","label":"Left column","default":"What you tried"},
+{"type":"text","id":"w_col_b","label":"Right column","default":"Why it didn't work for you"}],
 "blocks":[{"type":"r","name":"Reason","settings":[
 {"type":"select","id":"icon","label":"Icon","default":"bolt","options":[{"value":"shift","label":"Clock"},{"value":"label","label":"Label"},{"value":"pair","label":"Pair"},{"value":"shield","label":"Shield"},{"value":"box","label":"Box"},{"value":"heart","label":"Heart"},{"value":"bolt","label":"Bolt"}]},
 {"type":"text","id":"title","label":"Title","default":"Reason"},
-{"type":"textarea","id":"text","label":"Text"}]}],
+{"type":"textarea","id":"text","label":"Text"}]},
+{"type":"x","name":"Tried","settings":[
+{"type":"text","id":"title","label":"What she tried"},
+{"type":"textarea","id":"points","label":"Why it failed (one point per line: text | source link)"}]}],
 "presets":[{"name":"T Why Her Shift"}]}
 {% endschema %}
