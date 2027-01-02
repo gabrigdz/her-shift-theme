@@ -73,3 +73,7 @@
 .t .hsnw__d li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;margin:0}
 .hsnw__pi{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#FFEAF2;color:#C8005F}
 .t .hsnw__d a{font-size:13px;color:#C8005F;text-decoration:underline;white-space:nowrap}
+.hsnw__nb{white-space:nowrap}
+.t .hsnw--d .hsnw__row{border-color:#FFD21F}
+.t .hsnw--d .hsnw__t{background:#FFD21F;color:#111}
+.hsnw--d .hsnw__ic{background:#fff}

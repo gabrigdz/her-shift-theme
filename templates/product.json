@@ -887,6 +887,62 @@
             "points": "One year after stopping, **two thirds of the weight was back**. | https:\/\/doi.org\/10.1111\/dom.14725 | loop\n53% of people without diabetes **stop within the first year**. | https:\/\/doi.org\/10.1016\/j.eclinm.2026.104388 | exit\nThey cost **around $300 a month or more**, with no end. |  | money",
             "icon": "shot"
           }
+        },
+        "d0": {
+          "type": "d",
+          "settings": {
+            "title": "Made for someone else",
+            "icon": "people",
+            "points": "**Built around a 12-hour shift**, not around a gym session. |  | clock\n**Every ingredient listed with its amount** on the label. |  | scale"
+          }
+        },
+        "d1": {
+          "type": "d",
+          "settings": {
+            "title": "Too much caffeine",
+            "icon": "can",
+            "points": "Clock-In has **100 mg caffeine**, about one cup of coffee. That is a quarter of the 400 mg in the sleep study. |  | can\nPaired with **100 mg L-theanine** to smooth it out.* |  | moon"
+          }
+        },
+        "d2": {
+          "type": "d",
+          "settings": {
+            "title": "Nothing covered the evening",
+            "icon": "moon",
+            "points": "**Clock-In for the shift, Clock-Out after your meal at home.** |  | loop\nClock-Out is made to **take the edge off snack cravings**.* |  | plate"
+          }
+        },
+        "d3": {
+          "type": "d",
+          "settings": {
+            "title": "Diets left you hungry",
+            "icon": "plate",
+            "points": "**No diet plan to stick to.** Eat your normal meal after work. |  | plate\nIngredients that **support a steadier appetite**, day and evening.* |  | heart"
+          }
+        },
+        "d4": {
+          "type": "d",
+          "settings": {
+            "title": "No energy left for the gym",
+            "icon": "gym",
+            "points": "**No gym required.** Your shift is already the movement. |  | walk\n**500 mg acetyl L-carnitine** helps your body use fat for energy.* |  | fire"
+          }
+        },
+        "d5": {
+          "type": "d",
+          "settings": {
+            "title": "Shots cost a lot",
+            "icon": "money",
+            "points": "**$78 for one month of both**, and less per month on longer plans. |  | money\n**No needle, no prescription.** Two drinks a day. |  | drop"
+          }
+        },
+        "d6": {
+          "type": "d",
+          "settings": {
+            "title": "No proof it works for you",
+            "icon": "exit",
+            "points": "**90-Day Shift Promise:** take both daily for 90 days. |  | clock\n**Not down 20 lbs? Full refund**, opened packs included. | \/pages\/shift-promise | money"
+          }
         }
       },
       "block_order": [
@@ -903,7 +959,14 @@
         "x2",
         "x1",
         "x5",
-        "x6"
+        "x6",
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6"
       ],
       "settings": {
         "scheme": "white",
@@ -912,7 +975,10 @@
         "sub": "Most fat burners are made for people with a free hour for the gym. Her Shift is made for women who are on their feet 12 hours a day.",
         "w_heading": "Why nothing worked for you",
         "w_col_a": "What you tried",
-        "w_col_b": "Why it didn't work for you"
+        "w_col_b": "Why it didn't work for you",
+        "d_heading": "Why the Stack is different",
+        "d_col_a": "Why it failed",
+        "d_col_b": "What the Stack does differently"
       }
     },
     "stats": {
