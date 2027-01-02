@@ -606,7 +606,7 @@
         "x3": {
           "type": "x",
           "settings": {
-            "title": "Fat burners",
+            "title": "Store-bought fat burners",
             "points": "Tested on people in their **early to late twenties**, often athletic. | https:\/\/doi.org\/10.3390\/nu15224806 | people\nIn menopause, **fat burning drops by 32%**. So your body is not the body they were tested on. | https:\/\/doi.org\/10.1038\/ijo.2008.25 | fire",
             "icon": "fire"
           }
@@ -650,14 +650,14 @@
         "r2",
         "r3",
         "r4",
-        "x0",
-        "x1",
-        "x2",
         "x3",
         "x4",
+        "x0",
+        "x7",
+        "x2",
+        "x1",
         "x5",
-        "x6",
-        "x7"
+        "x6"
       ],
       "settings": {
         "scheme": "white",
