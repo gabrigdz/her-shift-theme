@@ -642,6 +642,54 @@
             "points": "One year after stopping, **two thirds of the weight was back**. | https:\/\/doi.org\/10.1111\/dom.14725 | loop\n53% of people without diabetes **stop within the first year**. | https:\/\/doi.org\/10.1016\/j.eclinm.2026.104388 | exit\nThey cost **around $300 a month or more**, with no end. |  | money",
             "icon": "shot"
           }
+        },
+        "d0": {
+          "type": "d",
+          "settings": {
+            "title": "Nothing covered the evening",
+            "icon": "moon",
+            "points": "**Timed for your post-shift meal**, when the snack attack starts. |  | clock\nMade to **take the edge off snack cravings** with a 600 mg cutting blend.* |  | plate"
+          }
+        },
+        "d1": {
+          "type": "d",
+          "settings": {
+            "title": "Diets left you hungry",
+            "icon": "plate",
+            "points": "**Eat your normal meal.** No special diet needed. |  | plate\n**300 mg yerba mate** helps you feel full after it.* |  | drop"
+          }
+        },
+        "d2": {
+          "type": "d",
+          "settings": {
+            "title": "Sweet tooth after work",
+            "icon": "fire",
+            "points": "**Cinnamon bark** supports you when the sweet tooth hits.* |  | heart\n**Chromium** helps your body handle carbs and sugar.* |  | scale"
+          }
+        },
+        "d3": {
+          "type": "d",
+          "settings": {
+            "title": "No energy left for the gym",
+            "icon": "gym",
+            "points": "**No gym required.** One stick after your meal. |  | walk\n**200 mg magnesium** supports normal muscle function after a long shift.* |  | gym"
+          }
+        },
+        "d4": {
+          "type": "d",
+          "settings": {
+            "title": "Shots cost a lot",
+            "icon": "money",
+            "points": "**$49 a box**, and less per box in the bundles. |  | money\n**No needle, no prescription.** One drink. |  | drop"
+          }
+        },
+        "d5": {
+          "type": "d",
+          "settings": {
+            "title": "No proof it works for you",
+            "icon": "exit",
+            "points": "**90-Day Shift Promise:** take Clock-Out daily for 90 days. |  | clock\n**Not down 20 lbs? Full refund**, opened packs included. | \/pages\/shift-promise | money"
+          }
         }
       },
       "block_order": [
@@ -657,7 +705,13 @@
         "x2",
         "x1",
         "x5",
-        "x6"
+        "x6",
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5"
       ],
       "settings": {
         "scheme": "white",
@@ -666,7 +720,10 @@
         "sub": "Most fat burners only think about the workday. The real damage happens after it, when you are tired, home and hungry.",
         "w_heading": "Why nothing worked for you",
         "w_col_a": "What you tried",
-        "w_col_b": "Why it didn't work for you"
+        "w_col_b": "Why it didn't work for you",
+        "d_heading": "Why Clock-Out is different",
+        "d_col_a": "Why it failed",
+        "d_col_b": "What Clock-Out does differently"
       }
     },
     "stats": {

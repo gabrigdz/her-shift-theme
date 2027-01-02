@@ -40,20 +40,27 @@
       {%- endfor -%}
     </ul>
     </div>
-    {%- assign tried = section.blocks | where: 'type', 'x' -%}
+    {%- assign kinds = 'x,d' | split: ',' -%}
+    {%- for kind in kinds -%}
+    {%- assign tried = section.blocks | where: 'type', kind -%}
     {%- if tried.size > 0 -%}
-      <div class="hsnw">
-        <h3 class="hsnw__h">{{ s.w_heading | escape }}</h3>
+      {%- if kind == 'x' -%}
+        {%- assign w_h = s.w_heading -%}{%- assign w_a = s.w_col_a -%}{%- assign w_b = s.w_col_b -%}
+      {%- else -%}
+        {%- assign w_h = s.d_heading -%}{%- assign w_a = s.d_col_a -%}{%- assign w_b = s.d_col_b -%}
+      {%- endif -%}
+      <div class="hsnw hsnw--{{ kind }}">
+        <h3 class="hsnw__h">{{ w_h | escape | replace: 'Clock-In', '<span class="hsnw__nb">Clock-In</span>' | replace: 'Clock-Out', '<span class="hsnw__nb">Clock-Out</span>' }}</h3>
         <div class="hsc" data-hsc>
-          <dl class="hsnw__list hsc__track" tabindex="0" aria-label="{{ s.w_heading | escape }}">
+          <dl class="hsnw__list hsc__track" tabindex="0" aria-label="{{ w_h | escape }}">
             {%- for block in tried -%}
               <div class="hsnw__row hsc__item" {{ block.shopify_attributes }}>
                 <dt class="hsnw__t">
                   <span class="hsnw__ic">{% render 'hs-ico', name: block.settings.icon %}</span>
-                  <span><span class="hsnw__eb">{{ s.w_col_a | escape }}</span>{{ block.settings.title | escape }}</span>
+                  <span><span class="hsnw__eb">{{ w_a | escape }}</span>{{ block.settings.title | escape }}</span>
                 </dt>
                 <dd class="hsnw__d">
-                  <p class="hsnw__why">{{ s.w_col_b | escape }}</p>
+                  <p class="hsnw__why">{{ w_b | escape }}</p>
                   <ul role="list">
                     {%- assign points = block.settings.points | newline_to_br | split: '<br />' -%}
                     {%- for point in points -%}
@@ -62,7 +69,7 @@
                       {%- assign url = parts[1] | strip -%}
                       {%- assign ico = parts[2] | strip -%}
                       {%- if txt != blank -%}
-                        <li><span class="hsnw__pi">{% render 'hs-ico', name: ico %}</span><span>{% render 'hs-mark', text: txt %}{% if url != blank %} <a href="{{ url | escape }}" target="_blank" rel="noopener">Source<span class="hs13-sr">: {{ block.settings.title | escape }}, point {{ forloop.index }} (opens in a new tab)</span></a>{% endif %}</span></li>
+                        <li><span class="hsnw__pi">{% render 'hs-ico', name: ico %}</span><span>{% render 'hs-mark', text: txt %}{% if url != blank %} <a href="{{ url | escape }}" target="_blank" rel="noopener">{% if url contains 'doi.org' %}Source{% else %}See terms{% endif %}<span class="hs13-sr">: {{ block.settings.title | escape }}, point {{ forloop.index }} (opens in a new tab)</span></a>{% endif %}</span></li>
                       {%- endif -%}
                     {%- endfor -%}
                   </ul>
@@ -73,6 +80,7 @@
         </div>
       </div>
     {%- endif -%}
+    {%- endfor -%}
   </div>
 </section>
 <script>
@@ -101,7 +109,10 @@
 {"type":"textarea","id":"sub","label":"Intro"},
 {"type":"text","id":"w_heading","label":"List heading","default":"Why nothing worked for you"},
 {"type":"text","id":"w_col_a","label":"Left column","default":"What you tried"},
-{"type":"text","id":"w_col_b","label":"Right column","default":"Why it didn't work for you"}],
+{"type":"text","id":"w_col_b","label":"Right column","default":"Why it didn't work for you"},
+{"type":"text","id":"d_heading","label":"Solution heading","default":"Why Clock-In is different"},
+{"type":"text","id":"d_col_a","label":"Solution card top line","default":"Why it failed"},
+{"type":"text","id":"d_col_b","label":"Solution card answer line","default":"What Clock-In does differently"}],
 "blocks":[{"type":"r","name":"Reason","settings":[
 {"type":"select","id":"icon","label":"Icon","default":"bolt","options":[{"value":"shift","label":"Clock"},{"value":"label","label":"Label"},{"value":"pair","label":"Pair"},{"value":"shield","label":"Shield"},{"value":"box","label":"Box"},{"value":"heart","label":"Heart"},{"value":"bolt","label":"Bolt"}]},
 {"type":"text","id":"title","label":"Title","default":"Reason"},
@@ -109,6 +120,10 @@
 {"type":"x","name":"Tried","settings":[
 {"type":"text","id":"title","label":"What she tried"},
 {"type":"select","id":"icon","label":"Icon","default":"plate","options":[{"value":"plate","label":"Plate"},{"value":"moon","label":"Moon"},{"value":"clock","label":"Clock"},{"value":"gym","label":"Gym"},{"value":"fire","label":"Fire"},{"value":"scale","label":"Scale"},{"value":"can","label":"Can"},{"value":"drop","label":"Drop"},{"value":"walk","label":"Walk"},{"value":"loop","label":"Loop"},{"value":"pill","label":"Pill"},{"value":"shot","label":"Shot"},{"value":"money","label":"Money"},{"value":"exit","label":"Exit"},{"value":"people","label":"People"},{"value":"heat","label":"Heat"}]},
-{"type":"textarea","id":"points","label":"Why it failed (one point per line: text | source link | icon name)"}]}],
+{"type":"textarea","id":"points","label":"Why it failed (one point per line: text | source link | icon name)"}]},
+{"type":"d","name":"Different","settings":[
+{"type":"text","id":"title","label":"Problem"},
+{"type":"select","id":"icon","label":"Icon","default":"plate","options":[{"value":"plate","label":"Plate"},{"value":"moon","label":"Moon"},{"value":"clock","label":"Clock"},{"value":"gym","label":"Gym"},{"value":"fire","label":"Fire"},{"value":"scale","label":"Scale"},{"value":"can","label":"Can"},{"value":"drop","label":"Drop"},{"value":"walk","label":"Walk"},{"value":"loop","label":"Loop"},{"value":"pill","label":"Pill"},{"value":"shot","label":"Shot"},{"value":"money","label":"Money"},{"value":"exit","label":"Exit"},{"value":"people","label":"People"},{"value":"heat","label":"Heat"}]},
+{"type":"textarea","id":"points","label":"What we do (one point per line: text | source link | icon name)"}]}],
 "presets":[{"name":"T Why Her Shift"}]}
 {% endschema %}
